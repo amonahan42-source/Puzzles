@@ -1,4 +1,4 @@
-const CACHE_NAME = 'puzzles-offline-v15';
+const CACHE_NAME = 'puzzles-offline-v16';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
