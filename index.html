@@ -453,7 +453,23 @@
     border-color: var(--accent);
   }
 
-  /* SOLITAIRE ASSOCIATIONS */
+  /* SOLITAIRE ASSOCIATIONS — OPTION A: CLASSIC FELT TABLE */
+  .sol-table {
+    background:
+      radial-gradient(ellipse at 50% 25%, #276e61 0%, #1c544a 65%, #143f37 100%);
+    border: 3px solid #10332c;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.35), var(--shadow);
+    border-radius: 16px;
+    padding: 14px 12px 16px;
+  }
+  [data-theme="light"] .sol-table {
+    background: radial-gradient(ellipse at 50% 25%, #216e54 0%, #17523e 68%, #103c2d 100%);
+    border-color: #0d3125;
+  }
+  [data-theme="oled"] .sol-table {
+    background: radial-gradient(ellipse at 50% 25%, #123831 0%, #0a221e 70%, #051412 100%);
+    border-color: #1c443c;
+  }
   .sol-top {
     display: flex;
     flex-wrap: wrap;
@@ -464,42 +480,63 @@
   .stock-area {
     display: flex;
     gap: 8px;
-    flex: 0 0 220px;
+    flex: 0 0 210px;
   }
   @media (max-width: 640px) { .stock-area { flex: 1 1 100%; } }
   .sol-slot {
     flex: 1;
-    min-width: 96px;
-    min-height: 92px;
-    border: 2px dashed var(--border);
+    min-width: 92px;
+    min-height: 98px;
+    border: 2px dashed rgba(255, 253, 245, 0.28);
     border-radius: 12px;
-    background: var(--surface);
+    background: rgba(0, 0, 0, 0.16);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 8px; cursor: pointer; text-align: center;
+    padding: 6px; cursor: pointer; text-align: center;
+    color: rgba(255, 253, 245, 0.72);
   }
-  .sol-slot.stock-deck { background: var(--card-back); color: #fff; border: none; font-weight: 800; }
-  .sol-slot.stock-deck.empty { background: var(--surface-2); color: var(--text-muted); border: 2px dashed var(--border); }
+  .sol-slot.stock-deck {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 6px, transparent 6px 12px),
+      linear-gradient(145deg, #2e9e94 0%, #1b6d66 100%);
+    color: #fffdf8;
+    border: 2px solid rgba(255, 253, 245, 0.45);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32), inset 0 0 0 3px rgba(255, 255, 255, 0.14);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .sol-slot.stock-deck.empty {
+    background: rgba(0, 0, 0, 0.18);
+    color: rgba(255, 253, 245, 0.65);
+    border: 2px dashed rgba(255, 253, 245, 0.3);
+    box-shadow: none;
+  }
   .foundations {
     flex: 1 1 420px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
     gap: 8px;
   }
   .foundation-slot {
-    min-height: 92px;
-    border: 2px dashed var(--gold-border);
+    min-height: 98px;
+    border: 2px dashed rgba(235, 193, 97, 0.55);
     border-radius: 12px;
-    background: var(--surface);
-    padding: 8px;
+    background: rgba(0, 0, 0, 0.18);
+    padding: 8px 9px;
     cursor: pointer;
     display: flex; flex-direction: column; justify-content: space-between;
+    transition: box-shadow 0.15s, border-color 0.15s, background 0.15s;
   }
-  .foundation-slot.active-cat { border-style: solid; background: var(--gold-bg); }
-  .foundation-slot.drop-hover { box-shadow: 0 0 0 3px var(--accent); }
+  .foundation-slot.active-cat {
+    border-style: solid;
+    border-color: #e5b54f;
+    background: linear-gradient(180deg, #fffaf0 0%, #fdf2d6 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+  .foundation-slot.drop-hover { box-shadow: 0 0 0 3px #fde047; border-color: #fde047; }
   .f-title {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    color: var(--gold);
+    color: #f3c869;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -508,61 +545,95 @@
     word-break: normal;
     overflow-wrap: break-word;
   }
-  .f-words { font-size: 0.72rem; color: var(--text); line-height: 1.3; margin-top: 4px; }
+  .foundation-slot.active-cat .f-title { color: #a86c08; }
+  .f-words { font-size: 0.72rem; color: rgba(255,253,245,0.62); line-height: 1.3; margin-top: 4px; }
+  .foundation-slot.active-cat .f-words { color: #1f2d2b; font-weight: 600; }
+  .f-dots { display: flex; gap: 4px; margin-top: 6px; }
+  .f-dot {
+    height: 4px; flex: 1; border-radius: 99px;
+    background: rgba(168, 108, 8, 0.2);
+  }
+  .f-dot.filled { background: #d99b26; }
+
   .tableau {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 9px;
     align-items: start;
   }
-  @media (max-width: 520px) { .tableau { gap: 5px; } }
+  @media (max-width: 520px) { .tableau { gap: 6px; } }
   .tab-col {
-    min-height: 220px;
-    background: rgba(128,128,128,0.06);
-    border: 1px dashed var(--border);
+    min-height: 230px;
+    background: rgba(0, 0, 0, 0.14);
+    border: 1.5px dashed rgba(255, 253, 245, 0.2);
     border-radius: 12px;
-    padding: 6px 4px;
+    padding: 7px 5px 10px;
     display: flex; flex-direction: column;
+    position: relative;
   }
-  .tab-col.drop-hover { border-color: var(--accent); background: var(--accent-soft); }
+  .tab-col.drop-hover { border-color: #fde047; background: rgba(253, 224, 71, 0.12); }
   .sol-card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 9px;
-    padding: 9px 5px;
-    font-size: 0.76rem;
-    font-weight: 700;
+    background: #fffdf8;
+    color: #1f2d2b;
+    border: 1.5px solid #d9cfb8;
+    border-radius: 10px;
+    padding: 11px 6px 13px;
+    font-size: 0.78rem;
+    font-weight: 800;
     text-align: center;
     cursor: grab;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
     user-select: none;
     touch-action: none;
     word-break: normal;
     overflow-wrap: break-word;
     line-height: 1.2;
+    position: relative;
   }
-  @media (max-width: 420px) { .sol-card { font-size: 0.68rem; padding: 8px 3px; } }
-  .tab-col .sol-card + .sol-card { margin-top: -11px; }
-  .tab-col .sol-card.face-down + .sol-card { margin-top: -21px; }
+  @media (max-width: 420px) { .sol-card { font-size: 0.7rem; padding: 10px 4px 12px; } }
+  .tab-col .sol-card + .sol-card { margin-top: -8px; }
+  .tab-col .sol-card.face-down + .sol-card { margin-top: -16px; }
   .sol-card.face-down {
-    background: var(--card-back); color: transparent;
-    border-color: rgba(255,255,255,0.2); height: 30px; padding: 0; cursor: default;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 5px, transparent 5px 10px),
+      linear-gradient(145deg, #2d958b 0%, #1d645d 100%);
+    color: transparent;
+    border: 1.5px solid rgba(255, 253, 245, 0.4);
+    height: 28px;
+    padding: 0;
+    cursor: default;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
   }
-  .sol-card.category-card { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold); font-weight: 800; }
+  .sol-card.category-card {
+    background: linear-gradient(180deg, #fff9e6 0%, #fcebc0 100%);
+    border-color: #d99b26;
+    color: #9c6205;
+    font-weight: 900;
+  }
   .sol-card.selected {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft), 0 4px 10px rgba(0,0,0,0.15);
-    transform: translateY(-3px); z-index: 5;
+    border-color: #fde047;
+    box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.7), 0 6px 14px rgba(0, 0, 0, 0.32);
+    transform: translateY(-4px); z-index: 6;
   }
-  .sol-card.hint-glow { box-shadow: 0 0 0 3px var(--warn); }
+  .sol-card.hint-glow { box-shadow: 0 0 0 3px #fbbf24, 0 0 14px rgba(251, 191, 36, 0.65); }
+  .sol-hidden-badge {
+    align-self: center;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: rgba(255, 253, 245, 0.85);
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 999px;
+    padding: 2px 7px;
+    margin-bottom: 5px;
+  }
   .drag-ghost {
     position: fixed;
     pointer-events: none;
     z-index: 300;
-    opacity: 0.92;
-    transform: rotate(2deg) scale(1.04);
-    box-shadow: 0 10px 24px rgba(0,0,0,0.25);
-    min-width: 90px;
+    opacity: 0.95;
+    transform: rotate(2deg) scale(1.05);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    min-width: 96px;
   }
 
   /* CONNECTIONS */
@@ -584,6 +655,62 @@
   .mistakes-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; font-size: 0.85rem; font-weight: 700; }
   .m-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
   .m-dot.used { background: var(--border); }
+
+
+  /* TODAY'S MATCHUP BAR */
+  .matchup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .matchup-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+  .matchup-head:hover { background: var(--surface-2); }
+  .matchup-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 10px 12px 12px;
+  }
+  .matchup-card.open .matchup-body { display: block; }
+  .matchup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .matchup-table th, .matchup-table td {
+    padding: 6px 6px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .matchup-table th:first-child, .matchup-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+  }
+  .matchup-table tr:last-child td { border-bottom: none; }
+  .matchup-win {
+    color: var(--success);
+    font-weight: 800;
+  }
+  .matchup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 9px;
+  }
 
   /* MODALS */
   .modal-backdrop {
@@ -626,7 +753,7 @@
       <span>Puzzles</span>
     </div>
     <div class="header-right">
-      <div class="pill" title="Daily Grand Slam (Crossword, Wordle, Word Search, Solitaire, Connect)">
+      <div class="pill" onclick="shareDailySlam()" style="cursor:pointer" title="Tap to copy today's Daily Slam scorecard to share">
         <span>Slam</span>
         <span class="slam-dots">
           <span class="slam-dot" id="slam-cw" title="Daily Crossword"></span>
@@ -651,6 +778,26 @@
 </header>
 
 <main>
+  <!-- TODAY'S MATCHUP (COLLAPSIBLE) -->
+  <div class="matchup-card" id="matchup-card">
+    <div class="matchup-head" onclick="toggleMatchupCard()">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span>🏆 Today's Matchup</span>
+        <span class="pill" id="matchup-summary-pill">Tap to view</span>
+      </div>
+      <span id="matchup-chevron" style="font-size:0.8rem;color:var(--text-muted)">▾</span>
+    </div>
+    <div class="matchup-body">
+      <div id="matchup-table-wrap"></div>
+      <div class="matchup-actions">
+        <span class="helper-text" id="matchup-note">Set your Player Name & Google Sheet sync in ⚙️ to compare live.</span>
+        <div class="toolbar-group">
+          <button class="btn" onclick="refreshMatchup(true)">🔄 Refresh</button>
+          <button class="btn btn-primary" onclick="shareDailySlam()">📋 Copy Scorecard</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- 1. CROSSWORD -->
   <section id="tab-crossword" class="game-panel active">
     <div class="toolbar">
@@ -729,17 +876,18 @@
   <section id="tab-wordsearch" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <select id="ws-theme-select" class="select-input" onchange="startWordSearch(this.value)"></select>
+        <button class="btn btn-primary" id="ws-mode-daily" onclick="setWsMode('daily')">📅 Daily</button>
+        <button class="btn" id="ws-mode-unlimited" onclick="setWsMode('unlimited')">♾️ Unlimited</button>
       </div>
       <div class="toolbar-group">
-        <button class="btn btn-primary" onclick="startWordSearch(document.getElementById('ws-theme-select').value)">↻ New Grid</button>
+        <button class="btn btn-primary" id="ws-new-btn" style="display:none" onclick="newUnlimitedWordSearch()">Next Grid ➔</button>
       </div>
     </div>
     <div class="ws-layout">
       <div class="ws-grid" id="ws-grid"></div>
       <div class="ws-bank">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="font-size:0.92rem">Words to Find (<span id="ws-found-count">0</span>/<span id="ws-total-count">0</span>)</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:0.92rem"><span id="ws-theme-label">Daily Mix</span> (<span id="ws-found-count">0</span>/<span id="ws-total-count">0</span>)</strong>
           <span class="helper-text">Drag across or tap start & end</span>
         </div>
         <div class="ws-words" id="ws-words"></div>
@@ -761,20 +909,22 @@
       </div>
     </div>
 
-    <div class="sol-top">
-      <div class="stock-area">
-        <div class="sol-slot stock-deck" id="sol-stock" onclick="solDraw()">
-          <div>STOCK</div>
-          <div style="font-size:1.1rem" id="sol-stock-count">0</div>
+    <div class="sol-table">
+      <div class="sol-top">
+        <div class="stock-area">
+          <div class="sol-slot stock-deck" id="sol-stock" onclick="solDraw()">
+            <div style="font-size:0.72rem;opacity:0.9">STOCK</div>
+            <div style="font-size:1.25rem;margin-top:2px" id="sol-stock-count">0</div>
+          </div>
+          <div class="sol-slot" id="sol-waste">
+            <span style="font-size:0.75rem">Waste</span>
+          </div>
         </div>
-        <div class="sol-slot" id="sol-waste">
-          <span style="font-size:0.75rem;color:var(--text-muted)">Waste</span>
-        </div>
+        <div class="foundations" id="sol-foundations"></div>
       </div>
-      <div class="foundations" id="sol-foundations"></div>
-    </div>
 
-    <div class="tableau" id="sol-tableau"></div>
+      <div class="tableau" id="sol-tableau"></div>
+    </div>
     <p class="helper-text" style="margin-top:10px">
       <strong>Tip:</strong> Drag & drop cards/stacks directly onto foundation boxes or columns (or tap to select & tap destination; double-tap to auto-place).
     </p>
@@ -784,7 +934,9 @@
   <section id="tab-connections" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <select id="conn-select" class="select-input" onchange="loadConnections(this.value)"></select>
+        <button class="btn btn-primary" id="conn-mode-daily" onclick="setConnMode('daily')">📅 Daily</button>
+        <button class="btn" id="conn-mode-unlimited" onclick="setConnMode('unlimited')">♾️ Unlimited</button>
+        <button class="btn btn-primary" id="conn-new-btn" style="display:none" onclick="newUnlimitedConnections()">Next Puzzle ➔</button>
       </div>
       <div class="toolbar-group">
         <button class="btn" onclick="shuffleConnections()">🔀 Shuffle</button>
@@ -815,10 +967,11 @@
     </div>
     <div class="section-card">
       <h4>🏆 Daily Grand Slams (All 5 Daily Puzzles Cleared)</h4>
-      <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0">
+      <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px">
         <div class="stat-box"><div class="stat-val" id="st-slam-total">0</div><div class="stat-lbl">Total Grand Slams</div></div>
         <div class="stat-box"><div class="stat-val" id="st-slam-today">0 / 5</div><div class="stat-lbl">Today's Progress</div></div>
       </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="shareDailySlam()">📋 Copy Today's Scorecard</button>
     </div>
     <div class="section-card">
       <h4>🟩 Wordle (Daily)</h4>
@@ -867,7 +1020,15 @@
       </div>
     </div>
     <div class="section-card">
-      <h4>☁️ Two-Way Google Sheet Auto-Sync</h4>
+      <h4>☁️ Two-Way Google Sheet Auto-Sync & Matchup</h4>
+      <div class="field-row">
+        <label>Your Player Name (keeps your save & Matchup row separate)</label>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="sync-player-input" class="text-input" placeholder="e.g. Me or Michelle" onchange="saveSyncConfig()" />
+          <button class="btn" type="button" onclick="quickSetPlayer('Me')">Me</button>
+          <button class="btn" type="button" onclick="quickSetPlayer('Michelle')">Michelle</button>
+        </div>
+      </div>
       <div class="field-row">
         <label>Apps Script Web App URL (/exec)</label>
         <input type="text" id="sync-url-input" class="text-input" placeholder="https://script.google.com/macros/s/.../exec" onchange="saveSyncConfig()" />
@@ -994,11 +1155,13 @@ const daySeed = () => {
 const defaultState = {
   updatedAt: 0,
   theme: 'seaglass',
-  sync: { url: '', key: '', auto: true, lastSync: '' },
+  sync: { url: '', key: '', player: 'Me', auto: true, lastSync: '' },
+  matchupCache: { date: '', players: {} },
   dailyDone: {},
+  dailyScores: {},
   grandSlams: 0,
   usedPools: {},
-  inProgress: { cwActive: 'mini5-daily', cwMap: {}, ws: null, sol: null, conn: null },
+  inProgress: { cwActive: 'mini7-daily', cwMap: {}, ws: null, sol: null, conn: null },
   stats: {
     sol: { played: 0, won: 0, clean: 0, bestMoves: null },
     wordleDaily: { played: 0, won: 0, streak: 0, maxStreak: 0, dist: [0,0,0,0,0,0], lastDate: '', board: null },
@@ -1042,23 +1205,46 @@ function saveState(triggerCloud = false) {
 }
 
 function saveBoardProgress(key, data) {
-  if (!appState.inProgress) appState.inProgress = { cwActive: 'mini5-daily', cwMap: {} };
+  if (!appState.inProgress) appState.inProgress = { cwActive: 'mini7-daily', cwMap: {} };
   appState.inProgress[key] = data;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
 }
 
-function markDailyComplete(gameKey) {
+function markDailyComplete(gameKey, scoreLabel = '✓') {
   const d = todayStr();
   if (!appState.dailyDone[d]) appState.dailyDone[d] = {};
+  if (!appState.dailyScores) appState.dailyScores = {};
+  if (!appState.dailyScores[d]) appState.dailyScores[d] = {};
   const keys = ['cw','wor','ws','sol','con'];
   const wasAll = keys.every(k => appState.dailyDone[d][k]);
   appState.dailyDone[d][gameKey] = true;
+  appState.dailyScores[d][gameKey] = scoreLabel;
   const isAll = keys.every(k => appState.dailyDone[d][k]);
   if (!wasAll && isAll) {
     appState.grandSlams++;
     showToast('🏆 DAILY GRAND SLAM! All 5 puzzles cleared!');
   }
   saveState(true);
+}
+
+function shareDailySlam() {
+  const d = todayStr();
+  const done = appState.dailyDone[d] || {};
+  const sc = (appState.dailyScores && appState.dailyScores[d]) || {};
+  const count = ['cw','wor','ws','sol','con'].filter(k => done[k]).length;
+  const line = [
+    `Puzzles Daily (${d}) — ${count}/5`,
+    `✏️ Crossword: ${done.cw ? (sc.cw || '✓') : '—'}`,
+    `🟩 Wordle: ${done.wor ? (sc.wor || '✓') : '—'}`,
+    `🔍 Search: ${done.ws ? '✓' : '—'}`,
+    `🃏 Solitaire: ${done.sol ? (sc.sol || '✓') : '—'}`,
+    `🔗 Connect: ${done.con ? (sc.con || '✓') : '—'}`
+  ].join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(line).then(() => showToast('📋 Daily Scorecard copied!'));
+  } else {
+    prompt('Copy your Daily Scorecard:', line);
+  }
 }
 
 function updateHeaderIndicators() {
@@ -1069,6 +1255,7 @@ function updateHeaderIndicators() {
     const el = document.getElementById('slam-' + k);
     if (el) el.classList.toggle('done', !!d[k]);
   });
+  if (typeof renderMatchupCard === 'function') renderMatchupCard();
 }
 
 function setTheme(t) {
@@ -1092,12 +1279,162 @@ function switchTab(tab) {
   }
 }
 
-/* ==================== SMART TWO-WAY SYNC ==================== */
+/* ==================== SMART TWO-WAY SYNC & TODAY'S MATCHUP ==================== */
+function getPlayerName() {
+  return (appState.sync?.player || 'Me').trim() || 'Me';
+}
+
+function quickSetPlayer(name) {
+  document.getElementById('sync-player-input').value = name;
+  saveSyncConfig();
+  showToast(`Player set to ${name}`);
+}
+
+function toggleMatchupCard() {
+  const card = document.getElementById('matchup-card');
+  const open = card.classList.toggle('open');
+  document.getElementById('matchup-chevron').textContent = open ? '▴' : '▾';
+  if (open) {
+    renderMatchupCard();
+    refreshMatchup(false);
+  }
+}
+
+function parseScoreNum(gameKey, val) {
+  if (!val || val === '—') return null;
+  if (gameKey === 'cw') {
+    const m = String(val).match(/(\d+):(\d+)/);
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  }
+  if (gameKey === 'wor') {
+    const m = String(val).match(/(\d+)\/6/);
+    return m ? Number(m[1]) : null;
+  }
+  if (gameKey === 'sol') {
+    const m = String(val).match(/(\d+)/);
+    return m ? Number(m[1]) : null;
+  }
+  if (gameKey === 'con') {
+    const m = String(val).match(/(\d+)/);
+    return m ? Number(m[1]) : null;
+  }
+  if (gameKey === 'ws') return val === '✓' ? 1 : null;
+  return null;
+}
+
+function renderMatchupCard() {
+  const d = todayStr();
+  const me = getPlayerName();
+  const myDone = appState.dailyDone[d] || {};
+  const myRaw = (appState.dailyScores && appState.dailyScores[d]) || {};
+  const myScores = {
+    cw: myDone.cw ? (myRaw.cw || '✓') : '—',
+    wor: myDone.wor ? (myRaw.wor || '✓') : '—',
+    ws: myDone.ws ? '✓' : '—',
+    sol: myDone.sol ? (myRaw.sol || '✓') : '—',
+    con: myDone.con ? (myRaw.con || '✓') : '—'
+  };
+
+  const cached = (appState.matchupCache && appState.matchupCache.date === d) ? (appState.matchupCache.players || {}) : {};
+  const playersMap = { ...cached, [me]: myScores };
+  const otherNames = Object.keys(playersMap).filter(n => n !== me);
+  const opponent = otherNames[0] || (me.toLowerCase() === 'michelle' ? 'Me' : 'Michelle');
+  const oppScores = playersMap[opponent] || { cw: '—', wor: '—', ws: '—', sol: '—', con: '—' };
+
+  const games = [
+    { key: 'cw', label: '✏️ Crossword' },
+    { key: 'wor', label: '🟩 Wordle' },
+    { key: 'ws', label: '🔍 Search' },
+    { key: 'sol', label: '🃏 Solitaire' },
+    { key: 'con', label: '🔗 Connect' }
+  ];
+
+  let myWins = 0, oppWins = 0;
+  const rowsHtml = games.map(g => {
+    const a = myScores[g.key] || '—';
+    const b = oppScores[g.key] || '—';
+    const na = parseScoreNum(g.key, a);
+    const nb = parseScoreNum(g.key, b);
+    let aWin = false, bWin = false;
+    if (na !== null && nb !== null) {
+      if (g.key !== 'ws') {
+        if (na < nb) { aWin = true; myWins++; }
+        else if (nb < na) { bWin = true; oppWins++; }
+      }
+    } else if (na !== null && nb === null) {
+      aWin = true; myWins++;
+    } else if (nb !== null && na === null) {
+      bWin = true; oppWins++;
+    }
+    return `<tr>
+      <td>${g.label}</td>
+      <td class="${aWin ? 'matchup-win' : ''}">${a}${aWin ? ' 🏆' : ''}</td>
+      <td class="${bWin ? 'matchup-win' : ''}">${b}${bWin ? ' 🏆' : ''}</td>
+    </tr>`;
+  }).join('');
+
+  const wrap = document.getElementById('matchup-table-wrap');
+  if (wrap) {
+    wrap.innerHTML = `<table class="matchup-table">
+      <thead><tr><th>Daily Puzzle</th><th>${me}</th><th>${opponent}</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>`;
+  }
+
+  const pill = document.getElementById('matchup-summary-pill');
+  if (pill) {
+    const hasOpp = otherNames.length > 0;
+    const myCount = ['cw','wor','ws','sol','con'].filter(k => myDone[k]).length;
+    pill.textContent = hasOpp ? `${me} ${myWins} – ${oppWins} ${opponent}` : `${me}: ${myCount}/5 today`;
+  }
+
+  const note = document.getElementById('matchup-note');
+  if (note) {
+    if (!appState.sync.url || !appState.sync.key) {
+      note.textContent = 'Connect Google Sheet sync in ⚙️ on both phones to see live head-to-head scores.';
+    } else if (otherNames.length === 0) {
+      note.textContent = `Waiting for ${opponent} to finish a daily puzzle today (tap Refresh anytime).`;
+    } else {
+      note.textContent = `Live via Google Sheet${appState.sync.lastSync ? ` • Updated ${appState.sync.lastSync}` : ''}`;
+    }
+  }
+}
+
+async function refreshMatchup(manual = true) {
+  const { url, key } = appState.sync;
+  if (!url || !key) {
+    if (manual) showToast('Connect Google Sheet sync in ⚙️ first');
+    return;
+  }
+  if (!navigator.onLine) {
+    if (manual) showToast('Offline — showing local scores');
+    return;
+  }
+  try {
+    const player = getPlayerName();
+    const res = await fetch(`${url}?key=${encodeURIComponent(key)}&player=${encodeURIComponent(player)}&date=${encodeURIComponent(todayStr())}`);
+    const data = await res.json();
+    if (data.ok && data.matchup) {
+      appState.matchupCache = { date: todayStr(), players: data.matchup };
+      appState.sync.lastSync = new Date().toLocaleTimeString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      renderMatchupCard();
+      if (manual) showToast('🏆 Matchup refreshed!');
+    } else if (manual) {
+      showToast('Synced — update Apps Script for live Matchup');
+    }
+  } catch {
+    if (manual) showToast('Could not reach Google Sheet');
+  }
+}
+
 function saveSyncConfig() {
+  appState.sync.player = (document.getElementById('sync-player-input').value || 'Me').trim() || 'Me';
   appState.sync.url = document.getElementById('sync-url-input').value.trim();
   appState.sync.key = document.getElementById('sync-key-input').value.trim();
   appState.sync.auto = document.getElementById('sync-auto-chk').checked;
   saveState(false);
+  renderMatchupCard();
   if (appState.sync.auto && appState.sync.url && appState.sync.key) {
     autoTwoWaySync();
   }
@@ -1107,9 +1444,15 @@ async function autoTwoWaySync() {
   const { url, key, auto } = appState.sync;
   if (!auto || !url || !key || !navigator.onLine) return;
   try {
-    const res = await fetch(`${url}?key=${encodeURIComponent(key)}`);
+    const player = getPlayerName();
+    const res = await fetch(`${url}?key=${encodeURIComponent(key)}&player=${encodeURIComponent(player)}&date=${encodeURIComponent(todayStr())}`);
     const data = await res.json();
     if (!data.ok) return;
+    if (data.matchup) {
+      appState.matchupCache = { date: todayStr(), players: data.matchup };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      renderMatchupCard();
+    }
     if (!data.saveJSON) {
       if (appState.updatedAt > 0) pushStatsToSheet(false);
       return;
@@ -1120,11 +1463,14 @@ async function autoTwoWaySync() {
 
     if (cloudTime > localTime + 1500) {
       const keepSync = appState.sync;
+      const keepMatchup = appState.matchupCache;
       localStorage.setItem(STORAGE_KEY, data.saveJSON);
       appState = loadState();
       appState.sync = { ...appState.sync, ...keepSync, lastSync: new Date().toLocaleTimeString() };
+      if (keepMatchup) appState.matchupCache = keepMatchup;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       updateHeaderIndicators();
+      renderMatchupCard();
       initWordle();
       showToast('☁️ Synced latest progress from cloud');
     } else if (localTime > cloudTime + 1500) {
@@ -1137,23 +1483,38 @@ async function pushStatsToSheet(manual = true) {
   const { url, key } = appState.sync;
   if (!url || !key) { if (manual) showToast('Enter Apps Script URL & Passcode first'); return; }
   const statusEl = document.getElementById('sync-status');
-  if (manual) statusEl.textContent = 'Pushing to Google Sheet...';
+  if (manual && statusEl) statusEl.textContent = 'Pushing to Google Sheet...';
   const device = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Phone' : 'Chromebook';
+  const player = getPlayerName();
+  const d = todayStr();
+  const done = appState.dailyDone[d] || {};
+  const sc = (appState.dailyScores && appState.dailyScores[d]) || {};
+  const todayPayload = {
+    cw: done.cw ? (sc.cw || '✓') : '',
+    wor: done.wor ? (sc.wor || '✓') : '',
+    ws: done.ws ? '✓' : '',
+    sol: done.sol ? (sc.sol || '✓') : '',
+    con: done.con ? (sc.con || '✓') : ''
+  };
   try {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
-        key, device,
-        summary: `Streak:${appState.stats.wordleDaily.streak} | Slams:${appState.grandSlams}`,
+        key, player, device,
+        dailyDate: d,
+        dailyScores: todayPayload,
+        summary: `${player} | Streak:${appState.stats.wordleDaily.streak} | Slams:${appState.grandSlams}`,
         saveJSON: localStorage.getItem(STORAGE_KEY)
       })
     });
     const data = await res.json();
     if (data.ok) {
       appState.sync.lastSync = new Date().toLocaleTimeString();
+      if (data.matchup) appState.matchupCache = { date: d, players: data.matchup };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      statusEl.textContent = `✓ Synced at ${appState.sync.lastSync}`;
+      if (statusEl) statusEl.textContent = `✓ Synced at ${appState.sync.lastSync}`;
+      renderMatchupCard();
       if (manual) showToast('☁️ Pushed to Google Sheet!');
     } else if (manual) {
       showToast('Sync failed: check Passcode');
@@ -1167,18 +1528,20 @@ async function pullStatsFromSheet(manual = true) {
   const { url, key } = appState.sync;
   if (!url || !key) { if (manual) showToast('Enter Apps Script URL & Passcode first'); return; }
   try {
-    const res = await fetch(`${url}?key=${encodeURIComponent(key)}`);
+    const player = getPlayerName();
+    const res = await fetch(`${url}?key=${encodeURIComponent(key)}&player=${encodeURIComponent(player)}&date=${encodeURIComponent(todayStr())}`);
     const data = await res.json();
     if (data.ok && data.saveJSON) {
       const keepSync = appState.sync;
       localStorage.setItem(STORAGE_KEY, data.saveJSON);
       appState = loadState();
       appState.sync = { ...appState.sync, ...keepSync, lastSync: new Date().toLocaleTimeString() };
+      if (data.matchup) appState.matchupCache = { date: todayStr(), players: data.matchup };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       showToast('☁️ Pulled from Google Sheet!');
       location.reload();
     } else if (manual) {
-      showToast(data.ok ? 'Sheet has no save yet' : 'Pull failed: check Passcode');
+      showToast(data.ok ? 'Sheet has no save yet for this player' : 'Pull failed: check Passcode');
     }
   } catch {
     if (manual) showToast('Offline — cannot reach Sheet');
@@ -1239,6 +1602,7 @@ function openModal(id) {
     document.getElementById('st-con-perf').textContent = s.conn.perfect;
   }
   if (id === 'settings-modal') {
+    document.getElementById('sync-player-input').value = appState.sync.player || 'Me';
     document.getElementById('sync-url-input').value = appState.sync.url || '';
     document.getElementById('sync-key-input').value = appState.sync.key || '';
     document.getElementById('sync-auto-chk').checked = appState.sync.auto !== false;
@@ -1321,29 +1685,38 @@ const CW_CLUES = {
   WAGER:"Bet",WAGON:"Car",WAIST:"Belt line",WALTZ:"Dance",WASTE:"Draw pile",WATCH:"Timepiece",WATER:"Ocean H2O",WAVES:"Surf",WEDGE:"Sand club",WHALE:"Giant",WHEAT:"Grain",WHEEL:"Circle",WHERE:"Question",WHISK:"Beater",WHITE:"Tee color",WHOLE:"Complete",WIDTH:"Columns",WINDY:"Breezy",WOMAN:"Lady",WORLD:"Globe",WORRY:"Fret",WORTH:"Value",WRITE:"Pen",WRONG:"Incorrect",
   YACHT:"Sailboat",YEAST:"Riser",YIELD:"Sign",YOUNG:"Youthful",YOUTH:"Kids",ZEBRA:"Equine",ZESTY:"Tangy"
 };
-  
- const CW_5X5_GRIDS = [
-  ["..USE",".ONCE","TRIAL","ICON.","PAN.."],
-  ["..HUG",".TONE","FRUIT","EAST.","EYE.."],
-  ["..CUB",".CONE","FLUID","AUNT.","NET.."],
-  ["..BED",".COME","PLAIN","RUST.","YET.."],
-  ["..SEW",".STAR","WORRY","ORAL.","NEW.."],
-  ["..HOG",".HAVE","NOVEL","OPEN.","DEN.."],
-  ["..HIT",".MESH","LADLE","EDGE.","TEE.."],
-  ["..YOU",".PEAS","SLATE","PASS.","ANT.."],
-  ["..SLY",".ALOE","TREAT","REED.","YAP.."],
-  ["..GEM",".AIDE","TRAIN","WENT.","OAT.."],
-  ["..JOY",".SORE","ATLAS","CALL.","TRY.."],
-  ["..PIG",".PINE","ELECT","MUCH.","USE.."]
-];
 
 const CW_7X7_GRIDS = [
-  ["COG....","OARS...","DRAMA..","..PAR..","..ERROR","...TONE","....WED"],
-  ["ARC....","SALE...","KNEAD..","..AGE..","..RECAP","...ROLE","....YET"],
-  ["ACT....","GAIN...","ERROR..","..EVE..","..DECOY","...LANE","....PEA"],
-  ["RAN....","ICON...","METER..","..EVE..","..DECOY","...RARE","....PET"],
-  ["DAB....","AWAY...","MEDIA..","..GEL..","..ELBOW","...DUNE","....MET"],
-  ["ROD....","ANEW...","MELON..","..TRY..","..ATLAS","...HOLE","....NET"]
+  ["CAT....", "ACRE...", "BEARD..", "..IRE..", "..LOCAL", "...ROLE", "....RED"],
+  ["HER....", "AMID...", "DUNES..", "..SAW..", "..ELECT", "...TEAR", "....PRY"],
+  ["RAM....", "ICED...", "METER..", "..APE..", "..LOCAL", "...TALE", "....PET"],
+  ["ADD....", "SURF...", "HEART..", "..NOR..", "..KNEAD", "...TAPE", "....TEN"],
+  ["TOP....", "OWED...", "ELDER..", "..ACE..", "..LOCAL", "...RATE", "....PET"],
+  ["POT....", "OARS...", "DRAMA..", "..CAR..", "..ERROR", "...TONE", "....WED"],
+  ["ROD....", "ANEW...", "MELON..", "..TRY..", "..ALLEY", "...DOME", "....NUT"],
+  ["MOB....", "EARN...", "TREAT..", "..EMU..", "..DELAY", "...DIRE", "....PEA"],
+  ["PUN....", "IRON...", "ENTER..", "..EVE..", "..DECOY", "...RARE", "....PEA"],
+  ["BAR....", "ARID...", "NEVER..", "..APE..", "..LOCAL", "...TALE", "....PET"],
+  ["END....", "BORE...", "BREAD..", "..AGE..", "..MELON", "...RARE", "....YET"],
+  ["SOD....", "PURE...", "ARENA..", "..SAW..", "..SCARF", "...TRUE", "....END"],
+  ["SOD....", "OARS...", "BRICK..", "..FAN..", "..TREAT", "...FARE", "....DEN"],
+  ["END....", "REEF...", "ATLAS..", "..ACT..", "..YEAST", "...TIER", "....RAY"],
+  ["LEG....", "OARS...", "GRAPE..", "..PEA..", "..HASTE", "...KEEN", "....LAD"],
+  ["OAK....", "PINE...", "TREND..", "..ATE..", "..DELTA", "...RAIN", "....YET"],
+  ["PIT....", "ROAR...", "ONSET..", "..TAR..", "..ELITE", "...MAIN", "....LED"],
+  ["LED....", "OARS...", "GRATE..", "..FAN..", "..TITLE", "...REIN", "....RED"],
+  ["COB....", "OARS...", "WRITE..", "..EAR..", "..FIRST", "...ROPE", "....RAN"],
+  ["ROD....", "EARL...", "DRIED..", "..FAR..", "..TRAIL", "...NICE", "....NET"],
+  ["RAM....", "ORAL...", "DENIM..", "..ONE..", "..RELAY", "...NOTE", "....NET"],
+  ["MOB....", "OWLS...", "PLATE..", "..DEN..", "..EATEN", "...MERE", "....RAT"],
+  ["LED....", "ARID...", "WAVES..", "..OPT..", "..TOAST", "...TILE", "....RYE"],
+  ["EBB....", "LEAF...", "MEDIA..", "..GEL..", "..ELBOW", "...DUNE", "....MET"],
+  ["LED....", "OARS...", "TRACK..", "..FAN..", "..TREAT", "...FATE", "....DEN"],
+  ["GEM....", "ARID...", "PANEL..", "..ONE..", "..RIVAL", "...MERE", "....RED"],
+  ["RAM....", "AGED...", "NOTED..", "..APE..", "..LOCAL", "...TORE", "....RED"],
+  ["PAR....", "ARID...", "LEVER..", "..APE..", "..LOCAL", "...TALE", "....PET"],
+  ["AWE....", "LOAN...", "LEGAL..", "..EMU..", "..RENEW", "...DARE", "....RAT"],
+  ["GAP....", "ARID...", "STEEP..", "..CAR..", "..ELITE", "...TOWN", "....ROD"]
 ];
 
 function generateFull15x15Grid(seed = null) {
@@ -1443,7 +1816,7 @@ function generateFull15x15Grid(seed = null) {
 let cwState = null, cwTimerInterval = null, importedPuzList = [];
 
 function getCwStorageKey(selectVal) {
-  if (selectVal === 'mini5-daily') return `mini5-daily-${todayStr()}`;
+  if (selectVal === 'mini7-daily') return `mini7-daily-${todayStr()}`;
   if (selectVal === 'full-daily') return `full-daily-${todayStr()}`;
   return selectVal;
 }
@@ -1481,7 +1854,7 @@ function resetCurrentCrossword() {
 function initCrossword() {
   populateCwSelector();
   const sel = document.getElementById('cw-puzzle-select');
-  const activeVal = appState.inProgress?.cwActive || 'mini5-daily';
+  const activeVal = appState.inProgress?.cwActive || 'mini7-daily';
   if ([...sel.options].some(o => o.value === activeVal)) sel.value = activeVal;
   loadSelectedCrossword(true);
 
@@ -1495,8 +1868,7 @@ function initCrossword() {
 
 function populateCwSelector() {
   const sel = document.getElementById('cw-puzzle-select');
-  let opts = `<option value="mini5-daily">5×5 Mini: Daily Puzzle</option>` +
-             `<option value="mini5-rand">5×5 Mini: Random New</option>` +
+  let opts = `<option value="mini7-daily">7×7 Mini: Daily Puzzle</option>` +
              `<option value="mini7-rand">7×7 Mini: Random New</option>` +
              `<option value="full-daily">15×15 Full: Daily Puzzle</option>` +
              `<option value="full-rand">15×15 Full: Unlimited New</option>`;
@@ -1506,24 +1878,21 @@ function populateCwSelector() {
 
 function loadSelectedCrossword(allowRestore = true) {
   if (cwState && !cwState.solved) persistCwProgress();
-  const val = document.getElementById('cw-puzzle-select').value;
+  const val = document.getElementById('cw-puzzle-select').value || 'mini7-daily';
   const storeKey = getCwStorageKey(val);
   const saved = allowRestore ? appState.inProgress?.cwMap?.[storeKey] : null;
-  const expectedSize = val.startsWith('full-') ? 15 : (val === 'mini7-rand' ? 7 : (val.startsWith('mini5') ? 5 : null));
+  const expectedSize = val.startsWith('full-') ? 15 : (val.startsWith('mini7') ? 7 : null);
 
   if (saved && saved.puz && saved.cells && (!expectedSize || saved.puz.size === expectedSize)) {
     startCrossword(saved.puz, saved, val);
     return;
   }
 
-  if (val === 'mini5-daily') {
-    const g = CW_5X5_GRIDS[daySeed() % CW_5X5_GRIDS.length];
-    startCrossword({ title: '5×5 Daily Mini', size: 5, grid: g, isMini: true, isDaily: true }, null, val);
-  } else if (val === 'mini5-rand') {
-    const g = CW_5X5_GRIDS[Math.floor(Math.random() * CW_5X5_GRIDS.length)];
-    startCrossword({ title: '5×5 Mini', size: 5, grid: g, isMini: true, isDaily: false }, null, val);
+  if (val === 'mini7-daily') {
+    const g = CW_7X7_GRIDS[daySeed() % CW_7X7_GRIDS.length];
+    startCrossword({ title: '7×7 Daily Mini', size: 7, grid: g, isMini: true, isDaily: true }, null, val);
   } else if (val === 'mini7-rand') {
-    const g = CW_7X7_GRIDS[Math.floor(Math.random() * CW_7X7_GRIDS.length)];
+    const g = pickNoRepeat('cw7', CW_7X7_GRIDS, 1, x => x.join('|'))[0];
     startCrossword({ title: '7×7 Mini', size: 7, grid: g, isMini: true, isDaily: false }, null, val);
   } else if (val === 'full-daily') {
     const g = generateFull15x15Grid(daySeed() + 777);
@@ -1683,12 +2052,73 @@ function handleCwInput(key) {
     return;
   }
   if (/^[A-Z]$/.test(key)) {
+    const wasEmpty = !cell.val;
     cell.val = key; cell.pencil = cwState.pencil; cell.wrong = false; cell.checkedOk = false;
-    moveCwCursor(1);
+    advanceCwAfterType(wasEmpty);
     checkCwVictory();
     persistCwProgress();
     renderCrossword();
   }
+}
+
+
+function advanceCwAfterType(wasEmpty) {
+  const wordCells = getActiveWordCells();
+  const idx = wordCells.findIndex(wc => wc.r === cwState.r && wc.c === cwState.c);
+
+  // 1. Skip ahead to the next open (empty) square in the current word
+  const nextEmptyInWord = wordCells.slice(idx + 1).find(wc => !wc.val);
+  if (nextEmptyInWord) {
+    cwState.r = nextEmptyInWord.r;
+    cwState.c = nextEmptyInWord.c;
+    return;
+  }
+
+  // 2. If user is intentionally overwriting an already-filled word, step to next letter in the word
+  if (!wasEmpty && idx !== -1 && idx < wordCells.length - 1) {
+    cwState.r = wordCells[idx + 1].r;
+    cwState.c = wordCells[idx + 1].c;
+    return;
+  }
+
+  // 3. If an earlier square in this same word is still empty, jump to it
+  const earlierEmpty = wordCells.find(wc => !wc.val);
+  if (earlierEmpty) {
+    cwState.r = earlierEmpty.r;
+    cwState.c = earlierEmpty.c;
+    return;
+  }
+
+  // 4. Current word is complete — jump to the next clue with an open square
+  const entries = [
+    ...Object.keys(cwState.numberMap.across).map(n => ({ dir: 'across', num: Number(n) })),
+    ...Object.keys(cwState.numberMap.down).map(n => ({ dir: 'down', num: Number(n) }))
+  ];
+  const curStart = wordCells[0]?.num;
+  const startIdx = entries.findIndex(e => e.dir === cwState.dir && e.num === curStart);
+  for (let step = 1; step <= entries.length; step++) {
+    const e = entries[(startIdx + step + entries.length) % entries.length];
+    let sr = -1, sc = -1;
+    for (let r = 0; r < cwState.N; r++) {
+      for (let c = 0; c < cwState.N; c++) {
+        if (cwState.cells[r][c].num === e.num) { sr = r; sc = c; break; }
+      }
+      if (sr !== -1) break;
+    }
+    if (sr === -1) continue;
+    const prevDir = cwState.dir, prevR = cwState.r, prevC = cwState.c;
+    cwState.dir = e.dir; cwState.r = sr; cwState.c = sc;
+    const targetCells = getActiveWordCells();
+    const firstEmpty = targetCells.find(tc => !tc.val);
+    if (firstEmpty) {
+      cwState.r = firstEmpty.r;
+      cwState.c = firstEmpty.c;
+      return;
+    }
+    cwState.dir = prevDir; cwState.r = prevR; cwState.c = prevC;
+  }
+
+  moveCwCursor(1);
 }
 
 function moveCwCursor(step) {
@@ -1726,7 +2156,7 @@ function checkCwVictory() {
     else { s.fullSolved++; if (s.fullBest === null || cwState.seconds < s.fullBest) s.fullBest = cwState.seconds; }
     if (!cwState.usedAssist) s.clean++;
     persistCwProgress();
-    if (cwState.puz.isDaily) markDailyComplete('cw'); else saveState(true);
+    if (cwState.puz.isDaily) markDailyComplete('cw', fmtTime(cwState.seconds)); else saveState(true);
     launchConfetti('win');
     showToast(`🎉 Crossword Solved in ${fmtTime(cwState.seconds)}!`);
   }
@@ -1946,7 +2376,7 @@ function recordWordleFinish(won, numGuesses) {
     if (won) { wd.won++; wd.streak++; wd.maxStreak = Math.max(wd.maxStreak, wd.streak); wd.dist[numGuesses-1]++; showToast(['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][numGuesses-1]); }
     else { wd.streak = 0; showToast(`Word was ${wState.target}`); }
     persistDailyWordleBoard();
-    if (won) markDailyComplete('wor'); else saveState(true);
+    if (won) markDailyComplete('wor', `${numGuesses}/6`); else saveState(true);
   } else {
     appState.stats.wordleUnlim.played++; if (won) appState.stats.wordleUnlim.won++;
     saveState(false);
@@ -1990,50 +2420,87 @@ function renderWordle() {
 
 /* ==================== 3. CLASSIC WORD SEARCH (12x12) ==================== */
 const WS_PACKS = [
-  { name: 'Daily Mix', words: ['FAIRWAY','BIRDIE','COASTAL','MARINA','EXPRESS','CABOOSE','MAPLE','CEDAR','BOURBON','PUZZLE'] },
-  { name: 'Golf & Links', words: ['DRIVER','BUNKER','EAGLE','CADDIE','PUTTER','WEDGE','GREENS','IRONS','BOGEY','LINKS'] },
-  { name: 'Beach & Ocean', words: ['DOLPHIN','PELICAN','SANDBAR','SURFING','SEAGULL','SHELLS','SUNSET','MARLIN','BREEZE','HARBOR'] },
-  { name: 'Trains & Travel', words: ['ENGINE','SLEEPER','TRESTLE','STATION','TICKET','WINDOW','TUNNEL','BRIDGE','COACH','TRACKS'] },
-  { name: 'Kitchen & Grill', words: ['SKILLET','SPATULA','BRISKET','ROASTED','CINNAMON','GARLIC','PEPPER','SIMMER','SAUCE','PLATTER'] },
-  { name: 'National Parks', words: ['CANYON','GLACIER','REDWOOD','GEYSER','SUMMIT','TRAILHEAD','CASCADE','MEADOW','VALLEY','PINECONE'] },
-  { name: 'Space & Sky', words: ['GALAXY','NEBULA','ECLIPSE','METEOR','JUPITER','SATURN','COMETS','GRAVITY','ORBITAL','SOLSTICE'] },
-  { name: 'Music & Sound', words: ['GUITAR','TRUMPET','MELODY','RHYTHM','CHORUS','HARMONY','ACOUSTIC','CONCERT','VIOLIN','BALLAD'] },
-  { name: 'Garden & Patio', words: ['PERGOLA','TRELLIS','COMPOST','LANTERN','BLOOMING','LAVENDER','PRUNING','HAMMOCK','PAVERS','FOUNTAIN'] },
-  { name: 'Coffee & Cafe', words: ['ESPRESSO','ROASTER','BARISTA','CARAMEL','CORTADO','FRENCH','GRINDER','ARABICA','FROTHER','PASTRY'] },
-  { name: 'Sports Arena', words: ['STADIUM','REFEREE','OVERTIME','CAPTAIN','PENALTY','PLAYOFF','TROPHY','WHISTLE','BLEACHER','INNING'] },
-  { name: 'Weather Watch', words: ['MONSOON','CYCLONE','DRIZZLE','THUNDER','RAINBOW','BAROMETER','FORECAST','BLIZZARD','HUMIDITY','SQUALL'] },
-  { name: 'Sailing & Boats', words: ['ANCHOR','COMPASS','STARBOARD','HALYARD','SCHOONER','CATAMARAN','CAPSIZE','RUDDER','DINGHY','MOORING'] },
-  { name: 'Classic Games', words: ['CHECKERS','DOMINOES','CRIBBAGE','MAHJONG','BACKGAMMON','SOLITAIRE','SCRABBLE','EUCHRE','PINOCHLE','YAHTZEE'] },
-  { name: 'World Capitals', words: ['LISBON','VIENNA','OTTAWA','DUBLIN','ATHENS','PRAGUE','MADRID','TOKYO','NAIROBI','REYKJAVIK'] },
-  { name: 'Autumn & Harvest', words: ['PUMPKIN','ORCHARD','SCARECROW','FLANNEL','BONFIRE','CHESTNUT','HARVEST','HAYRIDE','EQUINOX','ACORNS'] }
+  { name: 'Daily Mix', words: ['FAIRWAY','BIRDIE','COASTAL','MARINA','EXPRESS','CABOOSE','MAPLE','CEDAR','BOURBON','PUZZLE','SUNSET','HARBOR','ANCHOR','SKILLET','GUITAR','LANTERN','ORCHARD','COMPASS','GALAXY','BREEZE'] },
+  { name: 'Golf & Links', words: ['DRIVER','BUNKER','EAGLE','CADDIE','PUTTER','WEDGE','GREENS','IRONS','BOGEY','LINKS','FAIRWAY','BIRDIE','DIVOT','CHIPPING','PARTHREE','TEEBOX','FLAGPIN','MULLIGAN','CLUBS','STROKE'] },
+  { name: 'Beach & Ocean', words: ['DOLPHIN','PELICAN','SANDBAR','SURFING','SEAGULL','SHELLS','SUNSET','MARLIN','BREEZE','HARBOR','CORAL','TIDEPOOL','BOARDWALK','BREAKER','KELP','OYSTER','SEASHELL','COAST','DUNES','WAVES'] },
+  { name: 'Trains & Travel', words: ['ENGINE','SLEEPER','TRESTLE','STATION','TICKET','WINDOW','TUNNEL','BRIDGE','COACH','TRACKS','CABOOSE','BOXCAR','DEPOT','WHISTLE','RAILWAY','EXPRESS','CONDUCTOR','PLATFORM','STEAM','SIGNAL'] },
+  { name: 'Kitchen & Grill', words: ['SKILLET','SPATULA','BRISKET','ROASTED','CINNAMON','GARLIC','PEPPER','SIMMER','SAUCE','PLATTER','GRILL','WHISK','SMOKER','MARINADE','BUTCHER','APRON','COLANDER','SEASONING','OVEN','BASTE'] },
+  { name: 'National Parks', words: ['CANYON','GLACIER','REDWOOD','GEYSER','SUMMIT','TRAILHEAD','CASCADE','MEADOW','VALLEY','PINECONE','RANGER','TIMBER','OVERLOOK','RAPIDS','GRANITE','WILDLIFE','CAMPFIRE','BACKPACK','CREEK','RIDGE'] },
+  { name: 'Space & Sky', words: ['GALAXY','NEBULA','ECLIPSE','METEOR','JUPITER','SATURN','COMETS','GRAVITY','ORBITAL','SOLSTICE','CRATER','PLANET','QUASAR','AURORA','STARDOM','COSMOS','LAUNCH','EQUINOX','LUNAR','VENUS'] },
+  { name: 'Music & Sound', words: ['GUITAR','TRUMPET','MELODY','RHYTHM','CHORUS','HARMONY','ACOUSTIC','CONCERT','VIOLIN','BALLAD','TEMPO','ENCORE','SYMPHONY','BANJO','CLARINET','SOPRANO','OCTAVE','TREBLE','CHORD','PIANO'] },
+  { name: 'Garden & Patio', words: ['PERGOLA','TRELLIS','COMPOST','LANTERN','BLOOMING','LAVENDER','PRUNING','HAMMOCK','PAVERS','FOUNTAIN','PLANTER','MULCH','TROWEL','MARIGOLD','FIREPIT','GAZEBO','ROSEBUSH','PATIO','SEEDS','SHRUB'] },
+  { name: 'Coffee & Cafe', words: ['ESPRESSO','ROASTER','BARISTA','CARAMEL','CORTADO','FRENCH','GRINDER','ARABICA','FROTHER','PASTRY','LATTE','MOCHA','CREMA','FILTER','POUROVER','MACCHIATO','SCONE','MUFFIN','BEANS','AROMA'] },
+  { name: 'Sports Arena', words: ['STADIUM','REFEREE','OVERTIME','CAPTAIN','PENALTY','PLAYOFF','TROPHY','WHISTLE','BLEACHER','INNING','SHUTOUT','ROSTER','DEFENSE','HALFTIME','TAILGATE','RIVALRY','COACH','BANNER','SCORE','ARENA'] },
+  { name: 'Weather Watch', words: ['MONSOON','CYCLONE','DRIZZLE','THUNDER','RAINBOW','BAROMETER','FORECAST','BLIZZARD','HUMIDITY','SQUALL','BREEZE','CUMULUS','GUSTING','SUNSHINE','FROST','HAIL','ISOBAR','TORNADO','CLOUD','SLEET'] },
+  { name: 'Sailing & Boats', words: ['ANCHOR','COMPASS','STARBOARD','HALYARD','SCHOONER','CATAMARAN','CAPSIZE','RUDDER','DINGHY','MOORING','MAINSAIL','BOWLINE','MARINA','PONTOON','GALLEY','KNOTS','PORTWAY','RIGGING','STERN','YACHT'] },
+  { name: 'Classic Games', words: ['CHECKERS','DOMINOES','CRIBBAGE','MAHJONG','BACKGAMMON','SOLITAIRE','SCRABBLE','EUCHRE','PINOCHLE','YAHTZEE','BRIDGE','HEARTS','SPADES','CANASTA','CHESS','FARKLE','RUMMY','POKER','DICE','BOARD'] },
+  { name: 'World Capitals', words: ['LISBON','VIENNA','OTTAWA','DUBLIN','ATHENS','PRAGUE','MADRID','TOKYO','NAIROBI','REYKJAVIK','BERLIN','SEOUL','CAIRO','OSLO','WARSAW','HANOI','LIMA','BERN','ROME','PARIS'] },
+  { name: 'Autumn & Harvest', words: ['PUMPKIN','ORCHARD','SCARECROW','FLANNEL','BONFIRE','CHESTNUT','HARVEST','HAYRIDE','EQUINOX','ACORNS','CIDER','FOLIAGE','COBBLER','SWEATER','NUTMEG','CORNMAZE','MAPLE','AUTUMN','APPLE','LEAVES'] }
 ];
 
 let wsState = null;
 
 function initWordSearch() {
-  const sel = document.getElementById('ws-theme-select');
-  sel.innerHTML = WS_PACKS.map((p, i) => `<option value="${i}">${p.name}</option>`).join('') + `<option value="random">🎲 Random Mix</option>`;
   const saved = appState.inProgress?.ws;
   if (saved && saved.state && !saved.state.over) {
-    if ([...sel.options].some(o => o.value === saved.selectVal)) sel.value = saved.selectVal;
-    wsState = { ...saved.state, dragStart: null, dragPath: [], tapStart: null };
+    const mode = saved.mode || (saved.state.isDaily ? 'daily' : 'unlimited');
+    if (mode === 'daily' && saved.date !== todayStr()) {
+      setWsMode('daily');
+      return;
+    }
+    wsState = { ...saved.state, mode, themeLabel: saved.themeLabel || (mode === 'daily' ? 'Daily Mix' : 'Random Mix'), dragStart: null, dragPath: [], tapStart: null };
+    updateWsModeButtons();
     renderWordSearch();
   } else {
-    startWordSearch('0');
+    setWsMode('daily');
   }
 }
 
-function startWordSearch(idx) {
-  const N = 12;
-  let words;
-  if (idx === 'random') {
-    words = pickNoRepeat('ws', WS_PACKS.flatMap(p => p.words), 10);
-  } else if (idx === '0') {
-    const all = WS_PACKS.flatMap(p => p.words);
-    let s = daySeed(); const rnd = () => { s = (s*9301+49297)%233280; return s/233280; };
-    words = [...all].sort(() => rnd() - 0.5).slice(0, 10);
+function updateWsModeButtons() {
+  const mode = wsState?.mode || 'daily';
+  document.getElementById('ws-mode-daily').classList.toggle('btn-primary', mode === 'daily');
+  document.getElementById('ws-mode-unlimited').classList.toggle('btn-primary', mode === 'unlimited');
+  document.getElementById('ws-new-btn').style.display = mode === 'unlimited' ? 'inline-flex' : 'none';
+}
+
+function setWsMode(mode) {
+  if (mode === 'daily') {
+    const saved = appState.inProgress?.ws;
+    if (saved && saved.mode === 'daily' && saved.date === todayStr() && saved.state && !saved.state.over) {
+      wsState = { ...saved.state, mode: 'daily', themeLabel: 'Daily Mix', dragStart: null, dragPath: [], tapStart: null };
+      updateWsModeButtons();
+      renderWordSearch();
+      return;
+    }
+    startWordSearch('daily');
   } else {
-    words = [...WS_PACKS[Number(idx)].words];
+    newUnlimitedWordSearch();
+  }
+}
+
+function newUnlimitedWordSearch() {
+  startWordSearch('unlimited');
+}
+
+function startWordSearch(mode) {
+  const N = 12;
+  let words, themeLabel;
+  let rng = Math.random;
+  if (mode === 'daily') {
+    const all = [...new Set(WS_PACKS.flatMap(p => p.words))];
+    let s = daySeed(); rng = () => { s = (s*9301+49297)%233280; return s/233280; };
+    words = [...all].sort(() => rng() - 0.5).slice(0, 22);
+    themeLabel = 'Daily Mix';
+  } else {
+    if (Math.random() < 0.65) {
+      const pack = pickNoRepeat('ws_packs', WS_PACKS.slice(1), 1, p => p.name)[0];
+      words = [...pack.words];
+      themeLabel = pack.name;
+    } else {
+      const all = [...new Set(WS_PACKS.flatMap(p => p.words))];
+      words = pickNoRepeat('ws', all, 22);
+      themeLabel = 'Random Mix';
+    }
   }
 
   const grid = Array.from({ length: N }, () => Array(N).fill(''));
@@ -2041,34 +2508,44 @@ function startWordSearch(idx) {
   const dirs = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[1,-1],[-1,-1]];
 
   words.sort((a,b) => b.length - a.length).forEach(word => {
-    for (let attempt = 0; attempt < 120; attempt++) {
-      const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
-      const r0 = Math.floor(Math.random() * N), c0 = Math.floor(Math.random() * N);
+    if (placed.length >= 18) return;
+    let best = null, bestOverlaps = -1;
+    for (let attempt = 0; attempt < 220; attempt++) {
+      const [dr, dc] = dirs[Math.floor(rng() * dirs.length)];
+      const r0 = Math.floor(rng() * N), c0 = Math.floor(rng() * N);
       const rEnd = r0 + dr * (word.length - 1), cEnd = c0 + dc * (word.length - 1);
       if (rEnd < 0 || rEnd >= N || cEnd < 0 || cEnd >= N) continue;
-      let ok = true;
+      let ok = true, overlaps = 0;
       for (let k = 0; k < word.length; k++) {
         const ch = grid[r0 + dr*k][c0 + dc*k];
-        if (ch && ch !== word[k]) { ok = false; break; }
-      }
-      if (ok) {
-        const coords = [];
-        for (let k = 0; k < word.length; k++) {
-          grid[r0 + dr*k][c0 + dc*k] = word[k];
-          coords.push(`${r0+dr*k},${c0+dc*k}`);
+        if (ch) {
+          if (ch !== word[k]) { ok = false; break; }
+          overlaps++;
         }
-        placed.push({ word, coords, found: false });
-        break;
       }
+      if (ok && overlaps > bestOverlaps) {
+        bestOverlaps = overlaps;
+        best = { r0, c0, dr, dc };
+        if (overlaps >= 2) break;
+      }
+    }
+    if (best) {
+      const coords = [];
+      for (let k = 0; k < word.length; k++) {
+        grid[best.r0 + best.dr*k][best.c0 + best.dc*k] = word[k];
+        coords.push(`${best.r0 + best.dr*k},${best.c0 + best.dc*k}`);
+      }
+      placed.push({ word, coords, found: false });
     }
   });
 
   const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!grid[r][c]) grid[r][c] = alpha[Math.floor(Math.random()*26)];
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!grid[r][c]) grid[r][c] = alpha[Math.floor(rng()*26)];
 
-  wsState = { N, grid, placed, isDaily: idx === '0', dragStart: null, dragPath: [], tapStart: null, over: false };
+  wsState = { N, grid, placed, mode, themeLabel, isDaily: mode === 'daily', dragStart: null, dragPath: [], tapStart: null, over: false };
   appState.stats.ws.played++;
   saveState(false);
+  updateWsModeButtons();
   renderWordSearch();
 }
 
@@ -2093,7 +2570,7 @@ function checkWsSelection(path) {
     if (wsState.placed.every(p => p.found)) {
       wsState.over = true;
       appState.stats.ws.won++;
-      if (wsState.isDaily) markDailyComplete('ws'); else saveState(true);
+      if (wsState.isDaily) markDailyComplete('ws', '✓'); else saveState(true);
       launchConfetti('win');
       showToast('🎉 All Words Found!');
     } else {
@@ -2158,8 +2635,14 @@ function renderWordSearch() {
     renderWordSearch();
   };
 
-  saveBoardProgress('ws', wsState.over ? null : { selectVal: document.getElementById('ws-theme-select').value, state: { N: wsState.N, grid: wsState.grid, placed: wsState.placed, isDaily: wsState.isDaily, over: wsState.over } });
+  saveBoardProgress('ws', wsState.over ? null : {
+    mode: wsState.mode,
+    date: todayStr(),
+    themeLabel: wsState.themeLabel,
+    state: { N: wsState.N, grid: wsState.grid, placed: wsState.placed, isDaily: wsState.isDaily, over: wsState.over }
+  });
   const foundCount = wsState.placed.filter(p => p.found).length;
+  document.getElementById('ws-theme-label').textContent = wsState.themeLabel || 'Words to Find';
   document.getElementById('ws-found-count').textContent = foundCount;
   document.getElementById('ws-total-count').textContent = wsState.placed.length;
   document.getElementById('ws-words').innerHTML = wsState.placed.map(p => `<span class="ws-tag ${p.found?'done':''}">${p.word}</span>`).join('');
@@ -2335,7 +2818,7 @@ function solConsumeMove() {
     solState.over = true; appState.stats.sol.won++;
     if (!solState.usedAssist) appState.stats.sol.clean++;
     if (appState.stats.sol.bestMoves === null || solState.movesUsed < appState.stats.sol.bestMoves) appState.stats.sol.bestMoves = solState.movesUsed;
-    if (solState.isDaily) markDailyComplete('sol'); else saveState(true);
+    if (solState.isDaily) markDailyComplete('sol', `${solState.movesUsed} moves`); else saveState(true);
     launchConfetti('win');
     showToast(`🎉 Board Cleared in ${solState.movesUsed} moves!`);
   } else if (solState.movesLeft <= 0) {
@@ -2548,8 +3031,9 @@ function renderSolitaire() {
 
   const fEl = document.getElementById('sol-foundations');
   fEl.innerHTML = solState.foundations.map((slot, i) => {
-    if (!slot) return `<div class="foundation-slot" data-fidx="${i}" onclick="solClickFoundation(${i})"><div class="f-title"><span>OPEN SLOT</span><span>★</span></div><div class="f-words" style="color:var(--text-muted)">Drop ★ Category</div></div>`;
-    return `<div class="foundation-slot active-cat" data-fidx="${i}" onclick="solClickFoundation(${i})"><div class="f-title"><span>★ ${slot.cat}</span><span>${slot.words.length}/4</span></div><div class="f-words">${slot.words.length ? slot.words.join(', ') : 'Ready...'}</div></div>`;
+    if (!slot) return `<div class="foundation-slot" data-fidx="${i}" onclick="solClickFoundation(${i})"><div class="f-title"><span>OPEN SLOT</span><span>★</span></div><div class="f-words">Drop ★ Category</div></div>`;
+    const dots = [0,1,2,3].map(n => `<span class="f-dot ${n < slot.words.length ? 'filled' : ''}"></span>`).join('');
+    return `<div class="foundation-slot active-cat" data-fidx="${i}" onclick="solClickFoundation(${i})"><div><div class="f-title"><span>★ ${slot.cat}</span><span>${slot.words.length}/4</span></div><div class="f-words">${slot.words.length ? slot.words.join(', ') : 'Ready...'}</div></div><div class="f-dots">${dots}</div></div>`;
   }).join('');
 
   const tEl = document.getElementById('sol-tableau');
@@ -2560,8 +3044,15 @@ function renderSolitaire() {
     colEl.dataset.colidx = cIdx;
     colEl.onclick = () => { if (!col.length && solState.selected) solDropOnTableau(cIdx); };
     if (!col.length) {
-      colEl.innerHTML = `<div style="text-align:center;font-size:0.72rem;color:var(--text-muted);margin-top:20px">Empty</div>`;
+      colEl.innerHTML = `<div style="text-align:center;font-size:0.72rem;color:rgba(255,253,245,0.5);margin-top:24px">Empty</div>`;
     } else {
+      const hiddenCount = col.filter(c => !c.faceUp).length;
+      if (hiddenCount > 0) {
+        const badge = document.createElement('div');
+        badge.className = 'sol-hidden-badge';
+        badge.textContent = `${hiddenCount} hidden`;
+        colEl.appendChild(badge);
+      }
       col.forEach((card, rIdx) => {
         const cEl = document.createElement('div');
         if (!card.faceUp) {
@@ -2682,26 +3173,112 @@ const CONN_PUZZLES = [
 
 let connState = null;
 
+function buildConnectionsFromPool(seed = null) {
+  const easy = SOL_CAT_POOL.filter(c => c.tier === 'easy');
+  const med = SOL_CAT_POOL.filter(c => c.tier === 'medium');
+  const hard = SOL_CAT_POOL.filter(c => c.tier === 'hard');
+  let picks;
+  if (seed !== null) {
+    let s = seed;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const shuf = arr => [...arr].sort(() => rnd() - 0.5);
+    const seenWords = new Set();
+    const takeDistinct = (arr, n) => {
+      const out = [];
+      for (const c of shuf(arr)) {
+        if (c.words.some(w => seenWords.has(w))) continue;
+        c.words.forEach(w => seenWords.add(w));
+        out.push(c);
+        if (out.length === n) break;
+      }
+      return out;
+    };
+    picks = [...takeDistinct(easy, 1), ...takeDistinct(med, 2), ...takeDistinct(hard, 1)];
+  } else {
+    const seenWords = new Set();
+    const chosen = [];
+    const candidates = pickNoRepeat('conn_cats', SOL_CAT_POOL, 12, c => c.name);
+    for (const c of candidates) {
+      if (c.words.some(w => seenWords.has(w))) continue;
+      c.words.forEach(w => seenWords.add(w));
+      chosen.push(c);
+      if (chosen.length === 4) break;
+    }
+    picks = chosen;
+  }
+  return {
+    title: seed !== null ? 'Daily Connections' : 'Unlimited Connections',
+    groups: picks.map(c => ({ category: c.name, words: [...c.words] }))
+  };
+}
+
 function initConnections() {
-  const sel = document.getElementById('conn-select');
-  sel.innerHTML = CONN_PUZZLES.map((p, i) => `<option value="${i}">${p.title}</option>`).join('');
   const saved = appState.inProgress?.conn;
   if (saved && saved.state && !saved.state.over) {
-    if ([...sel.options].some(o => o.value === saved.selectVal)) sel.value = saved.selectVal;
-    connState = { ...saved.state, selected: [] };
+    const mode = saved.mode || (saved.state.isDaily ? 'daily' : 'unlimited');
+    if (mode === 'daily' && saved.date !== todayStr()) {
+      setConnMode('daily');
+      return;
+    }
+    connState = { ...saved.state, mode, selected: [] };
+    updateConnModeButtons();
     renderConnections();
   } else {
-    loadConnections('0');
+    setConnMode('daily');
   }
 }
 
-function loadConnections(idx) {
-  const puz = CONN_PUZZLES[Number(idx)] || CONN_PUZZLES[0];
+function updateConnModeButtons() {
+  const mode = connState?.mode || 'daily';
+  document.getElementById('conn-mode-daily').classList.toggle('btn-primary', mode === 'daily');
+  document.getElementById('conn-mode-unlimited').classList.toggle('btn-primary', mode === 'unlimited');
+  document.getElementById('conn-new-btn').style.display = mode === 'unlimited' ? 'inline-flex' : 'none';
+}
+
+function setConnMode(mode) {
+  if (mode === 'daily') {
+    const saved = appState.inProgress?.conn;
+    if (saved && saved.mode === 'daily' && saved.date === todayStr() && saved.state && !saved.state.over) {
+      connState = { ...saved.state, mode: 'daily', selected: [] };
+      updateConnModeButtons();
+      renderConnections();
+      return;
+    }
+    // Rotate through hand-crafted puzzles + endless daily mixes using daySeed()
+    const seed = daySeed();
+    const slot = seed % (CONN_PUZZLES.length + 24);
+    const puz = slot < CONN_PUZZLES.length ? CONN_PUZZLES[slot] : buildConnectionsFromPool(seed + 313);
+    startConnectionsBoard(puz, 'daily', seed);
+  } else {
+    newUnlimitedConnections();
+  }
+}
+
+function newUnlimitedConnections() {
+  let puz;
+  if (Math.random() < 0.45) {
+    puz = pickNoRepeat('conn_presets', CONN_PUZZLES, 1, p => p.title)[0];
+  } else {
+    puz = buildConnectionsFromPool(null);
+  }
+  startConnectionsBoard(puz, 'unlimited', null);
+}
+
+function startConnectionsBoard(puz, mode, seed = null) {
   const tiles = [];
   puz.groups.forEach((g, tier) => g.words.forEach(w => tiles.push({ word: w, tier, category: g.category })));
-  tiles.sort(() => Math.random() - 0.5);
-  connState = { isDaily: idx === '0', groups: puz.groups, remaining: tiles, solved: [], selected: [], mistakes: 0, over: false };
-  appState.stats.conn.played++; saveState(false); renderConnections();
+  if (seed !== null) {
+    let s = seed + 91;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    tiles.sort(() => rnd() - 0.5);
+  } else {
+    tiles.sort(() => Math.random() - 0.5);
+  }
+  connState = { mode, isDaily: mode === 'daily', groups: puz.groups, remaining: tiles, solved: [], selected: [], mistakes: 0, over: false };
+  appState.stats.conn.played++;
+  saveState(false);
+  updateConnModeButtons();
+  renderConnections();
 }
 
 function shuffleConnections() { if (connState && !connState.over) { connState.remaining.sort(() => Math.random() - 0.5); renderConnections(); } }
@@ -2729,7 +3306,7 @@ function submitConnections() {
       connState.over = true;
       const st = appState.stats.conn; st.won++; st.streak++; st.maxStreak = Math.max(st.maxStreak, st.streak);
       if (connState.mistakes === 0) st.perfect++;
-      if (connState.isDaily) markDailyComplete('con'); else saveState(true);
+      if (connState.isDaily) markDailyComplete('con', `${connState.mistakes} mistakes`); else saveState(true);
       launchConfetti('win');
       showToast('🎉 Connections Solved!');
     } else {
@@ -2754,14 +3331,14 @@ function submitConnections() {
 }
 
 function renderConnections() {
-  saveBoardProgress('conn', connState.over ? null : { selectVal: document.getElementById('conn-select').value, state: connState });
+  saveBoardProgress('conn', connState.over ? null : { mode: connState.mode, date: todayStr(), state: connState });
   document.getElementById('conn-submit-btn').disabled = connState.selected.length !== 4 || connState.over;
   document.getElementById('conn-solved').innerHTML = connState.solved.map(s => {
     const cls = s.fresh ? 'cat-pulse' : '';
     s.fresh = false;
     return `<div class="conn-banner tier-${s.tier} ${cls}"><div style="font-weight:900;font-size:0.88rem">${s.category}</div><div style="font-size:0.8rem;font-weight:600;margin-top:2px">${s.words.join(', ')}</div></div>`;
   }).join('');
-  document.getElementById('conn-grid').innerHTML = connState.remaining.map(t => `<div class="conn-tile ${connState.selected.includes(t.word)?'selected':''}" onclick="toggleConnTile('${t.word.replace(/'/g,"\\'")}')">${t.word}</div>`).join('');
+  document.getElementById('conn-grid').innerHTML = connState.remaining.map(t => `<div class="conn-tile ${connState.selected.includes(t.word)?'selected':''}" onclick="toggleConnTile('${t.word.replace(/'/g,"\'")}')">${t.word}</div>`).join('');
   for (let i = 0; i < 4; i++) document.getElementById(`m-dot-${i}`).classList.toggle('used', i < connState.mistakes);
 }
 
