@@ -155,8 +155,11 @@
     max-width: 1020px;
     margin: 9px auto 0;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 5px;
+  }
+  @media (max-width: 640px) {
+    nav.tabs { grid-template-columns: repeat(3, 1fr); }
   }
   .tab-btn {
     background: var(--surface-2);
@@ -646,6 +649,188 @@
   .tab-col .sol-card.pic-card + .sol-card { margin-top: -6px; }
   .f-words.pic-words { font-size: 1.05rem; letter-spacing: 2px; line-height: 1.25; }
 
+  .sol-card.locked {
+    cursor: not-allowed;
+    filter: saturate(0.75);
+  }
+  .sol-card.lock-gold {
+    border-color: #d99b26;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(217, 155, 38, 0.1) 0 6px,
+      rgba(255, 253, 248, 0.96) 6px 12px
+    );
+  }
+  .sol-card.lock-silver {
+    border-color: #64748b;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(100, 116, 139, 0.14) 0 6px,
+      rgba(255, 253, 248, 0.96) 6px 12px
+    );
+  }
+  .sol-badge-corner {
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 3px 4px;
+    border-radius: 999px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    z-index: 4;
+  }
+  .sol-badge-gold {
+    background: #fef3c7;
+    border: 1.5px solid #d99b26;
+  }
+  .sol-badge-silver {
+    background: #e2e8f0;
+    border: 1.5px solid #64748b;
+  }
+  @keyframes unlockPop {
+    0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.85); }
+    55% { transform: scale(1.07); box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+    100% { transform: scale(1); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22); }
+  }
+  .sol-card.just-unlocked { animation: unlockPop 0.55s ease; }
+
+  /* TRIPEAKS SOLITAIRE */
+  .tp-table {
+    background: radial-gradient(ellipse at 50% 25%, #276e61 0%, #1c544a 65%, #143f37 100%);
+    border: 3px solid #10332c;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.35), var(--shadow);
+    border-radius: 16px;
+    padding: 14px 8px 14px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  [data-theme="light"] .tp-table {
+    background: radial-gradient(ellipse at 50% 25%, #216e54 0%, #17523e 68%, #103c2d 100%);
+    border-color: #0d3125;
+  }
+  [data-theme="oled"] .tp-table {
+    background: radial-gradient(ellipse at 50% 25%, #123831 0%, #0a221e 70%, #051412 100%);
+    border-color: #1c443c;
+  }
+  .tp-board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 10 / 4.8;
+    min-height: 175px;
+    margin: 0 auto 14px;
+    user-select: none;
+  }
+  .tp-card {
+    position: absolute;
+    width: 9.2%;
+    aspect-ratio: 0.72;
+    border-radius: 7px;
+    background: #fffdf8;
+    border: 1.5px solid #d5cab3;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.32);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: transform 0.14s ease, opacity 0.2s ease;
+  }
+  .tp-card.red { color: #c82333; }
+  .tp-card.black { color: #1a2422; }
+  .tp-card.face-down {
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 4px, transparent 4px 8px),
+      linear-gradient(145deg, #2d958b 0%, #1d645d 100%);
+    border-color: rgba(255, 253, 245, 0.45);
+    cursor: default;
+  }
+  .tp-card.face-down * { display: none; }
+  .tp-card.covered:not(.face-down) { filter: brightness(0.92); cursor: default; }
+  .tp-card.cleared { opacity: 0; pointer-events: none; transform: translateY(16px) scale(0.75); }
+  .tp-card.flipped { animation: tpFlipIn 0.24s ease; }
+  @keyframes tpFlipIn {
+    0% { transform: scaleX(0.15); }
+    100% { transform: scaleX(1); }
+  }
+  .tp-rank { font-size: clamp(0.68rem, 2.5vw, 1.05rem); line-height: 1; }
+  .tp-suit { font-size: clamp(0.7rem, 2.4vw, 1.05rem); line-height: 1; margin-top: 2px; }
+  .tp-dock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 253, 245, 0.2);
+  }
+  .tp-pile-card {
+    width: 64px;
+    height: 88px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .tp-stock {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 6px, transparent 6px 12px),
+      linear-gradient(145deg, #2e9e94 0%, #1b6d66 100%);
+    color: #fffdf8;
+    border: 2px solid rgba(255, 253, 245, 0.45);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32), inset 0 0 0 3px rgba(255, 255, 255, 0.14);
+  }
+  .tp-stock.empty {
+    background: rgba(0, 0, 0, 0.2);
+    color: rgba(255, 253, 245, 0.55);
+    border: 2px dashed rgba(255, 253, 245, 0.3);
+    box-shadow: none;
+    cursor: default;
+  }
+  .tp-waste {
+    background: #fffdf8;
+    border: 2px solid #d5cab3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: default;
+  }
+  .tp-waste.red { color: #c82333; }
+  .tp-waste.black { color: #1a2422; }
+  .tp-waste.wild {
+    background: linear-gradient(180deg, #fff9e6 0%, #fcebc0 100%);
+    border-color: #d99b26;
+    color: #9c6205;
+  }
+  .tp-dock-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tp-btn {
+    background: rgba(255, 253, 245, 0.14);
+    border: 1.5px solid rgba(255, 253, 245, 0.32);
+    color: #fffdf8;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .tp-btn:hover:not(:disabled) { background: rgba(255, 253, 245, 0.24); }
+  .tp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .tp-btn.wild-btn {
+    background: linear-gradient(180deg, #f9dc70 0%, #e0a83b 100%);
+    color: #2b2106;
+    border-color: #fde047;
+  }
+
   .drag-ghost {
     position: fixed;
     pointer-events: none;
@@ -864,6 +1049,7 @@
           <span class="slam-dot" id="slam-wor" title="Daily Wordle"></span>
           <span class="slam-dot" id="slam-ws" title="Daily Word Search"></span>
           <span class="slam-dot" id="slam-sol" title="Daily Solitaire"></span>
+          <span class="slam-dot" id="slam-tp" title="Daily TriPeaks"></span>
           <span class="slam-dot" id="slam-con" title="Daily Connect"></span>
         </span>
       </div>
@@ -877,6 +1063,7 @@
     <button class="tab-btn" data-tab="wordle" onclick="switchTab('wordle')">🟩 Wordle</button>
     <button class="tab-btn" data-tab="wordsearch" onclick="switchTab('wordsearch')">🔍 Search</button>
     <button class="tab-btn" data-tab="solitaire" onclick="switchTab('solitaire')">🃏 Solitaire</button>
+    <button class="tab-btn" data-tab="tripeaks" onclick="switchTab('tripeaks')">⛰️ TriPeaks</button>
     <button class="tab-btn" data-tab="connections" onclick="switchTab('connections')">🔗 Connect</button>
   </nav>
 </header>
@@ -1034,7 +1221,40 @@
     </p>
   </section>
 
-  <!-- 5. CONNECTIONS -->
+  <!-- 5. TRIPEAKS SOLITAIRE -->
+  <section id="tab-tripeaks" class="game-panel">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn btn-primary" id="tp-mode-daily" onclick="setTpMode('daily')">📅 Daily</button>
+        <button class="btn" id="tp-mode-unlimited" onclick="setTpMode('unlimited')">♾️ Unlimited</button>
+        <button class="btn btn-primary" id="tp-new-btn" style="display:none" onclick="newUnlimitedTriPeaks()">Next Deal ➔</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="pill">Score: <strong id="tp-score">0</strong></span>
+        <span class="pill">Streak: <strong id="tp-streak">0</strong></span>
+      </div>
+    </div>
+
+    <div class="tp-table">
+      <div class="tp-board" id="tp-board"></div>
+      <div class="tp-dock">
+        <div class="tp-pile-card tp-stock" id="tp-stock" onclick="tpDrawStock()">
+          <div style="font-size:0.65rem;opacity:0.9">STOCK</div>
+          <div style="font-size:1.25rem;margin-top:2px" id="tp-stock-count">23</div>
+        </div>
+        <div class="tp-pile-card tp-waste" id="tp-waste"></div>
+        <div class="tp-dock-btns">
+          <button class="tp-btn wild-btn" id="tp-wild-btn" onclick="tpUseWild()">🃏 Wild (1)</button>
+          <button class="tp-btn" id="tp-undo-btn" onclick="tpUndo()">↩ Undo</button>
+        </div>
+      </div>
+    </div>
+    <p class="helper-text" style="margin-top:10px;text-align:center">
+      Clear all 3 peaks by tapping uncovered cards 1 higher or 1 lower than the waste card (A wraps with K).
+    </p>
+  </section>
+
+  <!-- 6. CONNECTIONS -->
   <section id="tab-connections" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
@@ -1072,10 +1292,10 @@
       <button class="icon-btn" onclick="closeModal('stats-modal')">✕</button>
     </div>
     <div class="section-card">
-      <h4>🏆 Daily Grand Slams (All 5 Daily Puzzles Cleared)</h4>
+      <h4>🏆 Daily Grand Slams (All 6 Daily Puzzles Cleared)</h4>
       <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px">
         <div class="stat-box"><div class="stat-val" id="st-slam-total">0</div><div class="stat-lbl">Total Grand Slams</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-slam-today">0 / 5</div><div class="stat-lbl">Today's Progress</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-slam-today">0 / 6</div><div class="stat-lbl">Today's Progress</div></div>
       </div>
       <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="shareDailySlam()">📋 Copy Today's Scorecard</button>
     </div>
@@ -1098,13 +1318,21 @@
         <div class="stat-box"><div class="stat-val" id="st-ws-won">0</div><div class="stat-lbl">Word Searches</div></div>
       </div>
     </div>
-    <div class="section-card" style="margin-bottom:0">
+    <div class="section-card">
       <h4>🃏 Solitaire & 🔗 Connections</h4>
       <div class="stat-grid" style="margin-bottom:0">
         <div class="stat-box"><div class="stat-val" id="st-sol-won">0</div><div class="stat-lbl">Solitaire Won</div></div>
         <div class="stat-box"><div class="stat-val" id="st-sol-best">-</div><div class="stat-lbl">Solitaire Best</div></div>
         <div class="stat-box"><div class="stat-val" id="st-con-won">0</div><div class="stat-lbl">Connect Won</div></div>
         <div class="stat-box"><div class="stat-val" id="st-con-perf">0</div><div class="stat-lbl">Connect Perfect</div></div>
+      </div>
+    </div>
+    <div class="section-card" style="margin-bottom:0">
+      <h4>⛰️ TriPeaks Solitaire</h4>
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
+        <div class="stat-box"><div class="stat-val" id="st-tp-played">0</div><div class="stat-lbl">Played</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-tp-won">0</div><div class="stat-lbl">Cleared</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-tp-best">-</div><div class="stat-lbl">Best Score</div></div>
       </div>
     </div>
   </div>
@@ -1267,13 +1495,14 @@ const defaultState = {
   dailyScores: {},
   grandSlams: 0,
   usedPools: {},
-  inProgress: { cwActive: 'mini7-daily', cwMap: {}, ws: null, sol: null, conn: null },
+  inProgress: { cwActive: 'mini7-daily', cwMap: {}, ws: null, sol: null, tp: null, conn: null },
   stats: {
     sol: { played: 0, won: 0, clean: 0, bestMoves: null },
     wordleDaily: { played: 0, won: 0, streak: 0, maxStreak: 0, dist: [0,0,0,0,0,0], lastDate: '', board: null },
     wordleUnlim: { played: 0, won: 0 },
     cw: { miniSolved: 0, miniBest: null, fullSolved: 0, fullBest: null, clean: 0 },
     ws: { played: 0, won: 0 },
+    tp: { played: 0, won: 0, bestScore: null },
     conn: { played: 0, won: 0, streak: 0, maxStreak: 0, perfect: 0 }
   }
 };
@@ -1321,14 +1550,14 @@ function markDailyComplete(gameKey, scoreLabel = '✓') {
   if (!appState.dailyDone[d]) appState.dailyDone[d] = {};
   if (!appState.dailyScores) appState.dailyScores = {};
   if (!appState.dailyScores[d]) appState.dailyScores[d] = {};
-  const keys = ['cw','wor','ws','sol','con'];
+  const keys = ['cw','wor','ws','sol','tp','con'];
   const wasAll = keys.every(k => appState.dailyDone[d][k]);
   appState.dailyDone[d][gameKey] = true;
   appState.dailyScores[d][gameKey] = scoreLabel;
   const isAll = keys.every(k => appState.dailyDone[d][k]);
   if (!wasAll && isAll) {
     appState.grandSlams++;
-    showToast('🏆 DAILY GRAND SLAM! All 5 puzzles cleared!');
+    showToast('🏆 DAILY GRAND SLAM! All 6 puzzles cleared!');
   }
   saveState(true);
 }
@@ -1337,13 +1566,14 @@ function shareDailySlam() {
   const d = todayStr();
   const done = appState.dailyDone[d] || {};
   const sc = (appState.dailyScores && appState.dailyScores[d]) || {};
-  const count = ['cw','wor','ws','sol','con'].filter(k => done[k]).length;
+  const count = ['cw','wor','ws','sol','tp','con'].filter(k => done[k]).length;
   const line = [
-    `Puzzles Daily (${d}) — ${count}/5`,
+    `Puzzles Daily (${d}) — ${count}/6`,
     `✏️ Crossword: ${done.cw ? (sc.cw || '✓') : '—'}`,
     `🟩 Wordle: ${done.wor ? (sc.wor || '✓') : '—'}`,
     `🔍 Search: ${done.ws ? '✓' : '—'}`,
     `🃏 Solitaire: ${done.sol ? (sc.sol || '✓') : '—'}`,
+    `⛰️ TriPeaks: ${done.tp ? (sc.tp || '✓') : '—'}`,
     `🔗 Connect: ${done.con ? (sc.con || '✓') : '—'}`
   ].join('\n');
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1357,7 +1587,7 @@ function updateHeaderIndicators() {
   document.documentElement.setAttribute('data-theme', appState.theme || 'seaglass');
   document.getElementById('hdr-streak').textContent = appState.stats.wordleDaily.streak || 0;
   const d = appState.dailyDone[todayStr()] || {};
-  ['cw','wor','ws','sol','con'].forEach(k => {
+  ['cw','wor','ws','sol','tp','con'].forEach(k => {
     const el = document.getElementById('slam-' + k);
     if (el) el.classList.toggle('done', !!d[k]);
   });
@@ -1424,6 +1654,11 @@ function parseScoreNum(gameKey, val) {
     const m = String(val).match(/(\d+)/);
     return m ? Number(m[1]) : null;
   }
+  if (gameKey === 'tp') {
+    const clean = String(val).replace(/,/g, '');
+    const m = clean.match(/(\d+)/);
+    return m ? Number(m[1]) : null;
+  }
   if (gameKey === 'ws') return val === '✓' ? 1 : null;
   return null;
 }
@@ -1438,6 +1673,7 @@ function renderMatchupCard() {
     wor: myDone.wor ? (myRaw.wor || '✓') : '—',
     ws: myDone.ws ? '✓' : '—',
     sol: myDone.sol ? (myRaw.sol || '✓') : '—',
+    tp: myDone.tp ? (myRaw.tp || '✓') : '—',
     con: myDone.con ? (myRaw.con || '✓') : '—'
   };
 
@@ -1445,13 +1681,14 @@ function renderMatchupCard() {
   const playersMap = { ...cached, [me]: myScores };
   const otherNames = Object.keys(playersMap).filter(n => n !== me);
   const opponent = otherNames[0] || (me.toUpperCase() === 'M' ? 'A' : 'M');
-  const oppScores = playersMap[opponent] || { cw: '—', wor: '—', ws: '—', sol: '—', con: '—' };
+  const oppScores = playersMap[opponent] || { cw: '—', wor: '—', ws: '—', sol: '—', tp: '—', con: '—' };
 
   const games = [
     { key: 'cw', label: '✏️ Crossword' },
     { key: 'wor', label: '🟩 Wordle' },
     { key: 'ws', label: '🔍 Search' },
     { key: 'sol', label: '🃏 Solitaire' },
+    { key: 'tp', label: '⛰️ TriPeaks' },
     { key: 'con', label: '🔗 Connect' }
   ];
 
@@ -1463,7 +1700,10 @@ function renderMatchupCard() {
     const nb = parseScoreNum(g.key, b);
     let aWin = false, bWin = false;
     if (na !== null && nb !== null) {
-      if (g.key !== 'ws') {
+      if (g.key === 'tp') {
+        if (na > nb) { aWin = true; myWins++; }
+        else if (nb > na) { bWin = true; oppWins++; }
+      } else if (g.key !== 'ws') {
         if (na < nb) { aWin = true; myWins++; }
         else if (nb < na) { bWin = true; oppWins++; }
       }
@@ -1490,8 +1730,8 @@ function renderMatchupCard() {
   const pill = document.getElementById('matchup-summary-pill');
   if (pill) {
     const hasOpp = otherNames.length > 0;
-    const myCount = ['cw','wor','ws','sol','con'].filter(k => myDone[k]).length;
-    pill.textContent = hasOpp ? `${me} ${myWins} – ${oppWins} ${opponent}` : `${me}: ${myCount}/5 today`;
+    const myCount = ['cw','wor','ws','sol','tp','con'].filter(k => myDone[k]).length;
+    pill.textContent = hasOpp ? `${me} ${myWins} – ${oppWins} ${opponent}` : `${me}: ${myCount}/6 today`;
   }
 
   const note = document.getElementById('matchup-note');
@@ -1600,6 +1840,7 @@ async function pushStatsToSheet(manual = true) {
     wor: done.wor ? (sc.wor || '✓') : '',
     ws: done.ws ? '✓' : '',
     sol: done.sol ? (sc.sol || '✓') : '',
+    tp: done.tp ? (sc.tp || '✓') : '',
     con: done.con ? (sc.con || '✓') : ''
   };
   try {
@@ -1690,7 +1931,7 @@ function openModal(id) {
   if (id === 'stats-modal') {
     const s = appState.stats, d = appState.dailyDone[todayStr()] || {};
     document.getElementById('st-slam-total').textContent = appState.grandSlams;
-    document.getElementById('st-slam-today').textContent = `${['cw','wor','ws','sol','con'].filter(k=>d[k]).length} / 5`;
+    document.getElementById('st-slam-today').textContent = `${['cw','wor','ws','sol','tp','con'].filter(k=>d[k]).length} / 6`;
     const wd = s.wordleDaily;
     document.getElementById('st-w-played').textContent = wd.played;
     document.getElementById('st-w-winpct').textContent = wd.played ? Math.round((wd.won/wd.played)*100)+'%' : '0%';
@@ -1706,6 +1947,10 @@ function openModal(id) {
     document.getElementById('st-sol-best').textContent = s.sol.bestMoves ?? '-';
     document.getElementById('st-con-won').textContent = s.conn.won;
     document.getElementById('st-con-perf').textContent = s.conn.perfect;
+    const tpS = s.tp || { played: 0, won: 0, bestScore: null };
+    document.getElementById('st-tp-played').textContent = tpS.played;
+    document.getElementById('st-tp-won').textContent = tpS.won;
+    document.getElementById('st-tp-best').textContent = tpS.bestScore !== null ? tpS.bestScore.toLocaleString() : '-';
   }
   if (id === 'settings-modal') {
     document.getElementById('sync-player-input').value = appState.sync.player || 'A';
@@ -2863,11 +3108,11 @@ function startSolitaire(mode) {
     actualMode = ['easy', 'medium', 'hard'][Math.floor(Math.random() * 3)];
   }
   const cfg = {
-    daily: { count: 5, slots: 4, moves: 44, label: 'Daily Mix' },
-    easy: { count: 4, slots: 3, moves: 36, label: 'Easy' },
-    medium: { count: 6, slots: 4, moves: 48, label: 'Medium' },
-    hard: { count: 8, slots: 5, moves: 58, label: 'Hard' }
-  }[actualMode] || { count: 5, slots: 4, moves: 44, label: 'Daily Mix' };
+    daily: { count: 5, slots: 4, moves: 44, locks: 1, label: 'Daily Mix' },
+    easy: { count: 4, slots: 3, moves: 36, locks: 0, label: 'Easy' },
+    medium: { count: 6, slots: 4, moves: 48, locks: 1, label: 'Medium' },
+    hard: { count: 8, slots: 5, moves: 58, locks: 2, label: 'Hard' }
+  }[actualMode] || { count: 5, slots: 4, moves: 44, locks: 1, label: 'Daily Mix' };
   let chosen;
   if (mode === 'daily') {
     let s = daySeed(); const rnd = () => { s = (s*9301+49297)%233280; return s/233280; };
@@ -2898,6 +3143,39 @@ function startSolitaire(mode) {
     }
   });
   const stock = cards.slice(cursor).map(c => ({ ...c, faceUp: true }));
+
+  // Assign solvable Lock & Key pairs (1 Gold on Daily/Medium, Gold + Silver on Hard)
+  const lockColors = ['gold', 'silver'].slice(0, cfg.locks || 0);
+  const usedLockCols = new Set();
+  const usedLockCats = new Set();
+  lockColors.forEach(color => {
+    // Pick a face-up non-category card on the tableau (or any tableau top card)
+    const lockCandidates = [];
+    tableau.forEach((col, cIdx) => {
+      if (usedLockCols.has(cIdx) || !col.length) return;
+      const top = col[col.length - 1];
+      if (!top.isCat && !top.lock && !top.key) lockCandidates.push({ colIdx: cIdx, card: top });
+    });
+    if (!lockCandidates.length) return;
+    const pickedLock = lockCandidates[Math.floor(Math.random() * lockCandidates.length)];
+    // Find a key carrier of a DIFFERENT category, NOT in the same column, and not already locked/keyed
+    const keyCandidates = [];
+    stock.forEach(c => {
+      if (c.cat !== pickedLock.card.cat && !usedLockCats.has(c.cat) && !c.lock && !c.key) keyCandidates.push(c);
+    });
+    tableau.forEach((col, cIdx) => {
+      if (cIdx === pickedLock.colIdx) return;
+      col.forEach(c => {
+        if (c.cat !== pickedLock.card.cat && !usedLockCats.has(c.cat) && !c.lock && !c.key) keyCandidates.push(c);
+      });
+    });
+    if (!keyCandidates.length) return;
+    const pickedKey = keyCandidates[Math.floor(Math.random() * keyCandidates.length)];
+    pickedLock.card.lock = color;
+    pickedKey.key = color;
+    usedLockCols.add(pickedLock.colIdx);
+    usedLockCats.add(pickedLock.card.cat);
+  });
 
   solState = {
     isDaily: mode === 'daily',
@@ -2973,6 +3251,18 @@ function removeSelectedCards() {
   if (sel.zone === 'tab') solState.tableau[sel.col].splice(sel.index);
 }
 
+function solUnlockColor(color) {
+  if (!color) return;
+  const allCards = [...solState.stock, ...solState.waste, ...solState.tableau.flat()];
+  allCards.forEach(c => {
+    if (c.lock === color) {
+      c.lock = null;
+      c.justUnlocked = true;
+      showToast(`🔓 Unlocked ${c.icon || c.text}!`);
+    }
+  });
+}
+
 function solClickFoundation(fIdx) {
   if (solState.over || !solState.selected) return;
   const slot = solState.foundations[fIdx], moving = getSelectedCards();
@@ -2981,11 +3271,12 @@ function solClickFoundation(fIdx) {
   if (!slot && first.isCat && moving.length === 1) {
     pushSolHistory(); removeSelectedCards();
     solState.foundations[fIdx] = { cat: first.cat, words: [], isPicCat: !!first.isPicCat };
+    if (first.key) solUnlockColor(first.key);
     solState.selected = null; solConsumeMove(); renderSolitaire(); return;
   }
   if (slot && !first.isCat && moving.every(c => c.cat === slot.cat)) {
     pushSolHistory(); removeSelectedCards();
-    moving.forEach(c => slot.words.push(c.icon || c.text));
+    moving.forEach(c => { slot.words.push(c.icon || c.text); if (c.key) solUnlockColor(c.key); });
     if (slot.words.length >= 4) {
       const fEl = document.querySelectorAll('.foundation-slot')[fIdx];
       launchConfetti('category', fEl);
@@ -3008,6 +3299,10 @@ function solDropOnTableau(colIdx) {
     solState.selected = null; solConsumeMove(); renderSolitaire(); return true;
   }
   const targetBottom = col[col.length - 1];
+  if (targetBottom.lock) {
+    showToast(`🔒 Locked! Play the ${targetBottom.lock === 'silver' ? '🗝️' : '🔑'} card first.`);
+    return false;
+  }
   if (!moving[0].isCat && !targetBottom.isCat && moving[0].cat === targetBottom.cat) {
     pushSolHistory(); removeSelectedCards(); col.push(...moving);
     solState.selected = null; solConsumeMove(); renderSolitaire(); return true;
@@ -3031,7 +3326,7 @@ function solHint() {
   solState.usedAssist = true;
   const vis = [];
   if (solState.waste.length) vis.push(solState.waste[solState.waste.length - 1]);
-  solState.tableau.forEach(col => col.forEach(c => { if (c.faceUp) vis.push(c); }));
+  solState.tableau.forEach(col => col.forEach(c => { if (c.faceUp && !c.lock) vis.push(c); }));
   if (solState.foundations.includes(null)) {
     const cat = vis.find(c => c.isCat);
     if (cat) { solState.hintIds = [cat.id]; showToast(`💡 Drag or tap ${cat.text} into an open slot!`); renderSolitaire(); return; }
@@ -3058,6 +3353,11 @@ function attachSolDrag(el, zone, colIdx, cardIdx) {
     e.stopPropagation();
     if (zone === 'tab') {
       const slice = solState.tableau[colIdx].slice(cardIdx);
+      const lockedCard = slice.find(c => c.lock);
+      if (lockedCard) {
+        showToast(`🔒 Locked! Play the matching ${lockedCard.lock === 'silver' ? '🗝️' : '🔑'} card to unlock.`);
+        return;
+      }
       if (slice.length > 1 && slice.some(c => c.isCat || c.cat !== slice[0].cat)) {
         showToast('Only matching category stacks can move together');
         return;
@@ -3150,8 +3450,9 @@ function renderSolitaire() {
     const cardEl = document.createElement('div');
     cardEl.className = `sol-card ${top.isCat?'category-card':''} ${top.icon?'pic-card':''} ${isSel?'selected':''} ${isHint?'hint-glow':''}`;
     cardEl.style.width = '100%';
-    if (top.icon) cardEl.innerHTML = `<span class="sol-pic" aria-label="${top.text}" title="${top.text}">${top.icon}</span>`;
-    else cardEl.textContent = top.text;
+    const wBadge = top.key ? `<span class="sol-badge-corner sol-badge-${top.key}" title="Unlocks matching lock">${top.key === 'silver' ? '🗝️' : '🔑'}</span>` : '';
+    if (top.icon) cardEl.innerHTML = `${wBadge}<span class="sol-pic" aria-label="${top.text}" title="${top.text}">${top.icon}</span>`;
+    else cardEl.innerHTML = `${wBadge}${top.text}`;
     attachSolDrag(cardEl, 'waste', -1, -1);
     wasteEl.appendChild(cardEl);
   } else {
@@ -3190,9 +3491,15 @@ function renderSolitaire() {
         } else {
           const isSel = solState.selected?.zone === 'tab' && solState.selected.col === cIdx && rIdx >= solState.selected.index;
           const isHint = solState.hintIds.includes(card.id);
-          cEl.className = `sol-card ${card.isCat?'category-card':''} ${card.icon?'pic-card':''} ${isSel?'selected':''} ${isHint?'hint-glow':''}`;
-          if (card.icon) cEl.innerHTML = `<span class="sol-pic" aria-label="${card.text}" title="${card.text}">${card.icon}</span>`;
-          else cEl.textContent = card.text;
+          const lockCls = card.lock ? `locked lock-${card.lock}` : '';
+          const unlockCls = card.justUnlocked ? 'just-unlocked' : '';
+          if (card.justUnlocked) card.justUnlocked = false;
+          cEl.className = `sol-card ${card.isCat?'category-card':''} ${card.icon?'pic-card':''} ${lockCls} ${unlockCls} ${isSel?'selected':''} ${isHint?'hint-glow':''}`;
+          const badge = card.lock
+            ? `<span class="sol-badge-corner sol-badge-${card.lock}" title="Locked">${card.lock === 'silver' ? '🔐' : '🔒'}</span>`
+            : (card.key ? `<span class="sol-badge-corner sol-badge-${card.key}" title="Key card">${card.key === 'silver' ? '🗝️' : '🔑'}</span>` : '');
+          if (card.icon) cEl.innerHTML = `${badge}<span class="sol-pic" aria-label="${card.text}" title="${card.text}">${card.icon}</span>`;
+          else cEl.innerHTML = `${badge}${card.text}`;
           attachSolDrag(cEl, 'tab', cIdx, rIdx);
         }
         colEl.appendChild(cEl);
@@ -3202,7 +3509,289 @@ function renderSolitaire() {
   });
 }
 
-/* ==================== 5. CONNECTIONS (EXPANDED + CONFETTI) ==================== */
+/* ==================== 5. TRIPEAKS SOLITAIRE (DAILY & UNLIMITED) ==================== */
+const TP_SUITS = ['♠', '♥', '♦', '♣'];
+const TP_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const TP_LAYOUT = [
+  // Row 0: 3 peaks (cols 1.5, 4.5, 7.5)
+  { id:0,  row:0, x:15.4, y:2,  cover:[3,4] },
+  { id:1,  row:0, x:45.4, y:2,  cover:[5,6] },
+  { id:2,  row:0, x:75.4, y:2,  cover:[7,8] },
+  // Row 1: 6 cards
+  { id:3,  row:1, x:10.4, y:24, cover:[9,10] },
+  { id:4,  row:1, x:20.4, y:24, cover:[10,11] },
+  { id:5,  row:1, x:40.4, y:24, cover:[12,13] },
+  { id:6,  row:1, x:50.4, y:24, cover:[13,14] },
+  { id:7,  row:1, x:70.4, y:24, cover:[15,16] },
+  { id:8,  row:1, x:80.4, y:24, cover:[16,17] },
+  // Row 2: 9 cards
+  { id:9,  row:2, x:5.4,  y:46, cover:[18,19] },
+  { id:10, row:2, x:15.4, y:46, cover:[19,20] },
+  { id:11, row:2, x:25.4, y:46, cover:[20,21] },
+  { id:12, row:2, x:35.4, y:46, cover:[21,22] },
+  { id:13, row:2, x:45.4, y:46, cover:[22,23] },
+  { id:14, row:2, x:55.4, y:46, cover:[23,24] },
+  { id:15, row:2, x:65.4, y:46, cover:[24,25] },
+  { id:16, row:2, x:75.4, y:46, cover:[25,26] },
+  { id:17, row:2, x:85.4, y:46, cover:[26,27] },
+  // Row 3: 10 base cards (face up)
+  { id:18, row:3, x:0.4,  y:68, cover:[] },
+  { id:19, row:3, x:10.4, y:68, cover:[] },
+  { id:20, row:3, x:20.4, y:68, cover:[] },
+  { id:21, row:3, x:30.4, y:68, cover:[] },
+  { id:22, row:3, x:40.4, y:68, cover:[] },
+  { id:23, row:3, x:50.4, y:68, cover:[] },
+  { id:24, row:3, x:60.4, y:68, cover:[] },
+  { id:25, row:3, x:70.4, y:68, cover:[] },
+  { id:26, row:3, x:80.4, y:68, cover:[] },
+  { id:27, row:3, x:90.4, y:68, cover:[] }
+];
+
+let tpState = null;
+
+function initTriPeaks() {
+  const saved = appState.inProgress?.tp;
+  if (saved && saved.state && !saved.state.over) {
+    const mode = saved.mode || (saved.state.isDaily ? 'daily' : 'unlimited');
+    if (mode === 'daily' && saved.date !== todayStr()) {
+      setTpMode('daily');
+      return;
+    }
+    tpState = { ...saved.state, mode, justFlipped: [] };
+    updateTpModeButtons();
+    renderTriPeaks();
+  } else {
+    setTpMode('daily');
+  }
+}
+
+function updateTpModeButtons() {
+  const mode = tpState?.mode || 'daily';
+  document.getElementById('tp-mode-daily').classList.toggle('btn-primary', mode === 'daily');
+  document.getElementById('tp-mode-unlimited').classList.toggle('btn-primary', mode === 'unlimited');
+  document.getElementById('tp-new-btn').style.display = mode === 'unlimited' ? 'inline-flex' : 'none';
+}
+
+function setTpMode(mode) {
+  if (mode === 'daily') {
+    const saved = appState.inProgress?.tp;
+    if (saved && saved.mode === 'daily' && saved.date === todayStr() && saved.state && !saved.state.over) {
+      tpState = { ...saved.state, mode: 'daily', justFlipped: [] };
+      updateTpModeButtons();
+      renderTriPeaks();
+      return;
+    }
+    startTriPeaks('daily');
+  } else {
+    newUnlimitedTriPeaks();
+  }
+}
+
+function newUnlimitedTriPeaks() {
+  startTriPeaks('unlimited');
+}
+
+function startTriPeaks(mode) {
+  const deck = [];
+  TP_SUITS.forEach(suit => {
+    TP_RANKS.forEach((rank, idx) => {
+      deck.push({ rank, val: idx + 1, suit, red: suit === '♥' || suit === '♦' });
+    });
+  });
+
+  if (mode === 'daily') {
+    let s = daySeed() + 5252;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  } else {
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  }
+
+  const board = TP_LAYOUT.map((slot, i) => ({
+    ...slot,
+    card: deck[i],
+    cleared: false,
+    faceUp: slot.row === 3
+  }));
+
+  const waste = { ...deck[28], wild: false };
+  const stock = deck.slice(29);
+
+  tpState = {
+    mode,
+    isDaily: mode === 'daily',
+    board,
+    stock,
+    waste,
+    score: 0,
+    streak: 0,
+    wildLeft: 1,
+    over: false,
+    history: [],
+    justFlipped: []
+  };
+
+  if (!appState.stats.tp) appState.stats.tp = { played: 0, won: 0, bestScore: null };
+  appState.stats.tp.played++;
+  saveState(false);
+  updateTpModeButtons();
+  renderTriPeaks();
+}
+
+function tpIsUncovered(slot) {
+  return slot.cover.every(cid => tpState.board[cid].cleared);
+}
+
+function tpCanMatch(card, waste) {
+  if (!waste) return false;
+  if (waste.wild) return true;
+  const diff = Math.abs(card.val - waste.val);
+  return diff === 1 || diff === 12;
+}
+
+function tpPushHistory() {
+  tpState.history.push(JSON.stringify({
+    board: tpState.board,
+    stock: tpState.stock,
+    waste: tpState.waste,
+    score: tpState.score,
+    streak: tpState.streak,
+    wildLeft: tpState.wildLeft
+  }));
+}
+
+function tpUndo() {
+  if (!tpState || !tpState.history.length || tpState.over) return;
+  Object.assign(tpState, JSON.parse(tpState.history.pop()));
+  tpState.justFlipped = [];
+  renderTriPeaks();
+}
+
+function tpUseWild() {
+  if (!tpState || tpState.over || tpState.wildLeft <= 0) return;
+  tpPushHistory();
+  tpState.wildLeft--;
+  tpState.waste = { rank: 'WILD', val: 0, suit: '★', red: false, wild: true };
+  showToast('🃏 Wild active — tap any uncovered card!');
+  renderTriPeaks();
+}
+
+function tpDrawStock() {
+  if (!tpState || tpState.over || !tpState.stock.length) return;
+  tpPushHistory();
+  tpState.waste = { ...tpState.stock.pop(), wild: false };
+  tpState.streak = 0;
+  tpState.justFlipped = [];
+  tpCheckStuck();
+  renderTriPeaks();
+}
+
+function tpTapCard(id) {
+  if (!tpState || tpState.over) return;
+  const slot = tpState.board[id];
+  if (!slot || slot.cleared || !slot.faceUp || !tpIsUncovered(slot)) return;
+  if (!tpCanMatch(slot.card, tpState.waste)) return;
+
+  tpPushHistory();
+  slot.cleared = true;
+  tpState.waste = { ...slot.card, wild: false };
+  tpState.streak++;
+  let pts = 100 * tpState.streak;
+  if (slot.row === 0) {
+    pts += 500;
+    showToast(`⛰️ Peak Cleared! +500 Bonus!`);
+    launchConfetti('category');
+  }
+  tpState.score += pts;
+
+  // Flip newly uncovered cards
+  tpState.justFlipped = [];
+  tpState.board.forEach(s => {
+    if (!s.cleared && !s.faceUp && tpIsUncovered(s)) {
+      s.faceUp = true;
+      tpState.justFlipped.push(s.id);
+    }
+  });
+
+  if (tpState.board.every(s => s.cleared)) {
+    const stockBonus = tpState.stock.length * 200;
+    tpState.score += stockBonus;
+    tpState.over = true;
+    if (!appState.stats.tp) appState.stats.tp = { played: 0, won: 0, bestScore: null };
+    appState.stats.tp.won++;
+    if (appState.stats.tp.bestScore === null || tpState.score > appState.stats.tp.bestScore) {
+      appState.stats.tp.bestScore = tpState.score;
+    }
+    if (tpState.isDaily) markDailyComplete('tp', `${tpState.score.toLocaleString()} pts`);
+    else saveState(true);
+    launchConfetti('win');
+    showToast(`🎉 All 3 Peaks Cleared! Score: ${tpState.score.toLocaleString()}`);
+  } else {
+    tpCheckStuck();
+  }
+  renderTriPeaks();
+}
+
+function tpCheckStuck() {
+  if (tpState.over || tpState.stock.length > 0 || tpState.wildLeft > 0) return;
+  const hasMove = tpState.board.some(s => !s.cleared && s.faceUp && tpIsUncovered(s) && tpCanMatch(s.card, tpState.waste));
+  if (!hasMove) {
+    showToast('No moves left — tap Undo or start a New Deal!');
+  }
+}
+
+function renderTriPeaks() {
+  if (!tpState) return;
+  saveBoardProgress('tp', tpState.over ? null : {
+    mode: tpState.mode,
+    date: todayStr(),
+    state: { ...tpState, justFlipped: [] }
+  });
+
+  document.getElementById('tp-score').textContent = tpState.score.toLocaleString();
+  document.getElementById('tp-streak').textContent = tpState.streak;
+
+  const stockEl = document.getElementById('tp-stock');
+  stockEl.classList.toggle('empty', tpState.stock.length === 0);
+  document.getElementById('tp-stock-count').textContent = tpState.stock.length;
+
+  const wasteEl = document.getElementById('tp-waste');
+  if (tpState.waste.wild) {
+    wasteEl.className = 'tp-pile-card tp-waste wild';
+    wasteEl.innerHTML = `<div style="font-size:0.8rem">WILD</div><div style="font-size:1.4rem">★</div>`;
+  } else {
+    wasteEl.className = `tp-pile-card tp-waste ${tpState.waste.red ? 'red' : 'black'}`;
+    wasteEl.innerHTML = `<div style="font-size:1.35rem;line-height:1">${tpState.waste.rank}</div><div style="font-size:1.45rem;line-height:1;margin-top:3px">${tpState.waste.suit}</div>`;
+  }
+
+  const wildBtn = document.getElementById('tp-wild-btn');
+  wildBtn.disabled = tpState.wildLeft <= 0 || tpState.over;
+  wildBtn.textContent = `🃏 Wild (${tpState.wildLeft})`;
+  document.getElementById('tp-undo-btn').disabled = tpState.history.length === 0 || tpState.over;
+
+  const boardEl = document.getElementById('tp-board');
+  boardEl.innerHTML = tpState.board.map(slot => {
+    const uncovered = tpIsUncovered(slot);
+    const flipped = tpState.justFlipped.includes(slot.id);
+    const cls = [
+      'tp-card',
+      slot.card.red ? 'red' : 'black',
+      !slot.faceUp ? 'face-down' : '',
+      slot.cleared ? 'cleared' : '',
+      !uncovered && !slot.cleared ? 'covered' : '',
+      flipped ? 'flipped' : ''
+    ].join(' ');
+    return `<div class="${cls}" style="left:${slot.x}%;top:${slot.y}%;z-index:${slot.row + 1}" onclick="tpTapCard(${slot.id})"><div class="tp-rank">${slot.card.rank}</div><div class="tp-suit">${slot.card.suit}</div></div>`;
+  }).join('');
+}
+
+/* ==================== 6. CONNECTIONS (EXPANDED + CONFETTI) ==================== */
 const CONN_PUZZLES = [
   { title: 'Daily Connections', groups: [
     { category: 'GOLF TERMS', words: ['FAIRWAY', 'DIVOT', 'MULLIGAN', 'HANDICAP'] },
@@ -3507,6 +4096,7 @@ initCrossword();
 initWordle();
 initWordSearch();
 initSolitaireSelect();
+initTriPeaks();
 initConnections();
 autoTwoWaySync();
 if ('serviceWorker' in navigator) {
