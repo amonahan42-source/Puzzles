@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Puzzles v16 -->
+<!-- Puzzles v17 -->
 <html lang="en" data-theme="seaglass">
 <head>
 <meta charset="UTF-8" />
@@ -757,8 +757,32 @@
     0% { transform: scaleX(0.15); }
     100% { transform: scaleX(1); }
   }
-  .tp-rank { font-size: clamp(0.68rem, 2.5vw, 1.05rem); line-height: 1; }
-  .tp-suit { font-size: clamp(0.7rem, 2.4vw, 1.05rem); line-height: 1; margin-top: 2px; }
+  .tp-rank { font-size: clamp(0.9rem, 3.6vw, 1.12rem); line-height: 1; letter-spacing: -0.04em; }
+  .tp-suit { font-size: clamp(0.95rem, 3.8vw, 1.18rem); line-height: 1; margin-top: 3px; }
+  @media (max-width: 640px) {
+    .tp-table {
+      margin: 0 -10px;
+      padding: 12px 3px 14px;
+      border-radius: 12px;
+      border-width: 2px;
+    }
+    .tp-board {
+      aspect-ratio: 10 / 6.3;
+      min-height: 235px;
+      margin-bottom: 12px;
+    }
+    .tp-card {
+      width: 9.7%;
+      margin-left: -0.25%;
+      aspect-ratio: 0.58;
+      border-radius: 6px;
+      padding: 2px 1px;
+    }
+    .tp-pile-card {
+      width: 68px;
+      height: 92px;
+    }
+  }
   .tp-dock {
     display: flex;
     align-items: center;
