@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Puzzles v17 -->
+<!-- Puzzles v19 -->
 <html lang="en" data-theme="seaglass">
 <head>
 <meta charset="UTF-8" />
@@ -152,15 +152,44 @@
   }
   .icon-btn:hover { background: var(--surface-3); }
 
+  .cat-switch {
+    max-width: 1020px;
+    margin: 8px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 3px;
+  }
+  .cat-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .cat-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
   nav.tabs {
     max-width: 1020px;
-    margin: 9px auto 0;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    margin: 7px auto 0;
+    display: none;
     gap: 5px;
   }
+  nav.tabs.active-group { display: grid; }
+  nav.tabs.tabs-word { grid-template-columns: repeat(4, 1fr); }
+  nav.tabs.tabs-card { grid-template-columns: repeat(6, 1fr); }
   @media (max-width: 640px) {
-    nav.tabs { grid-template-columns: repeat(3, 1fr); }
+    nav.tabs.tabs-card { grid-template-columns: repeat(3, 1fr); }
   }
   .tab-btn {
     background: var(--surface-2);
@@ -971,6 +1000,478 @@
   .m-dot.used { background: rgba(128, 128, 128, 0.3); box-shadow: none; transform: scale(0.8); }
 
 
+
+  /* ==================== KLONDIKE SOLITAIRE (DRAW 3) ==================== */
+  .kl-table {
+    background: radial-gradient(ellipse at 50% 25%, #276e61 0%, #1c544a 65%, #143f37 100%);
+    border: 3px solid #10332c;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.35), var(--shadow);
+    border-radius: 16px;
+    padding: 12px 8px 16px;
+    max-width: 760px;
+    margin: 0 auto;
+    user-select: none;
+  }
+  [data-theme="light"] .kl-table {
+    background: radial-gradient(ellipse at 50% 25%, #216e54 0%, #17523e 68%, #103c2d 100%);
+    border-color: #0d3125;
+  }
+  [data-theme="oled"] .kl-table {
+    background: radial-gradient(ellipse at 50% 25%, #123831 0%, #0a221e 70%, #051412 100%);
+    border-color: #1c443c;
+  }
+  .kl-top {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+    align-items: start;
+  }
+  .kl-slot {
+    aspect-ratio: 0.71;
+    border: 2px dashed rgba(255, 253, 245, 0.28);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    color: rgba(255, 253, 245, 0.45);
+    font-weight: 900;
+  }
+  .kl-slot.kl-stock {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 5px, transparent 5px 10px),
+      linear-gradient(145deg, #2e9e94 0%, #1b6d66 100%);
+    color: #fffdf8;
+    border: 2px solid rgba(255, 253, 245, 0.45);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  }
+  .kl-slot.kl-stock.empty {
+    background: rgba(0, 0, 0, 0.18);
+    border: 2px dashed rgba(255, 253, 245, 0.3);
+    box-shadow: none;
+    color: rgba(255, 253, 245, 0.7);
+  }
+  .kl-waste-wrap {
+    grid-column: span 2;
+    position: relative;
+    height: 100%;
+    min-height: 62px;
+  }
+  .kl-tableau {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    min-height: 330px;
+    align-items: start;
+  }
+  .kl-col {
+    position: relative;
+    min-height: 110px;
+    border-radius: 8px;
+  }
+  .kl-col-empty {
+    aspect-ratio: 0.71;
+    border: 2px dashed rgba(255, 253, 245, 0.18);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 253, 245, 0.25);
+    font-weight: 900;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .kl-card {
+    width: 100%;
+    aspect-ratio: 0.71;
+    border-radius: 8px;
+    background: #fffdf8;
+    border: 1.5px solid #d5cab3;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    overflow: hidden;
+  }
+  .kl-col .kl-card { position: absolute; left: 0; right: 0; }
+  .kl-waste-wrap .kl-card { position: absolute; top: 0; width: 48%; }
+  .kl-card.red { color: #c82333; }
+  .kl-card.black { color: #1a2422; }
+  .kl-card.face-down {
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 4px, transparent 4px 8px),
+      linear-gradient(145deg, #2d958b 0%, #1d645d 100%);
+    border-color: rgba(255, 253, 245, 0.45);
+    cursor: default;
+  }
+  .kl-card.face-down * { display: none; }
+  .kl-card.selected {
+    border-color: #fde047;
+    box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.8), 0 6px 14px rgba(0, 0, 0, 0.38);
+  }
+  .kl-card.hint-glow { box-shadow: 0 0 0 3px #fbbf24, 0 0 12px rgba(251, 191, 36, 0.75); }
+  .kl-corner {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    right: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .kl-rank { font-size: clamp(0.95rem, 3.6vw, 1.28rem); letter-spacing: -0.06em; }
+  .kl-suit-sm { font-size: clamp(0.88rem, 3.3vw, 1.18rem); }
+  .kl-center-suit {
+    position: absolute;
+    inset: 26% 0 4% 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.35rem, 5.2vw, 2.2rem);
+    opacity: 0.92;
+    line-height: 1;
+  }
+  .kl-slot.drop-hover, .kl-col.drop-hover { box-shadow: 0 0 0 3px #fde047; }
+  @media (max-width: 640px) {
+    .kl-table { margin: 0 -10px; padding: 10px 4px 14px; border-radius: 12px; border-width: 2px; }
+    .kl-top, .kl-tableau { gap: 3px; }
+    .kl-card, .kl-slot, .kl-col-empty { border-radius: 6px; }
+    .kl-corner { top: 2px; left: 2px; right: 2px; }
+  }
+
+  /* ==================== SPADES (500-PT CLASSIC) ==================== */
+  .sp-table {
+    background: radial-gradient(ellipse at 50% 35%, #276e61 0%, #1c544a 65%, #143f37 100%);
+    border: 3px solid #10332c;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.35), var(--shadow);
+    border-radius: 16px;
+    padding: 12px 10px 14px;
+    max-width: 720px;
+    margin: 0 auto;
+    color: #fffdf8;
+    user-select: none;
+  }
+  [data-theme="light"] .sp-table {
+    background: radial-gradient(ellipse at 50% 35%, #216e54 0%, #17523e 68%, #103c2d 100%);
+    border-color: #0d3125;
+  }
+  [data-theme="oled"] .sp-table {
+    background: radial-gradient(ellipse at 50% 35%, #123831 0%, #0a221e 70%, #051412 100%);
+    border-color: #1c443c;
+  }
+  .sp-scorebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.24);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .sp-felt-arena {
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0 8px;
+  }
+  .sp-seat-badge {
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 253, 245, 0.2);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sp-seat-badge.turn { border-color: #fde047; box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.4); }
+  .sp-mid-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .sp-trick-area {
+    flex: 1;
+    min-height: 136px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-played-card {
+    position: absolute;
+    width: 54px;
+    height: 76px;
+    border-radius: 7px;
+    background: #fffdf8;
+    border: 1.5px solid #d5cab3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .sp-played-card.red { color: #c82333; }
+  .sp-played-card.black { color: #1a2422; }
+  .sp-played-card.winner { border-color: #fde047; box-shadow: 0 0 0 3px #fde047, 0 6px 16px rgba(0,0,0,0.45); transform: scale(1.06); z-index: 5; }
+  .sp-pos-2 { top: 0; left: 50%; transform: translateX(-50%); }
+  .sp-pos-1 { left: 8%; top: 50%; transform: translateY(-50%); }
+  .sp-pos-3 { right: 8%; top: 50%; transform: translateY(-50%); }
+  .sp-pos-0 { bottom: 0; left: 50%; transform: translateX(-50%); }
+  .sp-pos-2.winner { transform: translateX(-50%) scale(1.06); }
+  .sp-pos-0.winner { transform: translateX(-50%) scale(1.06); }
+  .sp-pos-1.winner, .sp-pos-3.winner { transform: translateY(-50%) scale(1.06); }
+
+  .sp-prompt-box {
+    background: rgba(16, 42, 37, 0.94);
+    border: 1.5px solid rgba(253, 224, 71, 0.55);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 6px 0 10px;
+    text-align: center;
+  }
+  .sp-bid-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin: 8px 0 10px;
+  }
+  .sp-bid-btn {
+    background: rgba(255, 253, 245, 0.14);
+    border: 1.5px solid rgba(255, 253, 245, 0.28);
+    color: #fffdf8;
+    border-radius: 8px;
+    padding: 8px 2px;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .sp-bid-btn.picked {
+    background: #fde047;
+    color: #1f2d2b;
+    border-color: #fff;
+  }
+  .sp-hand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255, 253, 245, 0.22);
+  }
+  .sp-hand-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+  .sp-card {
+    flex: 0 1 48px;
+    min-width: 38px;
+    height: 66px;
+    border-radius: 7px;
+    background: #fffdf8;
+    border: 1.5px solid #d5cab3;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+  .sp-card.red { color: #c82333; }
+  .sp-card.black { color: #1a2422; }
+  .sp-card.face-down {
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 4px, transparent 4px 8px),
+      linear-gradient(145deg, #2d958b 0%, #1d645d 100%);
+    border-color: rgba(255, 253, 245, 0.45);
+    cursor: default;
+  }
+  .sp-card.face-down * { display: none; }
+  .sp-card.illegal { opacity: 0.42; cursor: not-allowed; }
+  .sp-card:not(.illegal):not(.face-down):active { transform: translateY(-6px); }
+
+  /* ==================== BLACKJACK & 6-PLAYER HOLD'EM ==================== */
+  .cas-table {
+    background: radial-gradient(ellipse at 50% 30%, #276e61 0%, #1c544a 65%, #143f37 100%);
+    border: 3px solid #10332c;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.35), var(--shadow);
+    border-radius: 16px;
+    padding: 12px 10px 14px;
+    max-width: 720px;
+    margin: 0 auto;
+    color: #fffdf8;
+    user-select: none;
+  }
+  [data-theme="light"] .cas-table {
+    background: radial-gradient(ellipse at 50% 30%, #216e54 0%, #17523e 68%, #103c2d 100%);
+    border-color: #0d3125;
+  }
+  [data-theme="oled"] .cas-table {
+    background: radial-gradient(ellipse at 50% 30%, #123831 0%, #0a221e 70%, #051412 100%);
+    border-color: #1c443c;
+  }
+  .p-card {
+    width: 52px;
+    height: 74px;
+    border-radius: 7px;
+    background: #fffdf8;
+    border: 1.5px solid #d5cab3;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .p-card.sm { width: 38px; height: 54px; border-radius: 5px; font-size: 0.85rem; }
+  .p-card.red { color: #c82333; }
+  .p-card.black { color: #1a2422; }
+  .p-card.face-down {
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 4px, transparent 4px 8px),
+      linear-gradient(145deg, #2d958b 0%, #1d645d 100%);
+    border-color: rgba(255, 253, 245, 0.45);
+  }
+  .p-card.face-down * { display: none; }
+  .p-card.win-hi {
+    border-color: #fde047;
+    box-shadow: 0 0 0 3px #fde047, 0 4px 14px rgba(253, 224, 71, 0.55);
+    transform: translateY(-4px);
+  }
+  .bj-zone { text-align: center; padding: 8px 4px; }
+  .bj-hand-cards { display: flex; justify-content: center; gap: 6px; min-height: 78px; align-items: center; flex-wrap: wrap; }
+  .bj-split-wrap { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .bj-hand-box {
+    padding: 8px;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    background: rgba(0, 0, 0, 0.14);
+    min-width: 130px;
+  }
+  .bj-hand-box.active-hand { border-color: #fde047; background: rgba(253, 224, 71, 0.1); }
+  .chip-rack { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+  .chip-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 3px dashed rgba(255, 255, 255, 0.75);
+    font-weight: 900; font-size: 0.76rem;
+    color: #fff; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .chip-10 { background: #2563eb; }
+  .chip-25 { background: #16a34a; }
+  .chip-100 { background: #1f2937; }
+  .chip-500 { background: #9333ea; }
+  .cas-actions { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+  .cas-btn {
+    background: rgba(255, 253, 245, 0.16);
+    border: 1.5px solid rgba(255, 253, 245, 0.35);
+    color: #fffdf8;
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .cas-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .cas-btn.gold { background: linear-gradient(180deg, #f9dc70 0%, #e0a83b 100%); color: #2b2106; border-color: #fde047; }
+  .cas-btn.danger { background: #c82333; border-color: #f87171; color: #fff; }
+
+  /* 6-MAX HOLD'EM LAYOUT */
+  .he-opps-top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .he-opps-mid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .he-seat {
+    background: rgba(0, 0, 0, 0.26);
+    border: 1.5px solid rgba(255, 253, 245, 0.18);
+    border-radius: 10px;
+    padding: 5px 6px;
+    text-align: center;
+    font-size: 0.72rem;
+    min-width: 88px;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .he-seat.acting { border-color: #fde047; box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.45); }
+  .he-seat.folded { opacity: 0.45; }
+  .he-seat.busted { opacity: 0.32; border-style: dashed; }
+  .he-seat-name { font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .he-d-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fde047; color: #1f2d2b; font-size: 0.65rem; font-weight: 900;
+  }
+  .he-board-box {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1.5px dashed rgba(255, 253, 245, 0.22);
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .he-board-cards {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    min-height: 62px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .he-player-box {
+    background: rgba(0, 0, 0, 0.22);
+    border: 1.5px solid rgba(255, 253, 245, 0.22);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .he-player-box.acting { border-color: #fde047; box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.4); }
+  .he-raise-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+  @media (max-width: 640px) {
+    .cas-table, .sp-table { margin: 0 -10px; padding: 10px 6px 12px; border-radius: 12px; border-width: 2px; }
+    .he-board-cards .p-card { width: 42px; height: 60px; font-size: 0.92rem; }
+  }
+
   /* TODAY'S MATCHUP BAR */
   .matchup-card {
     background: var(--surface);
@@ -1083,19 +1584,29 @@
       <button class="icon-btn" onclick="openModal('settings-modal')" title="Settings & Cloud Sync">⚙️</button>
     </div>
   </div>
-  <nav class="tabs">
+  <div class="cat-switch">
+    <button class="cat-btn active" id="cat-btn-word" onclick="switchCategory('word')">✏️ Word Games (4)</button>
+    <button class="cat-btn" id="cat-btn-card" onclick="switchCategory('card')">🃏 Card Games (6)</button>
+  </div>
+  <nav class="tabs tabs-word active-group" id="tabs-word">
     <button class="tab-btn active" data-tab="crossword" onclick="switchTab('crossword')">✏️ Crossword</button>
     <button class="tab-btn" data-tab="wordle" onclick="switchTab('wordle')">🟩 Wordle</button>
     <button class="tab-btn" data-tab="wordsearch" onclick="switchTab('wordsearch')">🔍 Search</button>
-    <button class="tab-btn" data-tab="solitaire" onclick="switchTab('solitaire')">🃏 Solitaire</button>
-    <button class="tab-btn" data-tab="tripeaks" onclick="switchTab('tripeaks')">⛰️ TriPeaks</button>
     <button class="tab-btn" data-tab="connections" onclick="switchTab('connections')">🔗 Connect</button>
+  </nav>
+  <nav class="tabs tabs-card" id="tabs-card">
+    <button class="tab-btn" data-tab="solitaire" onclick="switchTab('solitaire')">🃏 Assoc.</button>
+    <button class="tab-btn" data-tab="tripeaks" onclick="switchTab('tripeaks')">⛰️ TriPeaks</button>
+    <button class="tab-btn" data-tab="klondike" onclick="switchTab('klondike')">♠️ Klondike</button>
+    <button class="tab-btn" data-tab="spades" onclick="switchTab('spades')">🂡 Spades</button>
+    <button class="tab-btn" data-tab="blackjack" onclick="switchTab('blackjack')">🎲 Blackjack</button>
+    <button class="tab-btn" data-tab="holdem" onclick="switchTab('holdem')">♦️ Hold'em</button>
   </nav>
 </header>
 
 <main>
   <!-- TODAY'S MATCHUP (COLLAPSIBLE) -->
-  <div class="matchup-card" id="matchup-card">
+  <div class="matchup-card" id="matchup-card" style="display:none">
     <div class="matchup-head" onclick="toggleMatchupCard()">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span>🏆 Today's Matchup</span>
@@ -1307,6 +1818,116 @@
       </div>
     </div>
   </section>
+
+  <!-- 7. KLONDIKE SOLITAIRE (DRAW 3) -->
+  <section id="tab-klondike" class="game-panel">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn btn-primary" id="kl-mode-daily" onclick="setKlMode('daily')">📅 Daily</button>
+        <button class="btn" id="kl-mode-unlimited" onclick="setKlMode('unlimited')">♾️ Unlimited</button>
+        <button class="btn btn-primary" id="kl-new-btn" style="display:none" onclick="newUnlimitedKlondike()">Next Deal ➔</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="pill">Draw 3 • Moves: <strong id="kl-moves">0</strong></span>
+        <button class="btn" id="kl-undo-btn" onclick="klUndo()">↩ Undo</button>
+        <button class="btn" onclick="klHint()">💡 Hint</button>
+        <button class="btn btn-primary" id="kl-auto-btn" style="display:none" onclick="klAutoComplete()">✨ Auto-Finish</button>
+      </div>
+    </div>
+    <div class="kl-table">
+      <div class="kl-top" id="kl-top"></div>
+      <div class="kl-tableau" id="kl-tableau"></div>
+    </div>
+    <p class="helper-text" style="margin-top:8px;text-align:center">
+      Draw 3 Klondike. Drag or tap to move cards; double-tap any top card to send it up to its Ace pile.
+    </p>
+  </section>
+
+  <!-- 8. SPADES (500-PT CLASSIC) -->
+  <section id="tab-spades" class="game-panel">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <span class="pill">🂡 Classic 500 • Blind Nil ±200 • 10 Bags -100</span>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn" id="sp-last-btn" onclick="spShowLastTrick()" disabled>👁 Last Trick</button>
+        <button class="btn btn-primary" onclick="startNewSpadesGame()">↻ New Match</button>
+      </div>
+    </div>
+    <div class="sp-table">
+      <div class="sp-scorebar">
+        <span>Us (You + Partner): <strong id="sp-us-score">0</strong> (<span id="sp-us-bags">0</span>/10 bags)</span>
+        <span id="sp-broken-badge" style="color:#fde047">♠ Locked</span>
+        <span>Them (W + E): <strong id="sp-them-score">0</strong> (<span id="sp-them-bags">0</span>/10 bags)</span>
+      </div>
+      <div id="sp-prompt-area"></div>
+      <div class="sp-felt-arena">
+        <div class="sp-seat-badge" id="sp-seat-2">Partner (N) • Bid: — • 0</div>
+        <div class="sp-mid-row">
+          <div class="sp-seat-badge" id="sp-seat-1">West • — • 0</div>
+          <div class="sp-trick-area" id="sp-trick-area"></div>
+          <div class="sp-seat-badge" id="sp-seat-3">East • — • 0</div>
+        </div>
+        <div class="sp-seat-badge" id="sp-seat-0">You (S) • Bid: — • 0</div>
+      </div>
+      <div class="sp-hand" id="sp-hand"></div>
+    </div>
+  </section>
+
+  <!-- 9. BLACKJACK -->
+  <section id="tab-blackjack" class="game-panel">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <span class="pill">💰 Chips: <strong id="bj-chips">$1,000</strong></span>
+        <span class="pill">Bet: <strong id="bj-bet">$0</strong></span>
+      </div>
+      <div class="toolbar-group">
+        <span class="pill">Shoe: <strong id="bj-shoe">312</strong></span>
+        <button class="btn" id="bj-rebuy-btn" style="display:none" onclick="bjRebuy()">💵 Free $1,000 Rebuy</button>
+      </div>
+    </div>
+    <div class="cas-table">
+      <div class="bj-zone">
+        <div style="font-size:0.78rem;font-weight:800;opacity:0.85;margin-bottom:6px">DEALER <span id="bj-dealer-val"></span></div>
+        <div class="bj-hand-cards" id="bj-dealer-cards"></div>
+      </div>
+      <div id="bj-status" style="text-align:center;font-weight:900;font-size:0.95rem;color:#fde047;min-height:24px;margin:4px 0">Place your bet to deal!</div>
+      <div class="bj-zone">
+        <div class="bj-split-wrap" id="bj-player-hands"></div>
+      </div>
+      <div id="bj-controls"></div>
+    </div>
+  </section>
+
+  <!-- 10. 6-PLAYER TEXAS HOLD'EM -->
+  <section id="tab-holdem" class="game-panel">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn btn-primary" id="he-mode-cash" onclick="setHeMode('cash')">💵 Cash Game</button>
+        <button class="btn" id="he-mode-sng" onclick="setHeMode('sng')">🏆 6-Max Sit & Go</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="pill">Blinds: <strong id="he-blinds">$10/$20</strong></span>
+        <button class="btn" onclick="openModal('he-ranks-modal')">? Ranks</button>
+        <button class="btn" id="he-new-btn" onclick="heResetTable()">↻ New Table</button>
+      </div>
+    </div>
+    <div class="cas-table">
+      <div class="he-opps-top" id="he-opps-top"></div>
+      <div class="he-opps-mid">
+        <div id="he-seat-1-wrap"></div>
+        <div class="he-board-box">
+          <div style="font-size:0.76rem;font-weight:800;color:#fde047;margin-bottom:5px">POT: <span id="he-pot">$0</span> • <span id="he-street">PRE-FLOP</span></div>
+          <div class="he-board-cards" id="he-board-cards"></div>
+          <div id="he-banner" style="font-size:0.78rem;font-weight:800;margin-top:5px;min-height:18px;color:#fffdf8"></div>
+        </div>
+        <div id="he-seat-5-wrap"></div>
+      </div>
+      <div class="he-player-box" id="he-player-box"></div>
+      <div id="he-controls"></div>
+    </div>
+  </section>
+
 </main>
 
 <!-- STATS MODAL -->
@@ -1352,12 +1973,31 @@
         <div class="stat-box"><div class="stat-val" id="st-con-perf">0</div><div class="stat-lbl">Connect Perfect</div></div>
       </div>
     </div>
+    <div class="section-card">
+      <h4>⛰️ TriPeaks & ♠️ Klondike (Draw 3)</h4>
+      <div class="stat-grid" style="margin-bottom:0">
+        <div class="stat-box"><div class="stat-val" id="st-tp-won">0</div><div class="stat-lbl">TriPeaks Won</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-tp-best">-</div><div class="stat-lbl">TriPeaks Best</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-kl-won">0</div><div class="stat-lbl">Klondike Won</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-kl-best">-</div><div class="stat-lbl">Klondike Best</div></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <h4>🂡 Spades (500) & 🎲 Blackjack</h4>
+      <div class="stat-grid" style="margin-bottom:0">
+        <div class="stat-box"><div class="stat-val" id="st-sp-rec">0-0</div><div class="stat-lbl">Spades W-L</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-bj-rec">0-0</div><div class="stat-lbl">BJ W-L</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-bj-bjs">0</div><div class="stat-lbl">Blackjacks</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-bj-net">$0</div><div class="stat-lbl">BJ Net</div></div>
+      </div>
+    </div>
     <div class="section-card" style="margin-bottom:0">
-      <h4>⛰️ TriPeaks Solitaire</h4>
-      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
-        <div class="stat-box"><div class="stat-val" id="st-tp-played">0</div><div class="stat-lbl">Played</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-tp-won">0</div><div class="stat-lbl">Cleared</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-tp-best">-</div><div class="stat-lbl">Best Score</div></div>
+      <h4>♦️ 6-Player Texas Hold'em</h4>
+      <div class="stat-grid" style="margin-bottom:0">
+        <div class="stat-box"><div class="stat-val" id="st-he-rec">0-0</div><div class="stat-lbl">Hands W-L</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-he-bestpot">$0</div><div class="stat-lbl">Best Pot</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-he-net">$0</div><div class="stat-lbl">All-Time Net</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-he-sng">0</div><div class="stat-lbl">Sit&Go Wins</div></div>
       </div>
     </div>
   </div>
@@ -1379,8 +2019,8 @@
       </div>
     </div>
     <div class="section-card">
-      <h4>☁️ Two-Way Google Sheet Auto-Sync & Matchup</h4>
-      <div class="field-row">
+      <h4>☁️ Two-Way Google Sheet Auto-Sync</h4>
+      <div class="field-row" style="display:none">
         <label>Your Player Name (keeps your save & Matchup row separate)</label>
         <div style="display:flex;gap:6px">
           <input type="text" id="sync-player-input" class="text-input" placeholder="e.g. A or M" onchange="saveSyncConfig()" />
@@ -1414,6 +2054,39 @@
         <button class="btn" onclick="copySaveCode()">📋 Copy Save Code</button>
         <button class="btn" onclick="importSaveCode()">📥 Paste Save Code</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPADES LAST TRICK MODAL -->
+<div class="modal-backdrop" id="sp-last-modal" onclick="if(event.target===this)closeModal('sp-last-modal')">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head">
+      <h3>👁 Last Completed Trick</h3>
+      <button class="icon-btn" onclick="closeModal('sp-last-modal')">✕</button>
+    </div>
+    <div id="sp-last-body" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:center"></div>
+  </div>
+</div>
+
+<!-- HOLD'EM HAND RANKINGS MODAL -->
+<div class="modal-backdrop" id="he-ranks-modal" onclick="if(event.target===this)closeModal('he-ranks-modal')">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head">
+      <h3>♦️ Poker Hand Rankings</h3>
+      <button class="icon-btn" onclick="closeModal('he-ranks-modal')">✕</button>
+    </div>
+    <div style="font-size:0.82rem;line-height:1.55">
+      <div><strong>1. Royal Flush</strong> — A K Q J 10 of same suit</div>
+      <div><strong>2. Straight Flush</strong> — 5 consecutive cards, same suit</div>
+      <div><strong>3. Four of a Kind</strong> — 4 cards of same rank</div>
+      <div><strong>4. Full House</strong> — 3 of a kind + a pair</div>
+      <div><strong>5. Flush</strong> — Any 5 cards of the same suit</div>
+      <div><strong>6. Straight</strong> — 5 consecutive cards, mixed suits</div>
+      <div><strong>7. Three of a Kind</strong> — 3 cards of same rank</div>
+      <div><strong>8. Two Pair</strong> — Two different pairs</div>
+      <div><strong>9. One Pair</strong> — Two cards of same rank</div>
+      <div><strong>10. High Card</strong> — Highest card plays</div>
     </div>
   </div>
 </div>
@@ -1520,7 +2193,7 @@ const defaultState = {
   dailyScores: {},
   grandSlams: 0,
   usedPools: {},
-  inProgress: { cwActive: 'mini7-daily', cwMap: {}, ws: null, sol: null, tp: null, conn: null },
+  inProgress: { cwActive: 'mini7-daily', cwMap: {}, ws: null, sol: null, tp: null, conn: null, kl: null, sp: null, bj: null, he: null },
   stats: {
     sol: { played: 0, won: 0, clean: 0, bestMoves: null },
     wordleDaily: { played: 0, won: 0, streak: 0, maxStreak: 0, dist: [0,0,0,0,0,0], lastDate: '', board: null },
@@ -1528,6 +2201,10 @@ const defaultState = {
     cw: { miniSolved: 0, miniBest: null, fullSolved: 0, fullBest: null, clean: 0 },
     ws: { played: 0, won: 0 },
     tp: { played: 0, won: 0, bestScore: null },
+    kl: { played: 0, won: 0, bestMoves: null },
+    sp: { played: 0, won: 0, lost: 0, bestScore: null },
+    bj: { played: 0, won: 0, lost: 0, pushed: 0, blackjacks: 0, chips: 1000, netProfit: 0, bestWin: 0 },
+    he: { played: 0, won: 0, lost: 0, chips: 1000, netProfit: 0, bestPot: 0, bestSession: 0, sngWins: 0 },
     conn: { played: 0, won: 0, streak: 0, maxStreak: 0, perfect: 0 }
   }
 };
@@ -1632,7 +2309,29 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove('show'), 2700);
 }
 
+const WORD_TABS = ['crossword', 'wordle', 'wordsearch', 'connections'];
+const CARD_TABS = ['solitaire', 'tripeaks', 'klondike', 'spades', 'blackjack', 'holdem'];
+let lastTabByCat = { word: 'crossword', card: 'solitaire' };
+
+function switchCategory(cat) {
+  document.getElementById('cat-btn-word').classList.toggle('active', cat === 'word');
+  document.getElementById('cat-btn-card').classList.toggle('active', cat === 'card');
+  document.getElementById('tabs-word').classList.toggle('active-group', cat === 'word');
+  document.getElementById('tabs-card').classList.toggle('active-group', cat === 'card');
+  const activeTab = document.querySelector('.game-panel.active')?.id?.replace('tab-', '');
+  const list = cat === 'word' ? WORD_TABS : CARD_TABS;
+  if (!list.includes(activeTab)) {
+    switchTab(lastTabByCat[cat] || list[0]);
+  }
+}
+
 function switchTab(tab) {
+  const cat = CARD_TABS.includes(tab) ? 'card' : 'word';
+  lastTabByCat[cat] = tab;
+  document.getElementById('cat-btn-word').classList.toggle('active', cat === 'word');
+  document.getElementById('cat-btn-card').classList.toggle('active', cat === 'card');
+  document.getElementById('tabs-word').classList.toggle('active-group', cat === 'word');
+  document.getElementById('tabs-card').classList.toggle('active-group', cat === 'card');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.game-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
   if (tab !== 'crossword' && cwState && !cwState.paused && !cwState.solved) {
@@ -1973,9 +2672,24 @@ function openModal(id) {
     document.getElementById('st-con-won').textContent = s.conn.won;
     document.getElementById('st-con-perf').textContent = s.conn.perfect;
     const tpS = s.tp || { played: 0, won: 0, bestScore: null };
-    document.getElementById('st-tp-played').textContent = tpS.played;
     document.getElementById('st-tp-won').textContent = tpS.won;
     document.getElementById('st-tp-best').textContent = tpS.bestScore !== null ? tpS.bestScore.toLocaleString() : '-';
+    const klS = s.kl || { played: 0, won: 0, bestMoves: null };
+    document.getElementById('st-kl-won').textContent = klS.won;
+    document.getElementById('st-kl-best').textContent = klS.bestMoves !== null ? klS.bestMoves : '-';
+    const spS = s.sp || { won: 0, lost: 0 };
+    document.getElementById('st-sp-rec').textContent = `${spS.won || 0}-${spS.lost || 0}`;
+    const bjS = s.bj || { won: 0, lost: 0, blackjacks: 0, netProfit: 0 };
+    document.getElementById('st-bj-rec').textContent = `${bjS.won || 0}-${bjS.lost || 0}`;
+    document.getElementById('st-bj-bjs').textContent = bjS.blackjacks || 0;
+    const bjNet = bjS.netProfit || 0;
+    document.getElementById('st-bj-net').textContent = `${bjNet >= 0 ? '+' : '-'}$${Math.abs(bjNet).toLocaleString()}`;
+    const heS = s.he || { won: 0, lost: 0, bestPot: 0, netProfit: 0, sngWins: 0 };
+    document.getElementById('st-he-rec').textContent = `${heS.won || 0}-${heS.lost || 0}`;
+    document.getElementById('st-he-bestpot').textContent = `$${(heS.bestPot || 0).toLocaleString()}`;
+    const heNet = heS.netProfit || 0;
+    document.getElementById('st-he-net').textContent = `${heNet >= 0 ? '+' : '-'}$${Math.abs(heNet).toLocaleString()}`;
+    document.getElementById('st-he-sng').textContent = heS.sngWins || 0;
   }
   if (id === 'settings-modal') {
     document.getElementById('sync-player-input').value = appState.sync.player || 'A';
@@ -4115,6 +4829,1572 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+
+/* ==================== 7. KLONDIKE SOLITAIRE (DRAW 3, DOUBLE-TAP TO ACE ONLY) ==================== */
+const KL_SUITS = ['♠', '♥', '♣', '♦'];
+const KL_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let klState = null;
+
+function initKlondike() {
+  const saved = appState.inProgress?.kl;
+  if (saved && saved.state && !saved.state.over) {
+    const mode = saved.mode || 'daily';
+    if (mode === 'daily' && saved.date !== todayStr()) { setKlMode('daily'); return; }
+    klState = { ...saved.state, mode, selected: null, hintIds: [] };
+    updateKlModeButtons();
+    renderKlondike();
+  } else {
+    setKlMode('daily');
+  }
+}
+
+function updateKlModeButtons() {
+  const mode = klState?.mode || 'daily';
+  document.getElementById('kl-mode-daily').classList.toggle('btn-primary', mode === 'daily');
+  document.getElementById('kl-mode-unlimited').classList.toggle('btn-primary', mode === 'unlimited');
+  document.getElementById('kl-new-btn').style.display = mode === 'unlimited' ? 'inline-flex' : 'none';
+}
+
+function setKlMode(mode) {
+  if (mode === 'daily') {
+    const saved = appState.inProgress?.kl;
+    if (saved && saved.mode === 'daily' && saved.date === todayStr() && saved.state && !saved.state.over) {
+      klState = { ...saved.state, mode: 'daily', selected: null, hintIds: [] };
+      updateKlModeButtons();
+      renderKlondike();
+      return;
+    }
+    startKlondike('daily');
+  } else {
+    newUnlimitedKlondike();
+  }
+}
+
+function newUnlimitedKlondike() { startKlondike('unlimited'); }
+
+function startKlondike(mode) {
+  const deck = [];
+  KL_SUITS.forEach((suit, sIdx) => {
+    KL_RANKS.forEach((rank, rIdx) => {
+      deck.push({ id: `${rank}${suit}`, rank, val: rIdx + 1, suit, suitIdx: sIdx, red: suit === '♥' || suit === '♦', faceUp: false });
+    });
+  });
+  if (mode === 'daily') {
+    let s = daySeed() + 9091;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  } else {
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  }
+  const tableau = [[],[],[],[],[],[],[]];
+  let cur = 0;
+  for (let col = 0; col < 7; col++) {
+    for (let r = 0; r <= col; r++) {
+      const c = deck[cur++];
+      c.faceUp = (r === col);
+      tableau[col].push(c);
+    }
+  }
+  const stock = deck.slice(cur).map(c => ({ ...c, faceUp: false }));
+  klState = {
+    mode, stock, waste: [], foundations: [[],[],[],[]], tableau,
+    moves: 0, over: false, selected: null, history: [], hintIds: []
+  };
+  if (!appState.stats.kl) appState.stats.kl = { played: 0, won: 0, bestMoves: null };
+  appState.stats.kl.played++;
+  saveState(false);
+  updateKlModeButtons();
+  renderKlondike();
+}
+
+function klPushHistory() {
+  klState.history.push(JSON.stringify({
+    stock: klState.stock, waste: klState.waste, foundations: klState.foundations,
+    tableau: klState.tableau, moves: klState.moves
+  }));
+  if (klState.history.length > 60) klState.history.shift();
+}
+
+function klUndo() {
+  if (!klState || !klState.history.length || klState.over) return;
+  Object.assign(klState, JSON.parse(klState.history.pop()));
+  klState.selected = null; klState.hintIds = [];
+  renderKlondike();
+}
+
+function klDraw() {
+  if (!klState || klState.over) return;
+  if (!klState.stock.length && !klState.waste.length) return;
+  klPushHistory();
+  klState.selected = null; klState.hintIds = [];
+  if (klState.stock.length) {
+    const n = Math.min(3, klState.stock.length);
+    for (let i = 0; i < n; i++) {
+      const c = klState.stock.pop();
+      c.faceUp = true;
+      klState.waste.push(c);
+    }
+  } else {
+    klState.stock = klState.waste.reverse().map(c => ({ ...c, faceUp: false }));
+    klState.waste = [];
+  }
+  klState.moves++;
+  renderKlondike();
+}
+
+function klCanPlaceFoundation(card, fPile) {
+  if (!fPile.length) return card.val === 1;
+  const top = fPile[fPile.length - 1];
+  return top.suit === card.suit && card.val === top.val + 1;
+}
+
+function klCanPlaceTableau(card, col) {
+  if (!col.length) return card.val === 13;
+  const top = col[col.length - 1];
+  return top.faceUp && top.red !== card.red && card.val === top.val - 1;
+}
+
+function klGetMoving() {
+  const sel = klState.selected;
+  if (!sel) return [];
+  if (sel.zone === 'waste') return klState.waste.length ? [klState.waste[klState.waste.length - 1]] : [];
+  if (sel.zone === 'tab') return klState.tableau[sel.col].slice(sel.idx);
+  if (sel.zone === 'found') {
+    const f = klState.foundations[sel.fIdx];
+    return f.length ? [f[f.length - 1]] : [];
+  }
+  return [];
+}
+
+function klRemoveMoving() {
+  const sel = klState.selected;
+  if (sel.zone === 'waste') klState.waste.pop();
+  else if (sel.zone === 'tab') {
+    klState.tableau[sel.col].splice(sel.idx);
+    const col = klState.tableau[sel.col];
+    if (col.length && !col[col.length - 1].faceUp) col[col.length - 1].faceUp = true;
+  } else if (sel.zone === 'found') {
+    klState.foundations[sel.fIdx].pop();
+  }
+}
+
+function klCheckWin() {
+  if (klState.foundations.every(f => f.length === 13)) {
+    klState.over = true;
+    if (!appState.stats.kl) appState.stats.kl = { played: 0, won: 0, bestMoves: null };
+    appState.stats.kl.won++;
+    if (appState.stats.kl.bestMoves === null || klState.moves < appState.stats.kl.bestMoves) {
+      appState.stats.kl.bestMoves = klState.moves;
+    }
+    saveState(true);
+    launchConfetti('win');
+    showToast(`🎉 Klondike Won in ${klState.moves} moves!`);
+  }
+}
+
+function klTryMoveToFoundation(fIdx) {
+  if (!klState || klState.over || !klState.selected) return false;
+  const moving = klGetMoving();
+  if (moving.length !== 1) return false;
+  if (!klCanPlaceFoundation(moving[0], klState.foundations[fIdx])) return false;
+  klPushHistory();
+  klRemoveMoving();
+  klState.foundations[fIdx].push(moving[0]);
+  klState.moves++;
+  klState.selected = null; klState.hintIds = [];
+  klCheckWin();
+  renderKlondike();
+  return true;
+}
+
+function klTryMoveToTableau(colIdx) {
+  if (!klState || klState.over || !klState.selected) return false;
+  if (klState.selected.zone === 'tab' && klState.selected.col === colIdx) return false;
+  const moving = klGetMoving();
+  if (!moving.length) return false;
+  if (!klCanPlaceTableau(moving[0], klState.tableau[colIdx])) return false;
+  klPushHistory();
+  klRemoveMoving();
+  klState.tableau[colIdx].push(...moving);
+  klState.moves++;
+  klState.selected = null; klState.hintIds = [];
+  renderKlondike();
+  return true;
+}
+
+// Double-tap ONLY moves cards up to Ace foundations (never between tableau columns)
+function klTryAutoAceOnly(zone, colIdx, cardIdx) {
+  if (zone === 'tab') {
+    const col = klState.tableau[colIdx];
+    if (cardIdx !== col.length - 1) return false;
+  }
+  const prevSel = klState.selected;
+  klState.selected = zone === 'waste' ? { zone: 'waste' } : { zone: 'tab', col: colIdx, idx: cardIdx };
+  const moving = klGetMoving();
+  if (moving.length === 1) {
+    for (let f = 0; f < 4; f++) {
+      if (klCanPlaceFoundation(moving[0], klState.foundations[f])) {
+        return klTryMoveToFoundation(f);
+      }
+    }
+  }
+  klState.selected = prevSel;
+  return false;
+}
+
+function klHint() {
+  if (!klState || klState.over) return;
+  // 1. Any top card to foundation
+  if (klState.waste.length) {
+    const wTop = klState.waste[klState.waste.length - 1];
+    for (let f = 0; f < 4; f++) if (klCanPlaceFoundation(wTop, klState.foundations[f])) {
+      klState.hintIds = [wTop.id]; showToast(`💡 Move ${wTop.rank}${wTop.suit} to Ace pile!`); renderKlondike(); return;
+    }
+  }
+  for (let c = 0; c < 7; c++) {
+    const col = klState.tableau[c];
+    if (!col.length) continue;
+    const top = col[col.length - 1];
+    for (let f = 0; f < 4; f++) if (klCanPlaceFoundation(top, klState.foundations[f])) {
+      klState.hintIds = [top.id]; showToast(`💡 Move ${top.rank}${top.suit} to Ace pile!`); renderKlondike(); return;
+    }
+  }
+  // 2. Tableau move that uncovers a face-down card or moves waste card
+  for (let c = 0; c < 7; c++) {
+    const col = klState.tableau[c];
+    const firstUp = col.findIndex(x => x.faceUp);
+    if (firstUp === -1) continue;
+    const card = col[firstUp];
+    if (firstUp === 0 && card.val === 13) continue; // Don't suggest moving King from empty base to empty base
+    for (let tc = 0; tc < 7; tc++) {
+      if (tc === c) continue;
+      if (klCanPlaceTableau(card, klState.tableau[tc])) {
+        klState.hintIds = [card.id]; showToast(`💡 Move ${card.rank}${card.suit} to column ${tc + 1}!`); renderKlondike(); return;
+      }
+    }
+  }
+  if (klState.waste.length) {
+    const wTop = klState.waste[klState.waste.length - 1];
+    for (let tc = 0; tc < 7; tc++) if (klCanPlaceTableau(wTop, klState.tableau[tc])) {
+      klState.hintIds = [wTop.id]; showToast(`💡 Move ${wTop.rank}${wTop.suit} to column ${tc + 1}!`); renderKlondike(); return;
+    }
+  }
+  showToast('💡 Tap the Stock pile to draw 3 cards!');
+}
+
+function klCanAutoComplete() {
+  if (!klState || klState.over) return false;
+  if (klState.stock.length || klState.waste.length) return false;
+  return klState.tableau.every(col => col.every(c => c.faceUp));
+}
+
+function klAutoComplete() {
+  if (!klCanAutoComplete()) return;
+  const step = () => {
+    if (!klState || klState.over) return;
+    for (let c = 0; c < 7; c++) {
+      const col = klState.tableau[c];
+      if (!col.length) continue;
+      const top = col[col.length - 1];
+      for (let f = 0; f < 4; f++) {
+        if (klCanPlaceFoundation(top, klState.foundations[f])) {
+          col.pop();
+          klState.foundations[f].push(top);
+          klState.moves++;
+          klCheckWin();
+          renderKlondike();
+          if (!klState.over) setTimeout(step, 55);
+          return;
+        }
+      }
+    }
+  };
+  step();
+}
+
+let klLastTap = { key: '', time: 0 };
+
+function attachKlDrag(el, zone, colIdx, cardIdx) {
+  el.onpointerdown = (e) => {
+    if (!klState || klState.over) return;
+    e.stopPropagation();
+    const startX = e.clientX, startY = e.clientY;
+    let dragging = false, ghost = null;
+
+    const onMove = (me) => {
+      if (!dragging && Math.hypot(me.clientX - startX, me.clientY - startY) > 7) {
+        dragging = true;
+        klState.selected = zone === 'waste' ? { zone: 'waste' } : (zone === 'found' ? { zone: 'found', fIdx: colIdx } : { zone: 'tab', col: colIdx, idx: cardIdx });
+        const moving = klGetMoving();
+        ghost = document.createElement('div');
+        ghost.className = `kl-card drag-ghost ${moving[0].red ? 'red' : 'black'}`;
+        ghost.style.width = '54px';
+        ghost.innerHTML = `<div class="kl-corner"><span class="kl-rank">${moving[0].rank}</span><span class="kl-suit-sm">${moving[0].suit}</span></div><div class="kl-center-suit">${moving[0].suit}</div>`;
+        document.body.appendChild(ghost);
+      }
+      if (dragging && ghost) {
+        ghost.style.left = (me.clientX - 27) + 'px';
+        ghost.style.top = (me.clientY - 36) + 'px';
+        document.querySelectorAll('.drop-hover').forEach(x => x.classList.remove('drop-hover'));
+        const under = document.elementFromPoint(me.clientX, me.clientY);
+        const fEl = under?.closest('[data-klf]');
+        const cEl = under?.closest('[data-klc]');
+        if (fEl) fEl.classList.add('drop-hover');
+        else if (cEl) cEl.classList.add('drop-hover');
+      }
+    };
+
+    const onUp = (ue) => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      document.querySelectorAll('.drop-hover').forEach(x => x.classList.remove('drop-hover'));
+      if (ghost) ghost.remove();
+
+      if (dragging) {
+        const under = document.elementFromPoint(ue.clientX, ue.clientY);
+        const fEl = under?.closest('[data-klf]');
+        const cEl = under?.closest('[data-klc]');
+        if (fEl && klTryMoveToFoundation(Number(fEl.dataset.klf))) return;
+        if (cEl && klTryMoveToTableau(Number(cEl.dataset.klc))) return;
+        klState.selected = null;
+        renderKlondike();
+        return;
+      }
+
+      // Tap handling (including double-tap to Ace foundation ONLY)
+      const tapKey = `${zone}-${colIdx}-${cardIdx}`;
+      const now = Date.now();
+      const isDouble = (klLastTap.key === tapKey && now - klLastTap.time < 340);
+      klLastTap = { key: tapKey, time: now };
+
+      if (isDouble && (zone === 'waste' || zone === 'tab')) {
+        if (klTryAutoAceOnly(zone, colIdx, cardIdx)) return;
+      }
+
+      if (klState.selected) {
+        if (zone === 'tab' && klTryMoveToTableau(colIdx)) return;
+        if (zone === 'found' && klTryMoveToFoundation(colIdx)) return;
+        const same = (klState.selected.zone === zone && klState.selected.col === colIdx && klState.selected.idx === cardIdx);
+        if (same) { klState.selected = null; renderKlondike(); return; }
+      }
+      klState.selected = zone === 'waste' ? { zone: 'waste' } : (zone === 'found' ? { zone: 'found', fIdx: colIdx } : { zone: 'tab', col: colIdx, idx: cardIdx });
+      renderKlondike();
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  };
+}
+
+function renderKlondike() {
+  if (!klState) return;
+  saveBoardProgress('kl', klState.over ? null : {
+    mode: klState.mode, date: todayStr(),
+    state: { ...klState, selected: null, hintIds: [] }
+  });
+  document.getElementById('kl-moves').textContent = klState.moves;
+  document.getElementById('kl-undo-btn').disabled = klState.history.length === 0 || klState.over;
+  document.getElementById('kl-auto-btn').style.display = klCanAutoComplete() ? 'inline-flex' : 'none';
+
+  const topEl = document.getElementById('kl-top');
+  topEl.innerHTML = '';
+
+  // Stock
+  const stockEl = document.createElement('div');
+  stockEl.className = `kl-slot kl-stock ${klState.stock.length === 0 ? 'empty' : ''}`;
+  stockEl.onclick = klDraw;
+  stockEl.innerHTML = klState.stock.length
+    ? `<div style="font-size:0.65rem;opacity:0.9">DRAW 3</div><div style="font-size:1.1rem">${klState.stock.length}</div>`
+    : `<div style="font-size:1.3rem">↻</div>`;
+  topEl.appendChild(stockEl);
+
+  // Waste (fanned up to 3)
+  const wasteWrap = document.createElement('div');
+  wasteWrap.className = 'kl-waste-wrap';
+  const visWaste = klState.waste.slice(-3);
+  visWaste.forEach((c, idx) => {
+    const isTop = idx === visWaste.length - 1;
+    const isSel = isTop && klState.selected?.zone === 'waste';
+    const isHint = isTop && klState.hintIds.includes(c.id);
+    const cEl = document.createElement('div');
+    cEl.className = `kl-card ${c.red ? 'red' : 'black'} ${isSel ? 'selected' : ''} ${isHint ? 'hint-glow' : ''}`;
+    cEl.style.left = `${idx * 24}%`;
+    cEl.style.zIndex = idx + 1;
+    cEl.innerHTML = `<div class="kl-corner"><span class="kl-rank">${c.rank}</span><span class="kl-suit-sm">${c.suit}</span></div><div class="kl-center-suit">${c.suit}</div>`;
+    if (isTop) attachKlDrag(cEl, 'waste', -1, -1);
+    wasteWrap.appendChild(cEl);
+  });
+  topEl.appendChild(wasteWrap);
+
+  // 4 Ace Foundations
+  const fMarks = ['♠', '♥', '♣', '♦'];
+  for (let f = 0; f < 4; f++) {
+    const pile = klState.foundations[f];
+    const slot = document.createElement('div');
+    slot.className = 'kl-slot';
+    slot.dataset.klf = f;
+    slot.onclick = () => klTryMoveToFoundation(f);
+    if (!pile.length) {
+      slot.innerHTML = `<span style="font-size:1.25rem;opacity:0.6">A</span><span style="font-size:0.85rem;opacity:0.45">${fMarks[f]}</span>`;
+    } else {
+      const top = pile[pile.length - 1];
+      const isSel = klState.selected?.zone === 'found' && klState.selected.fIdx === f;
+      const cEl = document.createElement('div');
+      cEl.className = `kl-card ${top.red ? 'red' : 'black'} ${isSel ? 'selected' : ''}`;
+      cEl.style.position = 'absolute'; cEl.style.inset = '0';
+      cEl.innerHTML = `<div class="kl-corner"><span class="kl-rank">${top.rank}</span><span class="kl-suit-sm">${top.suit}</span></div><div class="kl-center-suit">${top.suit}</div>`;
+      attachKlDrag(cEl, 'found', f, pile.length - 1);
+      slot.appendChild(cEl);
+    }
+    topEl.appendChild(slot);
+  }
+
+  // 7 Tableau Columns
+  const tabEl = document.getElementById('kl-tableau');
+  tabEl.innerHTML = '';
+  const isMobile = window.innerWidth <= 640;
+  let maxH = 260;
+  klState.tableau.forEach((col, colIdx) => {
+    const colEl = document.createElement('div');
+    colEl.className = 'kl-col';
+    colEl.dataset.klc = colIdx;
+    if (!col.length) {
+      const emp = document.createElement('div');
+      emp.className = 'kl-col-empty';
+      emp.textContent = 'K';
+      emp.onclick = () => klTryMoveToTableau(colIdx);
+      colEl.appendChild(emp);
+    } else {
+      let y = 0;
+      col.forEach((c, rIdx) => {
+        const isSel = klState.selected?.zone === 'tab' && klState.selected.col === colIdx && rIdx >= klState.selected.idx;
+        const isHint = klState.hintIds.includes(c.id);
+        const cEl = document.createElement('div');
+        cEl.className = `kl-card ${c.faceUp ? (c.red ? 'red' : 'black') : 'face-down'} ${isSel ? 'selected' : ''} ${isHint ? 'hint-glow' : ''}`;
+        cEl.style.top = `${y}px`;
+        cEl.style.zIndex = rIdx + 1;
+        if (c.faceUp) {
+          cEl.innerHTML = `<div class="kl-corner"><span class="kl-rank">${c.rank}</span><span class="kl-suit-sm">${c.suit}</span></div><div class="kl-center-suit">${c.suit}</div>`;
+          attachKlDrag(cEl, 'tab', colIdx, rIdx);
+        }
+        colEl.appendChild(cEl);
+        y += c.faceUp ? (isMobile ? 24 : 28) : (isMobile ? 10 : 12);
+      });
+      maxH = Math.max(maxH, y + 95);
+    }
+    tabEl.appendChild(colEl);
+  });
+  tabEl.style.minHeight = `${maxH}px`;
+}
+
+/* ==================== 8. SPADES (500-PT CLASSIC + BLIND NIL + CONFIRM BID) ==================== */
+const SP_SUITS = ['♣', '♦', '♥', '♠'];
+const SP_RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const SP_NAMES = ['You (S)', 'West', 'Partner (N)', 'East'];
+let spState = null;
+let spTimer = null;
+
+function initSpades() {
+  const saved = appState.inProgress?.sp;
+  if (saved && saved.state && !saved.state.matchOver) {
+    spState = saved.state;
+    renderSpades();
+    spMaybeRunAI();
+  } else {
+    startNewSpadesGame();
+  }
+}
+
+function startNewSpadesGame() {
+  clearTimeout(spTimer);
+  spState = {
+    usScore: 0, themScore: 0, usBags: 0, themBags: 0,
+    dealer: 3, handNum: 0, matchOver: false,
+    phase: 'blind_check', // blind_check | bidding | playing | hand_over | match_over
+    hands: [[],[],[],[]], bids: [null,null,null,null], blindNil: [false,false,false,false],
+    tricks: [0,0,0,0], currentTrick: [], lastTrick: null,
+    turn: 0, leadSuit: null, spadesBroken: false,
+    lookedAtCards: false, pendingBid: null,
+    trickWinner: null, summaryHtml: ''
+  };
+  spDealHand();
+}
+
+function spDealHand() {
+  clearTimeout(spTimer);
+  const deck = [];
+  SP_SUITS.forEach((suit, sIdx) => {
+    SP_RANKS.forEach((rank, rIdx) => {
+      deck.push({ id: `${rank}${suit}`, rank, val: rIdx + 2, suit, suitIdx: sIdx, red: suit === '♥' || suit === '♦' });
+    });
+  });
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  const hands = [[],[],[],[]];
+  for (let i = 0; i < 52; i++) hands[i % 4].push(deck[i]);
+  hands.forEach(h => h.sort((a, b) => a.suitIdx !== b.suitIdx ? a.suitIdx - b.suitIdx : a.val - b.val));
+
+  spState.handNum++;
+  spState.dealer = (spState.dealer + 1) % 4;
+  spState.hands = hands;
+  spState.bids = [null, null, null, null];
+  spState.blindNil = [false, false, false, false];
+  spState.tricks = [0, 0, 0, 0];
+  spState.currentTrick = [];
+  spState.lastTrick = null;
+  spState.leadSuit = null;
+  spState.spadesBroken = false;
+  spState.lookedAtCards = false;
+  spState.pendingBid = null;
+  spState.trickWinner = null;
+  spState.summaryHtml = '';
+  spState.phase = 'blind_check';
+  spState.turn = (spState.dealer + 1) % 4;
+  renderSpades();
+}
+
+function spEstimateAIBid(hand) {
+  let est = 0;
+  const spades = hand.filter(c => c.suit === '♠');
+  spades.forEach(c => { if (c.val >= 13) est += 1; else if (c.val >= 11) est += 0.65; });
+  if (spades.length >= 4) est += (spades.length - 3) * 0.65;
+  ['♣','♦','♥'].forEach(s => {
+    const sc = hand.filter(c => c.suit === s);
+    sc.forEach(c => { if (c.val === 14) est += 1; else if (c.val === 13 && sc.length >= 2) est += 0.7; });
+  });
+  let bid = Math.max(1, Math.min(8, Math.round(est)));
+  // Occasional AI standard Nil on very weak hands
+  if (est < 0.7 && !spades.some(c => c.val >= 12) && spades.length <= 2) bid = 0;
+  return bid;
+}
+
+function spLookAtCards() {
+  spState.lookedAtCards = true;
+  spState.phase = 'bidding';
+  spState.pendingBid = null;
+  // Pre-compute AI bids for seats before player if any, or all AIs when player confirms
+  for (let i = 1; i < 4; i++) spState.bids[i] = spEstimateAIBid(spState.hands[i]);
+  renderSpades();
+}
+
+function spBidBlindNil() {
+  spState.lookedAtCards = true;
+  spState.blindNil[0] = true;
+  spState.bids[0] = 0;
+  for (let i = 1; i < 4; i++) spState.bids[i] = spEstimateAIBid(spState.hands[i]);
+  spState.phase = 'playing';
+  spState.turn = (spState.dealer + 1) % 4;
+  showToast('Blind Nil locked in! (+200 / -200)');
+  renderSpades();
+  spMaybeRunAI();
+}
+
+function spSelectPendingBid(val) {
+  spState.pendingBid = val;
+  renderSpades();
+}
+
+function spConfirmBid() {
+  if (spState.pendingBid === null) return;
+  spState.bids[0] = spState.pendingBid;
+  spState.pendingBid = null;
+  spState.phase = 'playing';
+  spState.turn = (spState.dealer + 1) % 4;
+  renderSpades();
+  spMaybeRunAI();
+}
+
+function spGetLegalCards(seat) {
+  const hand = spState.hands[seat];
+  if (!spState.currentTrick.length) {
+    if (spState.spadesBroken) return hand;
+    const nonSpades = hand.filter(c => c.suit !== '♠');
+    return nonSpades.length ? nonSpades : hand;
+  }
+  const follow = hand.filter(c => c.suit === spState.leadSuit);
+  return follow.length ? follow : hand;
+}
+
+function spChooseAICard(seat) {
+  const legal = spGetLegalCards(seat);
+  const wantLow = (spState.bids[seat] === 0);
+  const sorted = [...legal].sort((a, b) => a.val - b.val);
+  if (!spState.currentTrick.length) {
+    if (wantLow) return sorted[0];
+    const nonSpadeHigh = sorted.filter(c => c.suit !== '♠');
+    return nonSpadeHigh.length ? nonSpadeHigh[nonSpadeHigh.length - 1] : sorted[sorted.length - 1];
+  }
+  const curWin = spCurrentWinningPlay();
+  const partnerSeat = (seat + 2) % 4;
+  const partnerWinning = curWin && curWin.seat === partnerSeat;
+  if (wantLow || partnerWinning) {
+    const losing = sorted.filter(c => !spBeats(c, curWin.card, spState.leadSuit));
+    return losing.length ? losing[losing.length - 1] : sorted[0];
+  }
+  const winners = sorted.filter(c => spBeats(c, curWin.card, spState.leadSuit));
+  return winners.length ? winners[0] : sorted[0];
+}
+
+function spBeats(card, best, leadSuit) {
+  if (card.suit === '♠' && best.suit !== '♠') return true;
+  if (card.suit !== '♠' && best.suit === '♠') return false;
+  if (card.suit === best.suit) return card.val > best.val;
+  return false;
+}
+
+function spCurrentWinningPlay() {
+  if (!spState.currentTrick.length) return null;
+  let best = spState.currentTrick[0];
+  for (let i = 1; i < spState.currentTrick.length; i++) {
+    if (spBeats(spState.currentTrick[i].card, best.card, spState.leadSuit)) best = spState.currentTrick[i];
+  }
+  return best;
+}
+
+function spPlayCard(seat, cardId) {
+  if (!spState || spState.phase !== 'playing' || spState.turn !== seat || spState.trickWinner !== null) return;
+  const legal = spGetLegalCards(seat);
+  const card = legal.find(c => c.id === cardId);
+  if (!card) return;
+  spState.hands[seat] = spState.hands[seat].filter(c => c.id !== cardId);
+  if (!spState.currentTrick.length) spState.leadSuit = card.suit;
+  if (card.suit === '♠') spState.spadesBroken = true;
+  spState.currentTrick.push({ seat, card });
+
+  if (spState.currentTrick.length === 4) {
+    const winPlay = spCurrentWinningPlay();
+    spState.trickWinner = winPlay.seat;
+    spState.tricks[winPlay.seat]++;
+    renderSpades();
+    spTimer = setTimeout(() => {
+      spState.lastTrick = { plays: [...spState.currentTrick], winner: winPlay.seat };
+      spState.currentTrick = [];
+      spState.leadSuit = null;
+      spState.trickWinner = null;
+      if (spState.hands[0].length === 0) {
+        spScoreHand();
+      } else {
+        spState.turn = winPlay.seat;
+        renderSpades();
+        spMaybeRunAI();
+      }
+    }, 900);
+  } else {
+    spState.turn = (seat + 1) % 4;
+    renderSpades();
+    spMaybeRunAI();
+  }
+}
+
+function spMaybeRunAI() {
+  if (!spState || spState.phase !== 'playing' || spState.trickWinner !== null) return;
+  if (spState.turn === 0) return;
+  clearTimeout(spTimer);
+  spTimer = setTimeout(() => {
+    const card = spChooseAICard(spState.turn);
+    spPlayCard(spState.turn, card.id);
+  }, 420);
+}
+
+function spScoreTeam(seats, bagsNow) {
+  let pts = 0, nilNotes = [], teamBid = 0, teamTricks = 0;
+  seats.forEach(s => {
+    if (spState.bids[s] === 0) {
+      const val = spState.blindNil[s] ? 200 : 100;
+      if (spState.tricks[s] === 0) { pts += val; nilNotes.push(`${SP_NAMES[s]} ${spState.blindNil[s]?'Blind ':''}Nil +${val}`); }
+      else { pts -= val; nilNotes.push(`${SP_NAMES[s]} Failed Nil -${val}`); }
+    } else {
+      teamBid += spState.bids[s];
+      teamTricks += spState.tricks[s];
+    }
+  });
+  let newBags = bagsNow, bagPen = 0;
+  if (teamBid > 0) {
+    if (teamTricks >= teamBid) {
+      const over = teamTricks - teamBid;
+      pts += teamBid * 10 + over;
+      newBags += over;
+      if (newBags >= 10) {
+        const tens = Math.floor(newBags / 10);
+        bagPen = tens * 100;
+        pts -= bagPen;
+        newBags = newBags % 10;
+      }
+    } else {
+      pts -= teamBid * 10;
+    }
+  }
+  return { pts, newBags, bagPen, teamBid, teamTricks, nilNotes };
+}
+
+function spScoreHand() {
+  const us = spScoreTeam([0, 2], spState.usBags);
+  const them = spScoreTeam([1, 3], spState.themBags);
+  spState.usScore += us.pts; spState.usBags = us.newBags;
+  spState.themScore += them.pts; spState.themBags = them.newBags;
+
+  const lines = [
+    `<strong>Hand #${spState.handNum} Results</strong>`,
+    `Us: Bid ${us.teamBid}, Took ${us.teamTricks} → <strong>${us.pts >= 0 ? '+' : ''}${us.pts}</strong>${us.bagPen ? ` (10-Bag -${us.bagPen}!)` : ''}`,
+    `Them: Bid ${them.teamBid}, Took ${them.teamTricks} → <strong>${them.pts >= 0 ? '+' : ''}${them.pts}</strong>${them.bagPen ? ` (10-Bag -${them.bagPen}!)` : ''}`
+  ];
+  [...us.nilNotes, ...them.nilNotes].forEach(n => lines.push(`<span style="color:#fde047">${n}</span>`));
+
+  const reached = spState.usScore >= 500 || spState.themScore >= 500;
+  if (reached && spState.usScore !== spState.themScore) {
+    spState.phase = 'match_over';
+    spState.matchOver = true;
+    const won = spState.usScore > spState.themScore;
+    if (!appState.stats.sp) appState.stats.sp = { played: 0, won: 0, lost: 0, bestScore: null };
+    appState.stats.sp.played++;
+    if (won) appState.stats.sp.won++; else appState.stats.sp.lost++;
+    if (appState.stats.sp.bestScore === null || spState.usScore > appState.stats.sp.bestScore) appState.stats.sp.bestScore = spState.usScore;
+    saveState(true);
+    if (won) launchConfetti('win');
+    lines.push(`<div style="margin-top:6px;font-size:1rem;color:#fde047">${won ? '🏆 YOU WIN THE 500-PT MATCH!' : 'Match Over — Them Win'}</div>`);
+  } else {
+    spState.phase = 'hand_over';
+  }
+  spState.summaryHtml = lines.join('<br>');
+  renderSpades();
+}
+
+function spShowLastTrick() {
+  if (!spState || !spState.lastTrick) return;
+  const body = document.getElementById('sp-last-body');
+  body.innerHTML = spState.lastTrick.plays.map(p => {
+    const isW = p.seat === spState.lastTrick.winner;
+    return `<div style="background:var(--surface-2);border-radius:10px;padding:8px;border:${isW?'2px solid var(--gold)':'1px solid var(--border)'}">
+      <div style="font-size:0.75rem;font-weight:800;margin-bottom:4px">${SP_NAMES[p.seat]}${isW ? ' 🏆' : ''}</div>
+      <div class="p-card ${p.card.red ? 'red' : 'black'}" style="margin:0 auto"><div>${p.card.rank}</div><div style="font-size:1.25rem">${p.card.suit}</div></div>
+    </div>`;
+  }).join('');
+  openModal('sp-last-modal');
+}
+
+function renderSpades() {
+  if (!spState) return;
+  saveBoardProgress('sp', spState.matchOver ? null : { state: spState });
+
+  document.getElementById('sp-us-score').textContent = spState.usScore;
+  document.getElementById('sp-us-bags').textContent = spState.usBags;
+  document.getElementById('sp-them-score').textContent = spState.themScore;
+  document.getElementById('sp-them-bags').textContent = spState.themBags;
+  document.getElementById('sp-broken-badge').textContent = spState.spadesBroken ? '♠ Broken' : '♠ Locked';
+  document.getElementById('sp-last-btn').disabled = !spState.lastTrick;
+
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById(`sp-seat-${i}`);
+    const bTxt = spState.bids[i] === null ? '—' : (spState.blindNil[i] ? 'BNil' : (spState.bids[i] === 0 ? 'Nil' : spState.bids[i]));
+    el.textContent = `${SP_NAMES[i]} • Bid: ${bTxt} • ${spState.tricks[i]}`;
+    el.classList.toggle('turn', spState.phase === 'playing' && spState.turn === i && spState.trickWinner === null);
+  }
+
+  const promptEl = document.getElementById('sp-prompt-area');
+  if (spState.phase === 'blind_check') {
+    promptEl.innerHTML = `<div class="sp-prompt-box">
+      <div style="font-weight:800;font-size:0.9rem;margin-bottom:8px">Hand #${spState.handNum} — Look at your cards or go Blind Nil?</div>
+      <div class="cas-actions" style="margin-top:0">
+        <button class="cas-btn gold" onclick="spLookAtCards()">👀 Look at Cards</button>
+        <button class="cas-btn" onclick="spBidBlindNil()">🙈 Bid Blind Nil (±200)</button>
+      </div>
+    </div>`;
+  } else if (spState.phase === 'bidding') {
+    const btns = [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(v =>
+      `<button class="sp-bid-btn ${spState.pendingBid === v ? 'picked' : ''}" onclick="spSelectPendingBid(${v})">${v === 0 ? 'Nil' : v}</button>`
+    ).join('');
+    const pickLbl = spState.pendingBid === null ? 'Select a bid above' : (spState.pendingBid === 0 ? 'Confirm Nil (±100)' : `Confirm Bid: ${spState.pendingBid}`);
+    promptEl.innerHTML = `<div class="sp-prompt-box">
+      <div style="font-weight:800;font-size:0.84rem">Partner bid <strong>${spState.bids[2] === 0 ? 'Nil' : spState.bids[2]}</strong> • Pick your bid, then confirm:</div>
+      <div class="sp-bid-grid">${btns}</div>
+      <button class="cas-btn gold" onclick="spConfirmBid()" ${spState.pendingBid === null ? 'disabled' : ''}>✅ ${pickLbl}</button>
+    </div>`;
+  } else if (spState.phase === 'hand_over') {
+    promptEl.innerHTML = `<div class="sp-prompt-box">
+      <div style="font-size:0.84rem;line-height:1.45;margin-bottom:8px">${spState.summaryHtml}</div>
+      <button class="cas-btn gold" onclick="spDealHand()">🃏 Deal Next Hand</button>
+    </div>`;
+  } else if (spState.phase === 'match_over') {
+    promptEl.innerHTML = `<div class="sp-prompt-box">
+      <div style="font-size:0.84rem;line-height:1.45;margin-bottom:8px">${spState.summaryHtml}</div>
+      <button class="cas-btn gold" onclick="startNewSpadesGame()">↻ Play New 500-Pt Match</button>
+    </div>`;
+  } else {
+    promptEl.innerHTML = '';
+  }
+
+  const trickEl = document.getElementById('sp-trick-area');
+  trickEl.innerHTML = spState.currentTrick.map(p => {
+    const isW = spState.trickWinner === p.seat;
+    return `<div class="sp-played-card sp-pos-${p.seat} ${p.card.red ? 'red' : 'black'} ${isW ? 'winner' : ''}">
+      <div style="font-size:1rem;line-height:1">${p.card.rank}</div>
+      <div style="font-size:1.2rem;line-height:1;margin-top:2px">${p.card.suit}</div>
+    </div>`;
+  }).join('');
+
+  // 2-row mobile hand
+  const handEl = document.getElementById('sp-hand');
+  const myHand = spState.hands[0];
+  const legalIds = new Set(spState.phase === 'playing' && spState.turn === 0 && spState.trickWinner === null ? spGetLegalCards(0).map(c => c.id) : []);
+  const split = Math.ceil(myHand.length / 2);
+  const rows = [myHand.slice(0, split), myHand.slice(split)].filter(r => r.length);
+  handEl.innerHTML = rows.map(row => `<div class="sp-hand-row">${row.map(c => {
+    if (!spState.lookedAtCards) return `<div class="sp-card face-down"></div>`;
+    const isMyTurn = spState.phase === 'playing' && spState.turn === 0 && spState.trickWinner === null;
+    const illegal = isMyTurn && !legalIds.has(c.id);
+    return `<div class="sp-card ${c.red ? 'red' : 'black'} ${illegal ? 'illegal' : ''}" onclick="spPlayCard(0,'${c.id}')">
+      <div style="font-size:0.95rem;line-height:1">${c.rank}</div>
+      <div style="font-size:1.15rem;line-height:1;margin-top:2px">${c.suit}</div>
+    </div>`;
+  }).join('')}</div>`).join('');
+}
+
+/* ==================== 9. BLACKJACK (6-DECK SHOE, 3:2, SPLIT, PERSISTENT CHIPS) ==================== */
+let bjState = null;
+
+function bjBuildShoe() {
+  const shoe = [];
+  for (let d = 0; d < 6; d++) {
+    SP_SUITS.forEach(suit => {
+      ['A','2','3','4','5','6','7','8','9','10','J','Q','K'].forEach((rank, idx) => {
+        const val = idx === 0 ? 11 : Math.min(10, idx + 1);
+        shoe.push({ rank, val, suit, red: suit === '♥' || suit === '♦' });
+      });
+    });
+  }
+  for (let i = shoe.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shoe[i], shoe[j]] = [shoe[j], shoe[i]]; }
+  return shoe;
+}
+
+function bjHandTotal(cards) {
+  let sum = 0, aces = 0;
+  cards.forEach(c => { sum += c.val; if (c.rank === 'A') aces++; });
+  while (sum > 21 && aces > 0) { sum -= 10; aces--; }
+  return sum;
+}
+
+function initBlackjack() {
+  if (!appState.stats.bj) appState.stats.bj = { played: 0, won: 0, lost: 0, pushed: 0, blackjacks: 0, chips: 1000, netProfit: 0, bestWin: 0 };
+  const saved = appState.inProgress?.bj;
+  if (saved && saved.shoe) {
+    bjState = saved;
+  } else {
+    bjState = {
+      shoe: bjBuildShoe(),
+      phase: 'betting', // betting | playing | done
+      bet: 25,
+      lastBet: 25,
+      dealer: [],
+      hands: [],
+      activeHand: 0,
+      status: 'Place your bet to deal!'
+    };
+  }
+  if (bjState.bet > appState.stats.bj.chips) bjState.bet = Math.min(25, appState.stats.bj.chips);
+  renderBlackjack();
+}
+
+function bjDraw() {
+  if (bjState.shoe.length < 52) { bjState.shoe = bjBuildShoe(); showToast('🔄 Shuffled fresh 6-deck shoe'); }
+  return bjState.shoe.pop();
+}
+
+function bjAddChip(amt) {
+  if (bjState.phase !== 'betting') return;
+  if (bjState.bet + amt > appState.stats.bj.chips) { showToast('Not enough chips'); return; }
+  bjState.bet += amt;
+  renderBlackjack();
+}
+
+function bjClearBet() { if (bjState.phase === 'betting') { bjState.bet = 0; renderBlackjack(); } }
+
+function bjRebuy() {
+  appState.stats.bj.chips += 1000;
+  bjState.bet = 25;
+  bjState.phase = 'betting';
+  bjState.status = 'Added $1,000 chips — place your bet!';
+  saveState(true);
+  renderBlackjack();
+}
+
+function bjDeal() {
+  if (bjState.phase === 'done') {
+    bjState.phase = 'betting';
+    bjState.dealer = []; bjState.hands = [];
+    bjState.bet = Math.min(bjState.lastBet || 25, appState.stats.bj.chips);
+    bjState.status = 'Place your bet to deal!';
+    renderBlackjack();
+    return;
+  }
+  if (bjState.bet <= 0 || bjState.bet > appState.stats.bj.chips) { showToast('Tap chips to place a bet'); return; }
+  appState.stats.bj.chips -= bjState.bet;
+  bjState.lastBet = bjState.bet;
+  bjState.dealer = [bjDraw(), bjDraw()];
+  bjState.hands = [{ cards: [bjDraw(), bjDraw()], bet: bjState.bet, done: false, doubled: false, result: '' }];
+  bjState.activeHand = 0;
+  bjState.phase = 'playing';
+  bjState.status = 'Your turn — Hit, Stand, Double, or Split';
+
+  const pTot = bjHandTotal(bjState.hands[0].cards);
+  const dTot = bjHandTotal(bjState.dealer);
+  if (pTot === 21 || dTot === 21) {
+    bjSettleAll(true);
+  } else {
+    renderBlackjack();
+  }
+}
+
+function bjHit() {
+  if (bjState.phase !== 'playing') return;
+  const h = bjState.hands[bjState.activeHand];
+  h.cards.push(bjDraw());
+  if (bjHandTotal(h.cards) >= 21) bjAdvanceHand();
+  else renderBlackjack();
+}
+
+function bjStand() {
+  if (bjState.phase !== 'playing') return;
+  bjAdvanceHand();
+}
+
+function bjDouble() {
+  if (bjState.phase !== 'playing') return;
+  const h = bjState.hands[bjState.activeHand];
+  if (h.cards.length !== 2 || appState.stats.bj.chips < h.bet) return;
+  appState.stats.bj.chips -= h.bet;
+  h.bet *= 2;
+  h.doubled = true;
+  h.cards.push(bjDraw());
+  bjAdvanceHand();
+}
+
+function bjSplit() {
+  if (bjState.phase !== 'playing' || bjState.hands.length >= 2) return;
+  const h = bjState.hands[0];
+  if (h.cards.length !== 2 || h.cards[0].val !== h.cards[1].val || appState.stats.bj.chips < h.bet) return;
+  appState.stats.bj.chips -= h.bet;
+  const c2 = h.cards.pop();
+  h.cards.push(bjDraw());
+  bjState.hands.push({ cards: [c2, bjDraw()], bet: h.bet, done: false, doubled: false, result: '' });
+  bjState.status = 'Playing Hand 1';
+  renderBlackjack();
+}
+
+function bjAdvanceHand() {
+  bjState.hands[bjState.activeHand].done = true;
+  if (bjState.activeHand + 1 < bjState.hands.length) {
+    bjState.activeHand++;
+    bjState.status = `Playing Hand ${bjState.activeHand + 1}`;
+    renderBlackjack();
+  } else {
+    bjSettleAll(false);
+  }
+}
+
+function bjSettleAll(naturalCheck) {
+  const anyLive = bjState.hands.some(h => bjHandTotal(h.cards) <= 21);
+  if (anyLive && !naturalCheck) {
+    while (bjHandTotal(bjState.dealer) < 17) bjState.dealer.push(bjDraw());
+  }
+  const dTot = bjHandTotal(bjState.dealer);
+  const dNat = naturalCheck && bjState.dealer.length === 2 && dTot === 21;
+  let totalNet = 0;
+  const st = appState.stats.bj;
+
+  bjState.hands.forEach(h => {
+    st.played++;
+    const pTot = bjHandTotal(h.cards);
+    const pNat = naturalCheck && bjState.hands.length === 1 && h.cards.length === 2 && pTot === 21;
+    if (pTot > 21) {
+      h.result = 'Bust'; st.lost++; totalNet -= h.bet;
+    } else if (pNat && !dNat) {
+      const winAmt = Math.floor(h.bet * 1.5);
+      st.chips += h.bet + winAmt; st.won++; st.blackjacks++; totalNet += winAmt;
+      h.result = `Blackjack! +$${winAmt}`;
+    } else if (dNat && !pNat) {
+      h.result = 'Dealer BJ'; st.lost++; totalNet -= h.bet;
+    } else if (dTot > 21 || pTot > dTot) {
+      st.chips += h.bet * 2; st.won++; totalNet += h.bet;
+      h.result = `Win +$${h.bet}`;
+    } else if (pTot === dTot) {
+      st.chips += h.bet; st.pushed++;
+      h.result = 'Push';
+    } else {
+      st.lost++; totalNet -= h.bet;
+      h.result = 'Lose';
+    }
+  });
+
+  st.netProfit = (st.netProfit || 0) + totalNet;
+  if (totalNet > (st.bestWin || 0)) st.bestWin = totalNet;
+  bjState.phase = 'done';
+  bjState.status = totalNet > 0 ? `🎉 Won +$${totalNet}!` : (totalNet === 0 ? 'Push — Bet Returned' : `Dealer wins ($${Math.abs(totalNet)})`);
+  if (totalNet >= 50) launchConfetti('category');
+  saveState(true);
+  renderBlackjack();
+}
+
+function renderBlackjack() {
+  if (!bjState) return;
+  saveBoardProgress('bj', bjState);
+  const st = appState.stats.bj;
+  document.getElementById('bj-chips').textContent = `$${st.chips.toLocaleString()}`;
+  document.getElementById('bj-bet').textContent = `$${bjState.bet.toLocaleString()}`;
+  document.getElementById('bj-shoe').textContent = bjState.shoe.length;
+  document.getElementById('bj-rebuy-btn').style.display = (st.chips < 10 && bjState.phase !== 'playing') ? 'inline-flex' : 'none';
+  document.getElementById('bj-status').textContent = bjState.status;
+
+  const hideHole = bjState.phase === 'playing';
+  document.getElementById('bj-dealer-val').textContent = bjState.dealer.length ? (hideHole ? `(${bjState.dealer[0].val})` : `(${bjHandTotal(bjState.dealer)})`) : '';
+  document.getElementById('bj-dealer-cards').innerHTML = bjState.dealer.map((c, i) => {
+    if (hideHole && i === 1) return `<div class="p-card face-down"></div>`;
+    return `<div class="p-card ${c.red ? 'red' : 'black'}"><div>${c.rank}</div><div style="font-size:1.3rem;margin-top:2px">${c.suit}</div></div>`;
+  }).join('');
+
+  document.getElementById('bj-player-hands').innerHTML = bjState.hands.map((h, i) => {
+    const isAct = bjState.phase === 'playing' && bjState.activeHand === i;
+    return `<div class="bj-hand-box ${isAct ? 'active-hand' : ''}">
+      <div style="font-size:0.74rem;font-weight:800;margin-bottom:5px">${bjState.hands.length > 1 ? `HAND ${i+1} • ` : ''}${bjHandTotal(h.cards)} • $${h.bet}${h.result ? ` • <span style="color:#fde047">${h.result}</span>` : ''}</div>
+      <div class="bj-hand-cards">${h.cards.map(c => `<div class="p-card ${c.red ? 'red' : 'black'}"><div>${c.rank}</div><div style="font-size:1.3rem;margin-top:2px">${c.suit}</div></div>`).join('')}</div>
+    </div>`;
+  }).join('');
+
+  const ctrl = document.getElementById('bj-controls');
+  if (bjState.phase === 'betting') {
+    ctrl.innerHTML = `
+      <div class="chip-rack">
+        <button class="chip-btn chip-10" onclick="bjAddChip(10)">$10</button>
+        <button class="chip-btn chip-25" onclick="bjAddChip(25)">$25</button>
+        <button class="chip-btn chip-100" onclick="bjAddChip(100)">$100</button>
+        <button class="chip-btn chip-500" onclick="bjAddChip(500)">$500</button>
+      </div>
+      <div class="cas-actions">
+        <button class="cas-btn" onclick="bjClearBet()">Clear</button>
+        <button class="cas-btn gold" onclick="bjDeal()" ${bjState.bet <= 0 ? 'disabled' : ''}>🃏 Deal ($${bjState.bet})</button>
+      </div>`;
+  } else if (bjState.phase === 'playing') {
+    const h = bjState.hands[bjState.activeHand];
+    const canDouble = h.cards.length === 2 && st.chips >= h.bet;
+    const canSplit = bjState.hands.length === 1 && h.cards.length === 2 && h.cards[0].val === h.cards[1].val && st.chips >= h.bet;
+    ctrl.innerHTML = `<div class="cas-actions">
+      <button class="cas-btn gold" onclick="bjHit()">Hit</button>
+      <button class="cas-btn" onclick="bjStand()">Stand</button>
+      <button class="cas-btn" onclick="bjDouble()" ${canDouble ? '' : 'disabled'}>Double</button>
+      <button class="cas-btn" onclick="bjSplit()" ${canSplit ? '' : 'disabled'}>Split</button>
+    </div>`;
+  } else {
+    ctrl.innerHTML = `<div class="cas-actions">
+      <button class="cas-btn gold" onclick="bjDeal()">🃏 New Hand</button>
+    </div>`;
+  }
+}
+
+/* ==================== 10. 6-PLAYER TEXAS HOLD'EM (CASH + 6-MAX SIT & GO) ==================== */
+const HE_AI_SEATS = [
+  { name: 'You', style: 'Human' },
+  { name: 'Sam', style: 'Tight' },
+  { name: 'Maya', style: 'Loose-Agg' },
+  { name: 'Leo', style: 'Balanced' },
+  { name: 'Nora', style: 'Caller' },
+  { name: 'Vic', style: 'Trappy' }
+];
+const HE_RANK_NAMES = ['High Card','One Pair','Two Pair','Three of a Kind','Straight','Flush','Full House','Four of a Kind','Straight Flush','Royal Flush'];
+let heState = null;
+let heTimer = null;
+
+function initHoldem() {
+  if (!appState.stats.he) appState.stats.he = { played: 0, won: 0, lost: 0, chips: 1000, netProfit: 0, bestPot: 0, bestSession: 0, sngWins: 0 };
+  const saved = appState.inProgress?.he;
+  if (saved && saved.players && saved.players.length === 6) {
+    heState = saved;
+    heState.allInConfirm = false;
+    updateHeModeButtons();
+    renderHoldem();
+    heMaybeRunAI();
+  } else {
+    heSetupTable('cash');
+  }
+}
+
+function updateHeModeButtons() {
+  const mode = heState?.mode || 'cash';
+  document.getElementById('he-mode-cash').classList.toggle('btn-primary', mode === 'cash');
+  document.getElementById('he-mode-sng').classList.toggle('btn-primary', mode === 'sng');
+}
+
+function setHeMode(mode) {
+  if (heState && heState.mode === mode) return;
+  heSetupTable(mode);
+}
+
+function heResetTable() {
+  heSetupTable(heState?.mode || 'cash');
+}
+
+function heSetupTable(mode) {
+  clearTimeout(heTimer);
+  const startChips = mode === 'cash' ? Math.max(1000, appState.stats.he.chips || 1000) : 1000;
+  if (mode === 'cash') appState.stats.he.chips = startChips;
+  heState = {
+    mode,
+    handNum: 0,
+    sb: 10, bb: 20,
+    dealer: 5,
+    deck: [], board: [], pot: 0, street: 'preflop',
+    currentBet: 0, minRaise: 20, turn: -1,
+    phase: 'ready', // ready | betting | showdown | table_over
+    winCardIds: [],
+    banner: mode === 'sng' ? '6-Player Sit & Go — Blinds double every 5 hands!' : '6-Max Cash Game — Tap Deal Hand to begin',
+    allInConfirm: false,
+    players: HE_AI_SEATS.map((p, i) => ({
+      seat: i, name: p.name, style: p.style,
+      chips: i === 0 ? startChips : 1000,
+      cards: [], bet: 0, totalIn: 0,
+      folded: false, allIn: false, acted: false, out: false, lastAction: ''
+    }))
+  };
+  updateHeModeButtons();
+  heStartHand();
+}
+
+function heBuildDeck() {
+  const d = [];
+  SP_SUITS.forEach(suit => {
+    SP_RANKS.forEach((rank, idx) => {
+      d.push({ id: `${rank}${suit}`, rank, val: idx + 2, suit, red: suit === '♥' || suit === '♦' });
+    });
+  });
+  for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+  return d;
+}
+
+function heNextActiveSeat(from) {
+  for (let step = 1; step <= 6; step++) {
+    const idx = (from + step) % 6;
+    const p = heState.players[idx];
+    if (!p.out && !p.folded && !p.allIn) return idx;
+  }
+  return -1;
+}
+
+function heNextInSeat(from) {
+  for (let step = 1; step <= 6; step++) {
+    const idx = (from + step) % 6;
+    if (!heState.players[idx].out) return idx;
+  }
+  return 0;
+}
+
+function heStartHand() {
+  clearTimeout(heTimer);
+  if (heState.mode === 'cash') {
+    if (heState.players[0].chips <= 0) {
+      heState.players[0].chips = 1000;
+      appState.stats.he.chips = 1000;
+      showToast('💵 Free $1,000 Cash Rebuy!');
+    }
+    heState.players.forEach((p, i) => { if (i > 0 && p.chips < 100) p.chips = 1000; p.out = false; });
+  } else {
+    heState.players.forEach(p => { p.out = p.chips <= 0; });
+    const alive = heState.players.filter(p => !p.out);
+    if (heState.players[0].out) {
+      heState.phase = 'table_over';
+      heState.banner = 'Eliminated from Sit & Go! Tap New Table to play again.';
+      renderHoldem();
+      return;
+    }
+    if (alive.length === 1 && alive[0].seat === 0) {
+      heState.phase = 'table_over';
+      appState.stats.he.sngWins = (appState.stats.he.sngWins || 0) + 1;
+      saveState(true);
+      launchConfetti('win');
+      heState.banner = '🏆 YOU WON THE 6-PLAYER SIT & GO!';
+      renderHoldem();
+      return;
+    }
+  }
+
+  heState.handNum++;
+  if (heState.mode === 'sng') {
+    const lvl = Math.floor((heState.handNum - 1) / 5);
+    heState.sb = 10 * Math.pow(2, Math.min(lvl, 4));
+    heState.bb = heState.sb * 2;
+  } else {
+    heState.sb = 10; heState.bb = 20;
+  }
+
+  heState.deck = heBuildDeck();
+  heState.board = [];
+  heState.pot = 0;
+  heState.street = 'preflop';
+  heState.winCardIds = [];
+  heState.allInConfirm = false;
+  heState.dealer = heNextInSeat(heState.dealer);
+  heState.players.forEach(p => {
+    p.cards = p.out ? [] : [heState.deck.pop(), heState.deck.pop()];
+    p.bet = 0; p.totalIn = 0; p.folded = p.out; p.allIn = false; p.acted = false; p.lastAction = '';
+  });
+
+  const sbSeat = heNextInSeat(heState.dealer);
+  const bbSeat = heNextInSeat(sbSeat);
+  hePostChips(sbSeat, Math.min(heState.sb, heState.players[sbSeat].chips), 'SB');
+  hePostChips(bbSeat, Math.min(heState.bb, heState.players[bbSeat].chips), 'BB');
+  heState.currentBet = heState.bb;
+  heState.minRaise = heState.bb;
+  heState.phase = 'betting';
+  heState.banner = `Hand #${heState.handNum} — Blinds $${heState.sb}/$${heState.bb}`;
+  heState.turn = heNextActiveSeat(bbSeat);
+  if (heState.turn === -1) heAdvanceStreet();
+  else { renderHoldem(); heMaybeRunAI(); }
+}
+
+function hePostChips(seat, amt, label) {
+  const p = heState.players[seat];
+  const paid = Math.min(amt, p.chips);
+  p.chips -= paid;
+  p.bet += paid;
+  p.totalIn += paid;
+  heState.pot += paid;
+  if (p.chips === 0) p.allIn = true;
+  if (label) p.lastAction = label;
+}
+
+function heAction(seat, type, raiseTo = 0) {
+  if (!heState || heState.phase !== 'betting' || heState.turn !== seat) return;
+  const p = heState.players[seat];
+  heState.allInConfirm = false;
+  const toCall = Math.max(0, heState.currentBet - p.bet);
+
+  if (type === 'fold') {
+    p.folded = true; p.acted = true; p.lastAction = 'Fold';
+  } else if (type === 'call') {
+    hePostChips(seat, toCall);
+    p.acted = true;
+    p.lastAction = toCall === 0 ? 'Check' : (p.allIn ? `All-In $${p.bet}` : `Call $${toCall}`);
+  } else if (type === 'raise') {
+    const target = Math.max(heState.currentBet + heState.minRaise, raiseTo);
+    const needed = Math.min(p.chips, target - p.bet);
+    const prevBet = heState.currentBet;
+    hePostChips(seat, needed);
+    if (p.bet > prevBet) {
+      heState.minRaise = Math.max(heState.minRaise, p.bet - prevBet);
+      heState.currentBet = p.bet;
+      heState.players.forEach(op => { if (op.seat !== seat && !op.folded && !op.allIn) op.acted = false; });
+    }
+    p.acted = true;
+    p.lastAction = p.allIn ? `All-In $${p.bet}` : `Raise $${p.bet}`;
+  }
+
+  // Check if everyone else folded
+  const remaining = heState.players.filter(x => !x.folded && !x.out);
+  if (remaining.length === 1) {
+    heFinishUncontested(remaining[0]);
+    return;
+  }
+
+  // Check if betting round is complete
+  const needAct = heState.players.filter(x => !x.out && !x.folded && !x.allIn && (!x.acted || x.bet < heState.currentBet));
+  if (needAct.length === 0) {
+    heAdvanceStreet();
+  } else {
+    heState.turn = heNextActiveSeat(seat);
+    renderHoldem();
+    heMaybeRunAI();
+  }
+}
+
+function heTapAllIn() {
+  if (!heState || heState.phase !== 'betting' || heState.turn !== 0) return;
+  if (!heState.allInConfirm) {
+    heState.allInConfirm = true;
+    renderHoldem();
+    return;
+  }
+  const p = heState.players[0];
+  heAction(0, 'raise', p.bet + p.chips);
+}
+
+function heSkipRestOfHand() {
+  if (!heState || heState.phase !== 'betting' || !heState.players[0].folded) return;
+  clearTimeout(heTimer);
+  let safety = 0;
+  while (heState.phase === 'betting' && safety++ < 80) {
+    const s = heState.turn;
+    if (s < 0) break;
+    const dec = heDecideAI(s);
+    heActionSync(s, dec.type, dec.raiseTo);
+  }
+  renderHoldem();
+}
+
+function heActionSync(seat, type, raiseTo) {
+  const p = heState.players[seat];
+  const toCall = Math.max(0, heState.currentBet - p.bet);
+  if (type === 'fold') { p.folded = true; p.acted = true; p.lastAction = 'Fold'; }
+  else if (type === 'call') { hePostChips(seat, toCall); p.acted = true; p.lastAction = toCall === 0 ? 'Check' : `Call $${toCall}`; }
+  else {
+    const target = Math.max(heState.currentBet + heState.minRaise, raiseTo);
+    const needed = Math.min(p.chips, target - p.bet);
+    const prevBet = heState.currentBet;
+    hePostChips(seat, needed);
+    if (p.bet > prevBet) {
+      heState.minRaise = Math.max(heState.minRaise, p.bet - prevBet);
+      heState.currentBet = p.bet;
+      heState.players.forEach(op => { if (op.seat !== seat && !op.folded && !op.allIn) op.acted = false; });
+    }
+    p.acted = true; p.lastAction = p.allIn ? 'All-In' : `Raise $${p.bet}`;
+  }
+  const remaining = heState.players.filter(x => !x.folded && !x.out);
+  if (remaining.length === 1) { heFinishUncontested(remaining[0], true); return; }
+  const needAct = heState.players.filter(x => !x.out && !x.folded && !x.allIn && (!x.acted || x.bet < heState.currentBet));
+  if (needAct.length === 0) heAdvanceStreet(true);
+  else heState.turn = heNextActiveSeat(seat);
+}
+
+function heAdvanceStreet(sync = false) {
+  heState.players.forEach(p => { p.bet = 0; p.acted = false; if (!p.folded && !p.out) p.lastAction = ''; });
+  heState.currentBet = 0;
+  heState.minRaise = heState.bb;
+
+  if (heState.street === 'preflop') {
+    heState.street = 'flop';
+    heState.board.push(heState.deck.pop(), heState.deck.pop(), heState.deck.pop());
+  } else if (heState.street === 'flop') {
+    heState.street = 'turn';
+    heState.board.push(heState.deck.pop());
+  } else if (heState.street === 'turn') {
+    heState.street = 'river';
+    heState.board.push(heState.deck.pop());
+  } else {
+    heDoShowdown(sync);
+    return;
+  }
+
+  const canAct = heState.players.filter(x => !x.out && !x.folded && !x.allIn);
+  if (canAct.length <= 1) {
+    if (sync) heAdvanceStreet(true);
+    else { renderHoldem(); heTimer = setTimeout(() => heAdvanceStreet(false), 500); }
+    return;
+  }
+  heState.turn = heNextActiveSeat(heState.dealer);
+  if (!sync) { renderHoldem(); heMaybeRunAI(); }
+}
+
+function heDecideAI(seat) {
+  const p = heState.players[seat];
+  const toCall = Math.max(0, heState.currentBet - p.bet);
+  const r = Math.random();
+  let strength = 0.35;
+  if (heState.board.length === 0) {
+    const [a, b] = p.cards;
+    const hi = Math.max(a.val, b.val), lo = Math.min(a.val, b.val);
+    if (a.val === b.val) strength = 0.65 + (hi / 45);
+    else strength = (hi + lo) / 34 + (a.suit === b.suit ? 0.08 : 0) + (hi - lo <= 2 ? 0.05 : 0);
+  } else {
+    const ev = heEvaluateBest([...p.cards, ...heState.board]);
+    strength = Math.min(0.98, 0.28 + ev.cat * 0.14 + (ev.ranks[0] || 0) / 80);
+  }
+
+  // Personality modifiers
+  if (p.style === 'Tight') strength -= 0.08;
+  if (p.style === 'Loose-Agg') strength += 0.10;
+  if (p.style === 'Caller') strength += 0.06;
+  if (p.style === 'Trappy' && strength > 0.72 && r < 0.5) return { type: 'call', raiseTo: 0 };
+
+  if (toCall === 0) {
+    if (strength > 0.66 && r < 0.65) return { type: 'raise', raiseTo: heState.bb * (2 + Math.floor(r * 2)) };
+    return { type: 'call', raiseTo: 0 };
+  }
+  const potOdds = toCall / Math.max(1, heState.pot + toCall);
+  if (strength < potOdds * 0.9 && toCall > heState.bb && p.style !== 'Caller') return { type: 'fold', raiseTo: 0 };
+  if (strength > 0.78 && r < 0.45 && p.chips > toCall + heState.minRaise) {
+    return { type: 'raise', raiseTo: heState.currentBet + Math.max(heState.minRaise, Math.round(heState.pot * 0.5)) };
+  }
+  if (strength < 0.42 && toCall > heState.bb * 2) return { type: 'fold', raiseTo: 0 };
+  return { type: 'call', raiseTo: 0 };
+}
+
+function heMaybeRunAI() {
+  if (!heState || heState.phase !== 'betting' || heState.turn <= 0) return;
+  clearTimeout(heTimer);
+  heTimer = setTimeout(() => {
+    const dec = heDecideAI(heState.turn);
+    heAction(heState.turn, dec.type, dec.raiseTo);
+  }, 420);
+}
+
+// 5-card evaluator & 7-card best-hand finder (returns exact 5 winning card IDs!)
+function heEval5(cards) {
+  const vals = cards.map(c => c.val).sort((a, b) => b - a);
+  const suits = cards.map(c => c.suit);
+  const isFlush = suits.every(s => s === suits[0]);
+  const counts = {};
+  vals.forEach(v => counts[v] = (counts[v] || 0) + 1);
+  const groups = Object.entries(counts).map(([v, c]) => ({ v: Number(v), c })).sort((a, b) => b.c - a.c || b.v - a.v);
+
+  let isStraight = false, straightHi = vals[0];
+  if (groups.length === 5) {
+    if (vals[0] - vals[4] === 4) { isStraight = true; straightHi = vals[0]; }
+    else if (vals[0] === 14 && vals[1] === 5 && vals[4] === 2) { isStraight = true; straightHi = 5; }
+  }
+
+  let cat = 0, ranks = vals;
+  if (isStraight && isFlush) { cat = straightHi === 14 ? 9 : 8; ranks = [straightHi]; }
+  else if (groups[0].c === 4) { cat = 7; ranks = [groups[0].v, groups[1].v]; }
+  else if (groups[0].c === 3 && groups[1].c === 2) { cat = 6; ranks = [groups[0].v, groups[1].v]; }
+  else if (isFlush) { cat = 5; ranks = vals; }
+  else if (isStraight) { cat = 4; ranks = [straightHi]; }
+  else if (groups[0].c === 3) { cat = 3; ranks = [groups[0].v, ...groups.slice(1).map(g => g.v)]; }
+  else if (groups[0].c === 2 && groups[1].c === 2) { cat = 2; ranks = [groups[0].v, groups[1].v, groups[2].v]; }
+  else if (groups[0].c === 2) { cat = 1; ranks = [groups[0].v, ...groups.slice(1).map(g => g.v)]; }
+
+  const score = cat * 1e10 + (ranks[0]||0)*1e8 + (ranks[1]||0)*1e6 + (ranks[2]||0)*1e4 + (ranks[3]||0)*1e2 + (ranks[4]||0);
+  return { cat, ranks, score, name: HE_RANK_NAMES[cat], cardIds: cards.map(c => c.id) };
+}
+
+function heEvaluateBest(cards) {
+  if (cards.length < 5) return { cat: 0, ranks: [0], score: 0, name: 'High Card', cardIds: [] };
+  let best = null;
+  const n = cards.length;
+  for (let a = 0; a < n - 4; a++)
+    for (let b = a + 1; b < n - 3; b++)
+      for (let c = b + 1; c < n - 2; c++)
+        for (let d = c + 1; d < n - 1; d++)
+          for (let e = d + 1; e < n; e++) {
+            const ev = heEval5([cards[a], cards[b], cards[c], cards[d], cards[e]]);
+            if (!best || ev.score > best.score) best = ev;
+          }
+  return best;
+}
+
+function heFinishUncontested(winner, sync = false) {
+  winner.chips += heState.pot;
+  heRecordHandStats(winner.seat === 0 ? heState.pot : 0);
+  heState.phase = 'showdown';
+  heState.turn = -1;
+  heState.banner = `${winner.name} wins $${heState.pot.toLocaleString()} (everyone folded)`;
+  if (!sync) renderHoldem();
+}
+
+function heDoShowdown(sync = false) {
+  const active = heState.players.filter(p => !p.folded && !p.out);
+  const evals = active.map(p => ({ p, ev: heEvaluateBest([...p.cards, ...heState.board]) }));
+  const maxScore = Math.max(...evals.map(x => x.ev.score));
+  const winners = evals.filter(x => x.ev.score === maxScore);
+  const share = Math.floor(heState.pot / winners.length);
+  winners.forEach(w => { w.p.chips += share; });
+  heState.winCardIds = [...new Set(winners.flatMap(w => w.ev.cardIds))];
+
+  const youWon = winners.some(w => w.p.seat === 0) ? share : 0;
+  heRecordHandStats(youWon);
+
+  heState.phase = 'showdown';
+  heState.turn = -1;
+  const wNames = winners.map(w => w.p.name).join(' & ');
+  heState.banner = `🏆 ${wNames} ${winners.length > 1 ? 'split' : 'wins'} $${heState.pot.toLocaleString()} (${winners[0].ev.name})`;
+  if (youWon > 0 && !sync) launchConfetti('category');
+  if (!sync) renderHoldem();
+}
+
+function heRecordHandStats(youWonAmt) {
+  const st = appState.stats.he;
+  const myIn = heState.players[0].totalIn;
+  const delta = youWonAmt - myIn;
+  st.played = (st.played || 0) + 1;
+  if (youWonAmt > 0) st.won = (st.won || 0) + 1;
+  else st.lost = (st.lost || 0) + 1;
+  if (youWonAmt > (st.bestPot || 0)) st.bestPot = youWonAmt;
+  if (heState.mode === 'cash') {
+    st.chips = heState.players[0].chips;
+    st.netProfit = (st.netProfit || 0) + delta;
+  }
+  saveState(true);
+}
+
+function renderHoldemSeat(p) {
+  const isDealer = heState.dealer === p.seat;
+  const isAct = heState.phase === 'betting' && heState.turn === p.seat;
+  const showCards = heState.phase === 'showdown' && !p.folded && !p.out;
+  const cardsHtml = p.out ? '' : `<div style="display:flex;justify-content:center;gap:3px;margin-top:4px">${p.cards.map(c => {
+    if (!showCards) return `<div class="p-card sm face-down"></div>`;
+    const hi = heState.winCardIds.includes(c.id) ? 'win-hi' : '';
+    return `<div class="p-card sm ${c.red ? 'red' : 'black'} ${hi}"><div>${c.rank}</div><div>${c.suit}</div></div>`;
+  }).join('')}</div>`;
+  return `<div class="he-seat ${isAct ? 'acting' : ''} ${p.folded ? 'folded' : ''} ${p.out ? 'busted' : ''}">
+    <div class="he-seat-name">${p.name} ${isDealer ? '<span class="he-d-chip">D</span>' : ''}</div>
+    <div style="font-size:0.66rem;opacity:0.75">${p.style} • $${p.chips.toLocaleString()}</div>
+    <div style="font-size:0.68rem;color:#fde047;min-height:13px">${p.out ? 'OUT' : (p.lastAction || (p.bet ? `Bet $${p.bet}` : ''))}</div>
+    ${cardsHtml}
+  </div>`;
+}
+
+function renderHoldem() {
+  if (!heState) return;
+  saveBoardProgress('he', { ...heState, allInConfirm: false });
+  document.getElementById('he-blinds').textContent = `$${heState.sb}/$${heState.bb}`;
+  document.getElementById('he-pot').textContent = `$${heState.pot.toLocaleString()}`;
+  document.getElementById('he-street').textContent = heState.street.toUpperCase();
+  document.getElementById('he-banner').textContent = heState.banner;
+
+  // Seats 2, 3, 4 across the top; Seat 1 left; Seat 5 right
+  document.getElementById('he-opps-top').innerHTML = [2, 3, 4].map(i => renderHoldemSeat(heState.players[i])).join('');
+  document.getElementById('he-seat-1-wrap').innerHTML = renderHoldemSeat(heState.players[1]);
+  document.getElementById('he-seat-5-wrap').innerHTML = renderHoldemSeat(heState.players[5]);
+
+  // Community Board
+  const boardEl = document.getElementById('he-board-cards');
+  boardEl.innerHTML = [0,1,2,3,4].map(i => {
+    const c = heState.board[i];
+    if (!c) return `<div class="p-card" style="opacity:0.18;background:rgba(0,0,0,0.2);border-style:dashed"></div>`;
+    const hi = heState.winCardIds.includes(c.id) ? 'win-hi' : '';
+    return `<div class="p-card ${c.red ? 'red' : 'black'} ${hi}"><div>${c.rank}</div><div style="font-size:1.2rem;margin-top:2px">${c.suit}</div></div>`;
+  }).join('');
+
+  // Player Seat (Seat 0)
+  const me = heState.players[0];
+  const myBox = document.getElementById('he-player-box');
+  myBox.classList.toggle('acting', heState.phase === 'betting' && heState.turn === 0);
+  const myEval = (me.cards.length === 2 && heState.board.length >= 3) ? heEvaluateBest([...me.cards, ...heState.board]).name : '';
+  myBox.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:800;margin-bottom:6px">
+      <span>You ${heState.dealer === 0 ? '<span class="he-d-chip">D</span>' : ''} • 💰 $${me.chips.toLocaleString()}</span>
+      <span style="color:#fde047">${myEval || me.lastAction || (me.bet ? `Bet $${me.bet}` : '')}</span>
+    </div>
+    <div style="display:flex;justify-content:center;gap:8px">${me.cards.map(c => {
+      const hi = heState.winCardIds.includes(c.id) ? 'win-hi' : '';
+      return `<div class="p-card ${c.red ? 'red' : 'black'} ${hi}"><div>${c.rank}</div><div style="font-size:1.3rem;margin-top:2px">${c.suit}</div></div>`;
+    }).join('')}</div>`;
+
+  // Controls
+  const ctrl = document.getElementById('he-controls');
+  if (heState.phase === 'showdown') {
+    ctrl.innerHTML = `<div class="cas-actions"><button class="cas-btn gold" onclick="heStartHand()">🃏 Deal Next Hand</button></div>`;
+  } else if (heState.phase === 'table_over') {
+    ctrl.innerHTML = `<div class="cas-actions"><button class="cas-btn gold" onclick="heResetTable()">↻ Start New Table</button></div>`;
+  } else if (heState.phase === 'betting' && me.folded) {
+    ctrl.innerHTML = `<div class="cas-actions"><button class="cas-btn gold" onclick="heSkipRestOfHand()">⏭ Skip to Next Hand</button></div>`;
+  } else if (heState.phase === 'betting' && heState.turn === 0) {
+    const toCall = Math.max(0, heState.currentBet - me.bet);
+    const minR = heState.currentBet + heState.minRaise;
+    const halfPot = Math.max(minR, heState.currentBet + Math.round(heState.pot * 0.5));
+    const fullPot = Math.max(minR, heState.currentBet + heState.pot);
+    const canRaise = me.chips > toCall;
+    ctrl.innerHTML = `
+      <div class="cas-actions">
+        <button class="cas-btn danger" onclick="heAction(0,'fold')">Fold</button>
+        <button class="cas-btn gold" onclick="heAction(0,'call')">${toCall === 0 ? 'Check' : `Call $${Math.min(toCall, me.chips)}`}</button>
+        <button class="cas-btn ${heState.allInConfirm ? 'danger' : ''}" onclick="heTapAllIn()">${heState.allInConfirm ? '⚠️ Confirm All-In?' : `All-In ($${me.chips})`}</button>
+      </div>
+      ${canRaise ? `<div class="he-raise-row">
+        <button class="cas-btn" onclick="heAction(0,'raise',${minR})">Min $${Math.min(minR, me.bet + me.chips)}</button>
+        <button class="cas-btn" onclick="heAction(0,'raise',${halfPot})">½ Pot $${Math.min(halfPot, me.bet + me.chips)}</button>
+        <button class="cas-btn" onclick="heAction(0,'raise',${fullPot})">Pot $${Math.min(fullPot, me.bet + me.chips)}</button>
+      </div>` : ''}`;
+  } else {
+    ctrl.innerHTML = `<div style="text-align:center;font-size:0.78rem;opacity:0.75;margin-top:8px">Opponents acting...</div>`;
+  }
+}
+
+
 /* ==================== BOOT ==================== */
 updateHeaderIndicators();
 initCrossword();
@@ -4123,6 +6403,10 @@ initWordSearch();
 initSolitaireSelect();
 initTriPeaks();
 initConnections();
+initKlondike();
+initSpades();
+initBlackjack();
+initHoldem();
 autoTwoWaySync();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
