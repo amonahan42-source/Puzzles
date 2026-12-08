@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Puzzles v20 -->
+<!-- Puzzles v21 -->
 <html lang="en" data-theme="seaglass">
 <head>
 <meta charset="UTF-8" />
@@ -6201,9 +6201,22 @@ function initHoldem() {
     heState = saved;
     heState.allInConfirm = false;
     heState.pendingRaise = 0;
-    if (!heState.boardAll) {
-      heState.boardAll = [...(heState.board || [])];
-      heState.boardRevealed = heState.boardAll.length;
+    if (!Array.isArray(heState.boardAll) || heState.boardAll.length < 5) {
+      const existing = Array.isArray(heState.boardAll) && heState.boardAll.length
+        ? [...heState.boardAll]
+        : [...(heState.board || [])];
+      const usedIds = new Set([
+        ...existing.map(c => c.id),
+        ...heState.players.flatMap(p => (p.cards || []).map(c => c.id))
+      ]);
+      const pool = (Array.isArray(heState.deck) && heState.deck.length >= 5)
+        ? heState.deck.filter(c => !usedIds.has(c.id))
+        : heBuildDeck().filter(c => !usedIds.has(c.id));
+      while (existing.length < 5 && pool.length) existing.push(pool.pop());
+      heState.boardAll = existing;
+      if (typeof heState.boardRevealed !== 'number') {
+        heState.boardRevealed = heState.street === 'flop' ? 3 : (heState.street === 'turn' ? 4 : (heState.street === 'river' || heState.phase === 'showdown' ? 5 : 0));
+      }
     }
     updateHeModeButtons();
     renderHoldem();
@@ -6353,12 +6366,12 @@ function heStartHand() {
 
   heState.sbSeat = heNextInSeat(heState.dealer);
   heState.bbSeat = heNextInSeat(heState.sbSeat);
-  hePostChips(heState.sbSeat, Math.min(heState.sb, heState.players[heState.sbSeat].chips), `SB $${heState.sb}`);
-  hePostChips(heState.bbSeat, Math.min(heState.bb, heState.players[heState.bbSeat].chips), `BB $${heState.bb}`);
+  hePostChips(heState.sbSeat, Math.min(heState.sb, heState.players[heState.sbSeat].chips), `$${heState.sb}`);
+  hePostChips(heState.bbSeat, Math.min(heState.bb, heState.players[heState.bbSeat].chips), `$${heState.bb}`);
   heState.currentBet = heState.bb;
   heState.minRaise = heState.bb;
   heState.phase = 'betting';
-  heState.banner = `Hand #${heState.handNum} — Blinds $${heState.sb}/$${heState.bb}`;
+  heState.banner = '';
   heState.turn = heNextActiveSeat(heState.bbSeat);
 
   heDealHoleAnim = true;
@@ -6513,7 +6526,16 @@ function heAdvanceStreet(sync = false) {
   heState.minRaise = heState.bb;
   heState.pendingRaise = 0;
 
-  let targetReveal = heState.boardRevealed;
+  if (!Array.isArray(heState.boardAll) || heState.boardAll.length < 5) {
+    const usedIds = new Set([
+      ...(heState.boardAll || []).map(c => c.id),
+      ...heState.players.flatMap(p => (p.cards || []).map(c => c.id))
+    ]);
+    const pool = heBuildDeck().filter(c => !usedIds.has(c.id));
+    heState.boardAll = [...(heState.boardAll || [])];
+    while (heState.boardAll.length < 5 && pool.length) heState.boardAll.push(pool.pop());
+  }
+  let targetReveal = heState.boardRevealed || 0;
   if (heState.street === 'preflop') { heState.street = 'flop'; targetReveal = 3; }
   else if (heState.street === 'flop') { heState.street = 'turn'; targetReveal = 4; }
   else if (heState.street === 'turn') { heState.street = 'river'; targetReveal = 5; }
@@ -6704,7 +6726,7 @@ function renderHoldemSeat(p) {
     return `<div class="p-card sm ${c.red ? 'red' : 'black'} ${hi}"><div>${c.rank}</div><div>${c.suit}</div></div>`;
   }).join('')}</div>`;
   const blindCls = isBB ? 'bb-seat' : (isSB ? 'sb-seat' : '');
-  const badges = `${isDealer ? '<span class="he-d-chip">D</span>' : ''}${isSB ? '<span class="he-blind-tag sb">SB</span>' : ''}${isBB ? '<span class="he-blind-tag bb">BB</span>' : ''}`;
+  const badges = isDealer ? '<span class="he-d-chip">D</span>' : '';
   return `<div class="he-seat ${blindCls} ${isAct ? 'acting' : ''} ${p.folded ? 'folded' : ''} ${p.out ? 'busted' : ''}">
     <div class="he-seat-name">${p.name} ${badges}</div>
     <div style="font-size:0.68rem;font-weight:700;opacity:0.82">$${p.chips.toLocaleString()}</div>
@@ -6736,19 +6758,24 @@ function renderHoldemControls() {
         <button class="cas-btn gold" onclick="heAction(0,'call')">${toCall === 0 ? 'Check' : `Call $${Math.min(toCall, me.chips)}`}</button>
         <button class="cas-btn ${heState.allInConfirm ? 'danger' : ''}" onclick="heTapAllIn()">${heState.allInConfirm ? '⚠️ Confirm All-In?' : `All-In ($${me.chips})`}</button>
       </div>
-      ${canRaise ? `<div class="he-chip-bet-box">
+      ${(() => {
+        if (!canRaise) return '';
+        const minAdd = Math.min(me.chips, Math.max(10, minTotal - me.bet));
+        const chipVals = [minAdd, minAdd * 2, minAdd * 5, minAdd * 10];
+        const chipCls = ['chip-10', 'chip-25', 'chip-100', 'chip-500'];
+        const chipsHtml = chipVals.map((v, idx) => {
+          const disabled = me.chips < pending + v ? 'disabled' : '';
+          return `<button class="chip-btn ${chipCls[idx]}" onclick="heAddChip(${v})" ${disabled}>$${v}</button>`;
+        }).join('');
+        return `<div class="he-chip-bet-box">
         <div class="he-min-note">Min ${heState.currentBet === 0 ? 'Bet' : 'Raise'}: $${Math.min(minTotal, me.bet + me.chips)} • Selected: $${pending}</div>
-        <div class="chip-rack" style="margin:6px 0">
-          <button class="chip-btn chip-10" onclick="heAddChip(10)" ${me.chips < pending + 10 ? 'disabled' : ''}>$10</button>
-          <button class="chip-btn chip-25" onclick="heAddChip(25)" ${me.chips < pending + 25 ? 'disabled' : ''}>$25</button>
-          <button class="chip-btn chip-100" onclick="heAddChip(100)" ${me.chips < pending + 100 ? 'disabled' : ''}>$100</button>
-          <button class="chip-btn chip-500" onclick="heAddChip(500)" ${me.chips < pending + 500 ? 'disabled' : ''}>$500</button>
-        </div>
+        <div class="chip-rack" style="margin:6px 0">${chipsHtml}</div>
         <div class="cas-actions" style="margin-top:4px">
           <button class="cas-btn" onclick="heClearChipBet()" ${pending <= 0 ? 'disabled' : ''}>Clear</button>
           <button class="cas-btn gold" onclick="heSubmitChipBet()" ${canSubmitChipBet ? '' : 'disabled'}>${betVerb} $${targetTotal}</button>
         </div>
-      </div>` : ''}`;
+      </div>`;
+      })()}`;
   } else {
     ctrl.innerHTML = `<div style="text-align:center;font-size:0.78rem;opacity:0.75;margin-top:8px">Opponents acting...</div>`;
   }
@@ -6788,7 +6815,7 @@ function renderHoldem() {
   myBox.classList.toggle('acting', heState.phase === 'betting' && heState.turn === 0);
   const visBoard = heVisibleBoard();
   const myEval = (me.cards.length === 2 && visBoard.length >= 3) ? heEvaluateBest([...me.cards, ...visBoard]).name : '';
-  const myBadges = `${heState.dealer === 0 ? '<span class="he-d-chip">D</span>' : ''}${isSB ? '<span class="he-blind-tag sb">SB</span>' : ''}${isBB ? '<span class="he-blind-tag bb">BB</span>' : ''}`;
+  const myBadges = heState.dealer === 0 ? '<span class="he-d-chip">D</span>' : '';
   myBox.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:800;margin-bottom:6px;gap:6px">
       <span style="display:inline-flex;align-items:center;gap:4px">You ${myBadges} • 💰 $${me.chips.toLocaleString()}</span>
