@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Puzzles v22 -->
+<!-- Games v23 -->
 <html lang="en" data-theme="seaglass">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Puzzles</title>
+<title>Games</title>
 <link rel="manifest" href="./manifest.json" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232ea39b'/%3E%3Cpath d='M36 14a5 5 0 0 1 5 5v3h7a4 4 0 0 1 4 4v7h-3a5 5 0 0 0 0 10h3v7a4 4 0 0 1-4 4h-7v-3a5 5 0 0 0-10 0v3h-7a4 4 0 0 1-4-4v-7h3a5 5 0 0 0 0-10h-3v-7a4 4 0 0 1 4-4h7v-3a5 5 0 0 1 5-5z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f7d488'/%3E%3Cstop offset='0.55' stop-color='%23389b93'/%3E%3Cstop offset='1' stop-color='%23144e4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23sky)'/%3E%3Ccircle cx='32' cy='26' r='13' fill='%23fde68a' opacity='0.75'/%3E%3Cpath d='M0 45 Q16 40 32 45 T64 45 L64 64 L0 64 Z' fill='%23114441'/%3E%3Cpath d='M32 14 C22 25 14 31 14 39 C14 45 20 48 25 46 C27 45 29 43 30 41 L27 51 L37 51 L34 41 C35 43 37 45 39 46 C44 48 50 45 50 39 C50 31 42 25 32 14 Z' fill='%23fffdf8' fill-opacity='0.92' stroke='%23f6d98c' stroke-width='1.5'/%3E%3C/svg%3E" />
 <style>
   :root {
     --bg: #f6f2e9;
@@ -1889,6 +1889,51 @@
     margin: 4px 0;
   }
 
+
+  .daily-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--gold-bg);
+    color: #9c6205;
+    border: 1px solid var(--gold-border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+  [data-theme="oled"] .daily-badge {
+    color: var(--gold);
+  }
+  .rollover-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--gold-bg);
+    border: 1.5px solid var(--gold-border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .rollover-banner.show { display: flex; }
+  .rules-body {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+  .rules-body ul {
+    margin: 6px 0 12px;
+    padding-left: 18px;
+  }
+  .rules-body li { margin-bottom: 5px; }
+  .kl-felt-banner {
+    margin-top: 10px;
+    margin-bottom: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -1899,11 +1944,25 @@
 <header>
   <div class="top-bar">
     <div class="brand">
-      <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#2ea39b"/>
-        <path d="M36 14a5 5 0 0 1 5 5v3h7a4 4 0 0 1 4 4v7h-3a5 5 0 0 0 0 10h3v7a4 4 0 0 1-4 4h-7v-3a5 5 0 0 0-10 0v3h-7a4 4 0 0 1-4-4v-7h3a5 5 0 0 0 0-10h-3v-7a4 4 0 0 1 4-4h7v-3a5 5 0 0 1 5-5z" fill="#ffffff"/>
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="hdrSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7d488"/>
+            <stop offset="0.56" stop-color="#389b93"/>
+            <stop offset="1" stop-color="#144e4a"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="14" fill="url(#hdrSky)"/>
+        <circle cx="32" cy="26" r="13" fill="#fde68a" opacity="0.78"/>
+        <path d="M0 45 Q16 40 32 45 T64 45 L64 64 L0 64 Z" fill="#114441"/>
+        <path d="M0 52 Q20 47 40 52 T64 52 L64 64 L0 64 Z" fill="#0b312f"/>
+        <path d="M32 14 C22 25 14 31 14 39 C14 45 20 48 25 46 C27 45 29 43 30 41 L27 51 L37 51 L34 41 C35 43 37 45 39 46 C44 48 50 45 50 39 C50 31 42 25 32 14 Z" fill="#fffdf8" fill-opacity="0.92" stroke="#f6d98c" stroke-width="1.5"/>
+        <line x1="22" y1="30" x2="42" y2="30" stroke="#2a867e" stroke-width="1.2" opacity="0.55"/>
+        <line x1="20" y1="37" x2="44" y2="37" stroke="#2a867e" stroke-width="1.2" opacity="0.55"/>
+        <line x1="28" y1="20" x2="28" y2="45" stroke="#2a867e" stroke-width="1.2" opacity="0.55"/>
+        <line x1="36" y1="20" x2="36" y2="45" stroke="#2a867e" stroke-width="1.2" opacity="0.55"/>
       </svg>
-      <span>Puzzles</span>
+      <span>Games</span>
     </div>
     <div class="header-right">
       <div class="pill" onclick="openModal('slam-modal')" style="cursor:pointer" title="View today's 4-game Daily Slam checklist">
@@ -1965,7 +2024,8 @@
   <section id="tab-crossword" class="game-panel active">
     <div class="toolbar">
       <div class="toolbar-group">
-        <select id="cw-puzzle-select" class="select-input" onchange="loadSelectedCrossword(true)"></select>
+        <select id="cw-puzzle-select" class="select-input" onchange="onCwSizeChange()"></select>
+        <span class="daily-badge" id="cw-daily-badge" style="display:none">📅 Daily</span>
         <label class="btn" style="cursor:pointer">
           📂 Load .puz
           <input type="file" accept=".puz" style="display:none" onchange="handlePuzUpload(event)" />
@@ -1975,9 +2035,10 @@
         <span class="pill">⏱ <span id="cw-timer">00:00</span></span>
         <button class="btn" onclick="toggleCwPause()" id="cw-pause-btn">⏸ Pause</button>
         <button class="btn" onclick="toggleCwPencil()" id="cw-pencil-btn">✏️ Pencil: OFF</button>
-        <button class="btn" onclick="resetCurrentCrossword()" title="Clear board or deal fresh random puzzle">↻ Reset</button>
+        <button class="btn btn-primary" onclick="requestNewCwPuzzle()">↻ New</button>
         <select id="cw-check-select" class="select-input" onchange="handleCwCheck(this)">
           <option value="">Check / Reveal ▾</option>
+          <option value="clear-board">Clear Board</option>
           <option value="check-cell">Check Square</option>
           <option value="check-word">Check Word</option>
           <option value="check-all">Check Puzzle</option>
@@ -1985,8 +2046,10 @@
           <option value="reveal-word">Reveal Word</option>
           <option value="reveal-all">Reveal Puzzle</option>
         </select>
+        <button class="btn" onclick="openGameRules('crossword')">? Rules</button>
       </div>
     </div>
+    <div class="rollover-banner" id="cw-rollover-banner"></div>
 
     <div class="cw-layout">
       <div class="cw-grid-wrap">
@@ -2020,15 +2083,15 @@
   <section id="tab-wordle" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <button class="btn btn-primary" id="w-mode-daily" onclick="setWordleMode('daily')">📅 Daily</button>
-        <button class="btn" id="w-mode-unlimited" onclick="setWordleMode('unlimited')">♾️ Unlimited</button>
+        <span class="daily-badge" id="w-daily-badge" style="display:none">📅 Daily</span>
         <button class="btn" id="w-hard-btn" onclick="toggleHardMode()">Hard: OFF</button>
       </div>
       <div class="toolbar-group">
-        <button class="btn" id="w-new-btn" style="display:none" onclick="newUnlimitedWordle()">Next Word ➔</button>
-        <button class="btn" onclick="shareWordle()">📋 Share</button>
+        <button class="btn btn-primary" onclick="requestNewWordle()">↻ New</button>
+        <button class="btn" onclick="openGameRules('wordle')">? Rules</button>
       </div>
     </div>
+    <div class="rollover-banner" id="w-rollover-banner"></div>
     <div class="wordle-wrap">
       <div class="wordle-board" id="wordle-board"></div>
       <div class="kb" id="wordle-kb"></div>
@@ -2039,13 +2102,14 @@
   <section id="tab-wordsearch" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <button class="btn btn-primary" id="ws-mode-daily" onclick="setWsMode('daily')">📅 Daily</button>
-        <button class="btn" id="ws-mode-unlimited" onclick="setWsMode('unlimited')">♾️ Unlimited</button>
+        <span class="daily-badge" id="ws-daily-badge" style="display:none">📅 Daily</span>
       </div>
       <div class="toolbar-group">
-        <button class="btn btn-primary" id="ws-new-btn" style="display:none" onclick="newUnlimitedWordSearch()">Next Grid ➔</button>
+        <button class="btn btn-primary" onclick="requestNewWordSearch()">↻ New</button>
+        <button class="btn" onclick="openGameRules('wordsearch')">? Rules</button>
       </div>
     </div>
+    <div class="rollover-banner" id="ws-rollover-banner"></div>
     <div class="ws-layout">
       <div class="ws-grid" id="ws-grid"></div>
       <div class="ws-bank">
@@ -2069,6 +2133,7 @@
         <button class="btn" id="sol-undo-btn" onclick="solUndo()">↩ Undo</button>
         <button class="btn" onclick="solHint()">💡 Hint</button>
         <button class="btn btn-primary" onclick="startSolitaire(document.getElementById('sol-level-select').value)">↻ New Deal</button>
+        <button class="btn" onclick="openGameRules('solitaire')">? Rules</button>
       </div>
     </div>
 
@@ -2102,6 +2167,7 @@
       <div class="toolbar-group">
         <span class="pill">Score: <strong id="tp-score">0</strong></span>
         <span class="pill">Streak: <strong id="tp-streak">0</strong></span>
+        <button class="btn" onclick="openGameRules('tripeaks')">? Rules</button>
       </div>
     </div>
 
@@ -2128,16 +2194,17 @@
   <section id="tab-connections" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <button class="btn btn-primary" id="conn-mode-daily" onclick="setConnMode('daily')">📅 Daily</button>
-        <button class="btn" id="conn-mode-unlimited" onclick="setConnMode('unlimited')">♾️ Unlimited</button>
-        <button class="btn btn-primary" id="conn-new-btn" style="display:none" onclick="newUnlimitedConnections()">Next Puzzle ➔</button>
+        <span class="daily-badge" id="conn-daily-badge" style="display:none">📅 Daily</span>
       </div>
       <div class="toolbar-group">
         <button class="btn" onclick="shuffleConnections()">🔀 Shuffle</button>
         <button class="btn" onclick="deselectConnections()">Deselect</button>
         <button class="btn btn-primary" id="conn-submit-btn" onclick="submitConnections()">Submit (4)</button>
+        <button class="btn btn-primary" onclick="requestNewConnections()">↻ New</button>
+        <button class="btn" onclick="openGameRules('connections')">? Rules</button>
       </div>
     </div>
+    <div class="rollover-banner" id="conn-rollover-banner"></div>
     <div class="conn-wrap">
       <div class="conn-tray">
         <div class="conn-solved" id="conn-solved"></div>
@@ -2157,18 +2224,19 @@
   <section id="tab-klondike" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <button class="btn btn-primary" onclick="newUnlimitedKlondike()">↻ New Deal</button>
+        <button class="btn btn-primary" onclick="requestNewKlondike()">↻ New Deal</button>
       </div>
       <div class="toolbar-group">
         <span class="pill">Draw 3 • Moves: <strong id="kl-moves">0</strong></span>
         <button class="btn" id="kl-undo-btn" onclick="klUndo()">↩ Undo</button>
         <button class="btn" onclick="klHint()">💡 Hint</button>
+        <button class="btn" onclick="openGameRules('klondike')">? Rules</button>
       </div>
     </div>
     <div class="kl-table">
-      <div class="kl-felt-banner" id="kl-felt-banner"></div>
       <div class="kl-top" id="kl-top"></div>
       <div class="kl-tableau" id="kl-tableau"></div>
+      <div class="kl-felt-banner" id="kl-felt-banner"></div>
     </div>
     <p class="helper-text" style="margin-top:8px;text-align:center">
       Draw 3 Klondike. Drag or tap to move cards; double-tap any top card to send it up to its Ace pile.
@@ -2184,6 +2252,7 @@
       <div class="toolbar-group">
         <button class="btn" id="sp-last-btn" onclick="spShowLastTrick()" disabled>👁 Last Trick</button>
         <button class="btn btn-primary" onclick="startNewSpadesGame()">↻ New Match</button>
+        <button class="btn" onclick="openGameRules('spades')">? Rules</button>
       </div>
     </div>
     <div class="sp-table">
@@ -2222,6 +2291,7 @@
       </div>
       <div class="toolbar-group">
         <button class="btn" id="bj-rebuy-btn" style="display:none" onclick="bjRebuy()">💵 Free $1,000 Rebuy</button>
+        <button class="btn" onclick="openGameRules('blackjack')">? Rules</button>
       </div>
     </div>
     <div class="cas-table">
@@ -2260,6 +2330,7 @@
         <span class="pill">Blinds: <strong id="he-blinds">$10/$20</strong></span>
         <button class="btn" onclick="openModal('he-ranks-modal')">? Ranks</button>
         <button class="btn" id="he-new-btn" onclick="heResetTable()">↻ New Table</button>
+        <button class="btn" onclick="openGameRules('holdem')">? Rules</button>
       </div>
     </div>
     <div class="cas-table">
@@ -2311,20 +2382,28 @@
     </div>
     <div class="section-card">
       <h4>✏️ Crosswords & 🔍 Word Search</h4>
-      <div class="stat-grid">
+      <div class="stat-grid" style="margin-bottom:8px">
         <div class="stat-box"><div class="stat-val" id="st-cw-mini">0</div><div class="stat-lbl">Mini Solved</div></div>
         <div class="stat-box"><div class="stat-val" id="st-cw-full">0</div><div class="stat-lbl">Full Solved</div></div>
         <div class="stat-box"><div class="stat-val" id="st-cw-clean">0</div><div class="stat-lbl">Clean Solves</div></div>
         <div class="stat-box"><div class="stat-val" id="st-ws-won">0</div><div class="stat-lbl">Word Searches</div></div>
       </div>
+      <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0">
+        <div class="stat-box"><div class="stat-val" id="st-cw-minibest">-</div><div class="stat-lbl">Fastest 7×7</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-cw-fullbest">-</div><div class="stat-lbl">Fastest 15×15</div></div>
+      </div>
     </div>
     <div class="section-card">
       <h4>🃏 Solitaire & 🔗 Connections</h4>
-      <div class="stat-grid" style="margin-bottom:0">
+      <div class="stat-grid" style="margin-bottom:8px">
         <div class="stat-box"><div class="stat-val" id="st-sol-won">0</div><div class="stat-lbl">Solitaire Won</div></div>
         <div class="stat-box"><div class="stat-val" id="st-sol-best">-</div><div class="stat-lbl">Solitaire Best</div></div>
         <div class="stat-box"><div class="stat-val" id="st-con-won">0</div><div class="stat-lbl">Connect Won</div></div>
         <div class="stat-box"><div class="stat-val" id="st-con-perf">0</div><div class="stat-lbl">Connect Perfect</div></div>
+      </div>
+      <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0">
+        <div class="stat-box"><div class="stat-val" id="st-con-streak">0</div><div class="stat-lbl">Connect Best Streak</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-sp-best">-</div><div class="stat-lbl">Spades Best Score</div></div>
       </div>
     </div>
     <div class="section-card">
@@ -2338,11 +2417,14 @@
     </div>
     <div class="section-card">
       <h4>🂡 Spades & 🎲 Blackjack</h4>
-      <div class="stat-grid" style="margin-bottom:0">
+      <div class="stat-grid" style="margin-bottom:8px">
         <div class="stat-box"><div class="stat-val" id="st-sp-rec">0-0</div><div class="stat-lbl">Spades W-L</div></div>
         <div class="stat-box"><div class="stat-val" id="st-bj-rec">0-0</div><div class="stat-lbl">BJ W-L</div></div>
         <div class="stat-box"><div class="stat-val" id="st-bj-bjs">0</div><div class="stat-lbl">Blackjacks</div></div>
         <div class="stat-box"><div class="stat-val" id="st-bj-net">$0</div><div class="stat-lbl">BJ Net</div></div>
+      </div>
+      <div class="stat-grid" style="grid-template-columns:repeat(1,1fr);margin-bottom:0">
+        <div class="stat-box"><div class="stat-val" id="st-bj-best">$0</div><div class="stat-lbl">Blackjack Biggest Single-Hand Win</div></div>
       </div>
     </div>
     <div class="section-card" style="margin-bottom:0">
@@ -2351,7 +2433,7 @@
         <div class="stat-box"><div class="stat-val" id="st-he-rec">0-0</div><div class="stat-lbl">Hands W-L</div></div>
         <div class="stat-box"><div class="stat-val" id="st-he-bestpot">$0</div><div class="stat-lbl">Best Pot</div></div>
         <div class="stat-box"><div class="stat-val" id="st-he-net">$0</div><div class="stat-lbl">Cash Net</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-he-sng">0</div><div class="stat-lbl">Tourney Wins</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-he-sng">0 / 0</div><div class="stat-lbl">Tourneys W / P</div></div>
       </div>
       <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0">
         <div class="stat-box"><div class="stat-val" id="st-he-rebuys">0</div><div class="stat-lbl">Cash Rebuys</div></div>
@@ -2374,6 +2456,13 @@
         <button class="btn" onclick="setTheme('seaglass')">🌊 Sea-Glass & Sand</button>
         <button class="btn" onclick="setTheme('light')">☀️ Crisp Light</button>
         <button class="btn" onclick="setTheme('oled')">🌑 OLED Dark</button>
+      </div>
+    </div>
+    <div class="section-card">
+      <h4>🔊 Sound &amp; Haptics</h4>
+      <div class="field-row" style="display:flex;align-items:center;gap:8px;margin-bottom:0">
+        <input type="checkbox" id="haptics-sound-chk" onchange="toggleHapticsSound(this.checked)" />
+        <label for="haptics-sound-chk" style="margin:0;cursor:pointer">Subtle tap vibration &amp; soft offline clicks (Off by default)</label>
       </div>
     </div>
     <div class="section-card">
@@ -2420,6 +2509,11 @@
         <button class="btn" onclick="copySaveCode()">📋 Copy Save Code</button>
         <button class="btn" onclick="importSaveCode()">📥 Paste Save Code</button>
       </div>
+    </div>
+    <div class="section-card" style="margin-bottom:0;margin-top:12px">
+      <h4>🎰 Casino Reset</h4>
+      <p class="helper-text" style="margin:0 0 8px">Resets Blackjack &amp; Hold'em bankrolls, rebuys, and casino stats back to $1,000 / 0.</p>
+      <button class="btn" style="border-color:var(--danger);color:var(--danger)" onclick="confirmResetCasinoStats()">⚠️ Reset Casino Stats</button>
     </div>
   </div>
 </div>
@@ -2511,7 +2605,178 @@
   </div>
 </div>
 
+<!-- GAME RULES MODAL -->
+<div class="modal-backdrop" id="rules-modal" onclick="if(event.target===this)closeModal('rules-modal')">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head">
+      <h3 id="rules-title">How to Play</h3>
+      <button class="icon-btn" onclick="closeModal('rules-modal')">✕</button>
+    </div>
+    <div class="rules-body" id="rules-body"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="closeModal('rules-modal')">Got It</button>
+  </div>
+</div>
+
+<!-- CONFIRM ACTION MODAL -->
+<div class="modal-backdrop" id="forfeit-modal" onclick="if(event.target===this)closeModal('forfeit-modal')">
+  <div class="modal" style="max-width:390px;text-align:center">
+    <div class="modal-head">
+      <h3 id="forfeit-title">⚠️ Confirm Action</h3>
+      <button class="icon-btn" onclick="closeModal('forfeit-modal')">✕</button>
+    </div>
+    <p id="forfeit-msg" style="font-size:0.86rem;line-height:1.45;margin:6px 0 14px"></p>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn" onclick="closeModal('forfeit-modal')">Keep Playing</button>
+      <button class="btn btn-primary" id="forfeit-confirm-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
 <script>
+
+function playFeedback(kind = 'tap') {
+  if (!appState.soundHaptics) return;
+  try {
+    if (navigator.vibrate) {
+      navigator.vibrate(kind === 'win' ? [25, 40, 35] : (kind === 'error' ? 30 : 10));
+    }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!playFeedback._ctx) playFeedback._ctx = new Ctx();
+    const ctx = playFeedback._ctx;
+    if (ctx.state === 'suspended') ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    const now = ctx.currentTime;
+    const freq = kind === 'win' ? 660 : (kind === 'error' ? 210 : 420);
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.035, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + (kind === 'win' ? 0.18 : 0.055));
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + (kind === 'win' ? 0.19 : 0.06));
+  } catch {}
+}
+
+function toggleHapticsSound(on) {
+  appState.soundHaptics = !!on;
+  saveState(false);
+  if (on) playFeedback('tap');
+}
+
+function confirmResetCasinoStats() {
+  const typed = prompt('Type RESET to wipe Blackjack & Hold\'em bankrolls, rebuys, and casino stats:');
+  if (!typed || typed.trim().toUpperCase() !== 'RESET') {
+    showToast('Casino reset cancelled');
+    return;
+  }
+  appState.stats.bj = { played: 0, won: 0, lost: 0, pushed: 0, blackjacks: 0, chips: 1000, netProfit: 0, bestWin: 0 };
+  appState.stats.he = { played: 0, won: 0, lost: 0, chips: 1000, netProfit: 0, bestPot: 0, bestSession: 0, sngWins: 0, sngPlayed: 0, rebuys: 0, rebuyTotal: 0 };
+  if (appState.inProgress) {
+    appState.inProgress.bj = null;
+    appState.inProgress.he = null;
+  }
+  saveState(true);
+  initBlackjack();
+  heSetupTable(heState?.mode || 'cash');
+  showToast('🎰 Casino stats & bankrolls reset to $1,000');
+}
+
+const GAME_RULES = {
+  crossword: {
+    title: '✏️ Crossword Rules',
+    html: '<ul><li>Tap any square to type letters; tap the same square again (or press Space/Tab) to switch between <strong>Across</strong> and <strong>Down</strong>.</li><li>The first puzzle of each day in each size is your <strong>📅 Daily</strong> (counts toward your 4-game Daily Slam). 15×15 Daily scales from Easy early in the week to Hard later in the week.</li><li>Use <strong>Pencil</strong> for tentative letters and <strong>Check / Reveal</strong> to verify, reveal, or safely clear the board.</li></ul>'
+  },
+  wordle: {
+    title: '🟩 Wordle Rules',
+    html: '<ul><li>Guess the 5-letter word in 6 tries. After each guess, tiles show how close you are:</li><li><strong>Green</strong> = right letter, right spot • <strong>Yellow</strong> = right letter, wrong spot • <strong>Gray</strong> = not in word.</li><li>Today’s first word is your <strong>📅 Daily</strong>; tap <strong>↻ New</strong> anytime for bonus words.</li></ul>'
+  },
+  wordsearch: {
+    title: '🔍 Word Search Rules',
+    html: '<ul><li>Drag across letters—or tap the first letter and tap the last letter—in any horizontal, vertical, or diagonal line to circle hidden words.</li><li>Today’s first grid is your <strong>📅 Daily</strong>; tap <strong>↻ New</strong> for bonus grids.</li></ul>'
+  },
+  connections: {
+    title: '🔗 Connections Rules',
+    html: '<ul><li>Group the 16 words into <strong>4 sets of 4</strong> that share a hidden connection, then tap <strong>Submit (4)</strong>.</li><li>You have up to <strong>4 mistakes</strong>. Today’s first board is your <strong>📅 Daily</strong>; tap <strong>↻ New</strong> for unlimited puzzles.</li></ul>'
+  },
+  solitaire: {
+    title: '🃏 Associations Rules',
+    html: '<ul><li>Drag or tap <strong>★ Category</strong> cards into open top slots, then stack matching words/pictures into them to clear each set of 4.</li><li>Watch for <strong>🔒 Locked</strong> cards—play their matching key card to unlock them before moves run out.</li></ul>'
+  },
+  tripeaks: {
+    title: '⛰️ TriPeaks Rules',
+    html: '<ul><li>Clear all three peaks by tapping uncovered cards that are <strong>1 rank higher or lower</strong> than the waste card (Aces wrap with Kings).</li><li>Draw from the <strong>Stock</strong> when stuck, use your <strong>🃏 Wild</strong> once per deal, and build streaks for bonus points.</li></ul>'
+  },
+  klondike: {
+    title: '♠️ Klondike Rules',
+    html: '<ul><li>Build Ace foundations up by suit (A to K) and stack tableau columns down in <strong>alternating colors</strong> (Kings fill empty columns).</li><li>Tap <strong>Stock</strong> to draw 3 cards. Once all cards are face-up with no stock/waste left, tap <strong>✨ Auto-Finish</strong> on the felt.</li></ul>'
+  },
+  spades: {
+    title: '🂡 Spades Rules',
+    html: '<ul><li>You &amp; Owen team up against Claire &amp; Maya. The <strong>D</strong> dealer chip rotates clockwise each hand, and bidding starts to the left of the dealer.</li><li>Bid how many tricks you expect to take (or <strong>Nil</strong> for 0 tricks worth ±100 pts). Follow suit when possible; <strong>Spades</strong> are trump once broken. First team to <strong>500</strong> wins.</li></ul>'
+  },
+  blackjack: {
+    title: '🎲 Blackjack Rules',
+    html: '<ul><li>Get as close to <strong>21</strong> as possible without going over, beating the dealer’s hand. Blackjack pays <strong>3:2</strong>; dealer stands on all 17s.</li><li>Tap chips to bet, or tap <strong>↺ Rebet</strong> to repeat your last bet in one tap. Tap <strong>SHOE</strong> to inspect the live count.</li></ul>'
+  },
+  holdem: {
+    title: '♦️ Texas Hold\'em Rules',
+    html: '<ul><li>Make the best 5-card poker hand using your 2 hole cards and 5 community cards across Pre-Flop, Flop, Turn, and River.</li><li>Tap chips to set a bet/raise (<strong>Check / Call</strong> updates right on the action row), or play <strong>Tournament</strong> mode where blinds climb every 5 hands.</li></ul>'
+  }
+};
+
+function openGameRules(gameKey) {
+  const info = GAME_RULES[gameKey];
+  if (!info) return;
+  document.getElementById('rules-title').textContent = info.title;
+  document.getElementById('rules-body').innerHTML = info.html;
+  openModal('rules-modal');
+}
+
+let pendingForfeitAction = null;
+function openForfeitConfirm(msg, onConfirm, title = '⚠️ Forfeit Today\'s Daily?', btnLabel = 'Start New Puzzle') {
+  pendingForfeitAction = onConfirm;
+  document.getElementById('forfeit-title').textContent = title;
+  document.getElementById('forfeit-msg').textContent = msg;
+  const btn = document.getElementById('forfeit-confirm-btn');
+  btn.textContent = btnLabel;
+  btn.onclick = () => {
+    closeModal('forfeit-modal');
+    const fn = pendingForfeitAction;
+    pendingForfeitAction = null;
+    if (fn) fn();
+  };
+  openModal('forfeit-modal');
+}
+
+function showRolloverBanner(bannerEl, prevLabel, onContinuePrev, onStartTodayDaily) {
+  if (!bannerEl) return;
+  bannerEl.className = 'rollover-banner show';
+  bannerEl.innerHTML = `
+    <div style="font-size:0.82rem;font-weight:800">🌅 New day! Continue unfinished <strong>${prevLabel}</strong> (won't count for Daily) or start today's Daily?</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn ro-cont-btn">Continue Previous</button>
+      <button class="btn btn-primary ro-today-btn">Start Today's Daily</button>
+    </div>`;
+  bannerEl.querySelector('.ro-cont-btn').onclick = () => {
+    bannerEl.className = 'rollover-banner';
+    bannerEl.innerHTML = '';
+    onContinuePrev();
+  };
+  bannerEl.querySelector('.ro-today-btn').onclick = () => {
+    bannerEl.className = 'rollover-banner';
+    bannerEl.innerHTML = '';
+    onStartTodayDaily();
+  };
+}
+
+function hideRolloverBanner(id) {
+  const el = document.getElementById(id);
+  if (el) { el.className = 'rollover-banner'; el.innerHTML = ''; }
+}
+
 /* ==================== CONFETTI CELEBRATION ENGINE ==================== */
 const confettiCanvas = document.getElementById('confetti-canvas');
 const confettiCtx = confettiCanvas.getContext('2d');
@@ -2677,6 +2942,7 @@ const defaultState = {
   theme: 'seaglass',
   cardBack: 'winter-pines',
   cardBackAuto: true,
+  soundHaptics: false,
   sync: { url: '', key: '', player: 'A', auto: true, lastSync: '' },
   matchupCache: { date: '', players: {} },
   dailyDone: {},
@@ -2690,14 +2956,14 @@ const defaultState = {
   stats: {
     sol: { played: 0, won: 0, clean: 0, bestMoves: null },
     wordleDaily: { played: 0, won: 0, streak: 0, maxStreak: 0, dist: [0,0,0,0,0,0], lastDate: '', board: null },
-    wordleUnlim: { played: 0, won: 0 },
+    wordleUnlim: { played: 0, won: 0, board: null },
     cw: { miniSolved: 0, miniBest: null, fullSolved: 0, fullBest: null, clean: 0 },
     ws: { played: 0, won: 0 },
     tp: { played: 0, won: 0, bestScore: null },
     kl: { played: 0, won: 0, bestMoves: null },
     sp: { played: 0, won: 0, lost: 0, bestScore: null },
     bj: { played: 0, won: 0, lost: 0, pushed: 0, blackjacks: 0, chips: 1000, netProfit: 0, bestWin: 0 },
-    he: { played: 0, won: 0, lost: 0, chips: 1000, netProfit: 0, bestPot: 0, bestSession: 0, sngWins: 0, rebuys: 0, rebuyTotal: 0 },
+    he: { played: 0, won: 0, lost: 0, chips: 1000, netProfit: 0, bestPot: 0, bestSession: 0, sngWins: 0, sngPlayed: 0, rebuys: 0, rebuyTotal: 0 },
     conn: { played: 0, won: 0, streak: 0, maxStreak: 0, perfect: 0 }
   }
 };
@@ -3207,10 +3473,14 @@ function openModal(id) {
     document.getElementById('st-cw-full').textContent = s.cw.fullSolved;
     document.getElementById('st-cw-clean').textContent = s.cw.clean;
     document.getElementById('st-ws-won').textContent = s.ws.won;
+    document.getElementById('st-cw-minibest').textContent = s.cw.miniBest !== null ? fmtTime(s.cw.miniBest) : '-';
+    document.getElementById('st-cw-fullbest').textContent = s.cw.fullBest !== null ? fmtTime(s.cw.fullBest) : '-';
     document.getElementById('st-sol-won').textContent = s.sol.won;
     document.getElementById('st-sol-best').textContent = s.sol.bestMoves ?? '-';
     document.getElementById('st-con-won').textContent = s.conn.won;
     document.getElementById('st-con-perf').textContent = s.conn.perfect;
+    document.getElementById('st-con-streak').textContent = s.conn.maxStreak || 0;
+    document.getElementById('st-sp-best').textContent = (s.sp && s.sp.bestScore !== null) ? `${s.sp.bestScore} pts` : '-';
     const tpS = s.tp || { played: 0, won: 0, bestScore: null };
     document.getElementById('st-tp-won').textContent = tpS.won;
     document.getElementById('st-tp-best').textContent = tpS.bestScore !== null ? tpS.bestScore.toLocaleString() : '-';
@@ -3224,12 +3494,15 @@ function openModal(id) {
     document.getElementById('st-bj-bjs').textContent = bjS.blackjacks || 0;
     const bjNet = bjS.netProfit || 0;
     document.getElementById('st-bj-net').textContent = `${bjNet >= 0 ? '+' : '-'}$${Math.abs(bjNet).toLocaleString()}`;
+    document.getElementById('st-bj-best').textContent = `$${(bjS.bestWin || 0).toLocaleString()}`;
     const heS = s.he || { won: 0, lost: 0, bestPot: 0, netProfit: 0, sngWins: 0 };
     document.getElementById('st-he-rec').textContent = `${heS.won || 0}-${heS.lost || 0}`;
     document.getElementById('st-he-bestpot').textContent = `$${(heS.bestPot || 0).toLocaleString()}`;
     const heNet = heS.netProfit || 0;
     document.getElementById('st-he-net').textContent = `${heNet >= 0 ? '+' : '-'}$${Math.abs(heNet).toLocaleString()}`;
-    document.getElementById('st-he-sng').textContent = heS.sngWins || 0;
+    const sngW = heS.sngWins || 0;
+    const sngP = Math.max(sngW, heS.sngPlayed || 0);
+    document.getElementById('st-he-sng').textContent = `${sngW} / ${sngP}`;
     document.getElementById('st-he-rebuys').textContent = heS.rebuys || 0;
     document.getElementById('st-he-rebuy-tot').textContent = `$${(heS.rebuyTotal || 0).toLocaleString()}`;
   }
@@ -3238,6 +3511,7 @@ function openModal(id) {
     document.getElementById('sync-url-input').value = appState.sync.url || '';
     document.getElementById('sync-key-input').value = appState.sync.key || '';
     document.getElementById('sync-auto-chk').checked = appState.sync.auto !== false;
+    document.getElementById('haptics-sound-chk').checked = !!appState.soundHaptics;
     renderCardBackPicker();
   }
   document.getElementById(id).classList.add('open');
@@ -3316,7 +3590,154 @@ const CW_CLUES = {
   UNCLE:"Relative",UNDER:"Below par",UNION:"Alliance",UNITY:"Togetherness",UPPER:"Higher",UPSET:"Win",URBAN:"City",USAGE:"Activity",USUAL:"Customary",
   VALID:"Real word",VALUE:"Worth",VAULT:"Safe",VENUE:"Location",VERSE:"Stanza",VIDEO:"Clip",VINYL:"Record",VISIT:"Drop by",VITAL:"Essential",VIVID:"Bright",VOICE:"Tone",
   WAGER:"Bet",WAGON:"Car",WAIST:"Belt line",WALTZ:"Dance",WASTE:"Draw pile",WATCH:"Timepiece",WATER:"Ocean H2O",WAVES:"Surf",WEDGE:"Sand club",WHALE:"Giant",WHEAT:"Grain",WHEEL:"Circle",WHERE:"Question",WHISK:"Beater",WHITE:"Tee color",WHOLE:"Complete",WIDTH:"Columns",WINDY:"Breezy",WOMAN:"Lady",WORLD:"Globe",WORRY:"Fret",WORTH:"Value",WRITE:"Pen",WRONG:"Incorrect",
-  YACHT:"Sailboat",YEAST:"Riser",YIELD:"Sign",YOUNG:"Youthful",YOUTH:"Kids",ZEBRA:"Equine",ZESTY:"Tangy"
+  YACHT:"Sailboat",YEAST:"Riser",YIELD:"Sign",YOUNG:"Youthful",YOUTH:"Kids",ZEBRA:"Equine",ZESTY:"Tangy",
+  FAIRWAY:"Mowed grass path from tee to green",
+  BUNKER:"Sand hazard on a golf course",
+  PUTTER:"Short club used on the green",
+  MULLIGAN:"Free do-over shot",
+  HANDICAP:"Golf scoring equalizer",
+  BIRDIE:"One under par",
+  CADDIE:"Golf bag helper",
+  DIVOT:"Turf torn out by a swing",
+  COMPASS:"Navigation needle tool",
+  LANTERN:"Portable outdoor light",
+  HARBOR:"Sheltered boat anchorage",
+  ANCHOR:"Heavy ship weight",
+  MARINA:"Boat slip dock",
+  SEAGULL:"Coastal shore bird",
+  PELICAN:"Pouched coastal flyer",
+  DOLPHIN:"Playful marine mammal",
+  SANDBAR:"Shallow offshore ridge",
+  TIDEPOOL:"Rocky coastal water pocket",
+  BOARDWALK:"Beachside wooden promenade",
+  SKILLET:"Heavy frying pan",
+  SPATULA:"Flat kitchen turner",
+  BRISKET:"Slow-smoked beef cut",
+  ROASTED:"Oven-browned",
+  CINNAMON:"Warm spice bark",
+  GARLIC:"Pungent cooking bulb",
+  SIMMER:"Gentle low boil",
+  PLATTER:"Large serving dish",
+  COLANDER:"Straining bowl",
+  MARINADE:"Seasoning soak",
+  ESPRESSO:"Concentrated coffee shot",
+  BARISTA:"Coffee house maker",
+  CARAMEL:"Burnt-sugar sweet",
+  CORTADO:"Espresso cut with warm milk",
+  GRINDER:"Bean-crushing appliance",
+  FROTHER:"Milk-foaming wand",
+  POUROVER:"Slow-drip coffee method",
+  MACCHIATO:"Espresso marked with foam",
+  PERGOLA:"Shaded garden lattice walkway",
+  TRELLIS:"Climbing plant frame",
+  COMPOST:"Rich decayed garden mix",
+  LAVENDER:"Fragrant purple herb",
+  PRUNING:"Trimming branches",
+  HAMMOCK:"Swinging cloth bed",
+  FOUNTAIN:"Circulating water feature",
+  PLANTER:"Garden pot or box",
+  MARIGOLD:"Bright orange-gold flower",
+  FIREPIT:"Outdoor gathering hearth",
+  GAZEBO:"Roofed backyard pavilion",
+  STADIUM:"Large sports venue",
+  REFEREE:"Game official",
+  OVERTIME:"Extra time period",
+  CAPTAIN:"Team leader on field",
+  PENALTY:"Rule infraction call",
+  PLAYOFF:"Postseason championship round",
+  BLEACHER:"Tiered stadium seating",
+  INNING:"Baseball scoring frame",
+  SHUTOUT:"Zero-run opponent game",
+  HALFTIME:"Mid-game break",
+  TAILGATE:"Pre-game parking lot party",
+  RIVALRY:"Fierce team matchup",
+  MONSOON:"Seasonal heavy rain wind",
+  CYCLONE:"Rotating storm system",
+  DRIZZLE:"Light fine rain",
+  THUNDER:"Storm clap sound",
+  RAINBOW:"Seven-band sky arc",
+  FORECAST:"Weather prediction",
+  BLIZZARD:"Heavy snow and wind storm",
+  HUMIDITY:"Air moisture level",
+  SQUALL:"Sudden strong wind gust",
+  CUMULUS:"Fluffy fair-weather cloud",
+  GUSTING:"Sudden wind bursts",
+  SUNSHINE:"Direct sunlit rays",
+  STARBOARD:"Right side of a boat",
+  HALYARD:"Sail-hoisting rope",
+  SCHOONER:"Fore-and-aft rigged sailboat",
+  CATAMARAN:"Twin-hulled boat",
+  CAPSIZE:"Flip upside down in water",
+  RUDDER:"Boat steering blade",
+  DINGHY:"Small tender boat",
+  MOORING:"Boat tie-up spot",
+  MAINSAIL:"Primary mast sail",
+  BOWLINE:"Classic loop knot",
+  PONTOON:"Floatable hull tube",
+  GALLEY:"Ship kitchen",
+  RIGGING:"Boat ropes and stays",
+  CHECKERS:"Red-and-black board game",
+  DOMINOES:"Pipped tile game",
+  CRIBBAGE:"Pegboard card game",
+  MAHJONG:"Tile-matching game",
+  BACKGAMMON:"Point-and-dice board game",
+  SOLITAIRE:"Solo card puzzle",
+  SCRABBLE:"Letter-tile word game",
+  EUCHRE:"Trump card game",
+  PINOCHLE:"Meld card game",
+  YAHTZEE:"Five-dice scoring game",
+  CANASTA:"Meld card game",
+  FARKLE:"Push-your-luck dice game",
+  PUMPKIN:"Autumn squash",
+  ORCHARD:"Fruit tree grove",
+  SCARECROW:"Field bird-watcher figure",
+  FLANNEL:"Soft brushed plaid fabric",
+  BONFIRE:"Large outdoor fire",
+  CHESTNUT:"Roasted autumn nut",
+  HARVEST:"Fall crop gathering",
+  HAYRIDE:"Wagon ride through hay",
+  EQUINOX:"Equal day-and-night date",
+  FOLIAGE:"Autumn tree leaves",
+  COBBLER:"Baked fruit dessert",
+  SWEATER:"Knit cold-weather top",
+  NUTMEG:"Warm grated spice",
+  CORNMAZE:"Harvest labyrinth path",
+  GALAXY:"Star-filled island universe",
+  NEBULA:"Glowing space gas cloud",
+  ECLIPSE:"Celestial shadow event",
+  METEOR:"Shooting space rock",
+  JUPITER:"Largest solar planet",
+  COMETS:"Icy tail-trailing bodies",
+  GRAVITY:"Attractive pull force",
+  ORBITAL:"Curved space path",
+  SOLSTICE:"Longest or shortest sun day",
+  CRATER:"Impact bowl depression",
+  QUASAR:"Bright distant core",
+  AURORA:"Polar night light ribbons",
+  COSMOS:"Ordered universe",
+  GUITAR:"Six-string instrument",
+  TRUMPET:"Brass horn instrument",
+  MELODY:"Tune line",
+  RHYTHM:"Musical beat pattern",
+  CHORUS:"Repeated song refrain",
+  HARMONY:"Chords sung together",
+  ACOUSTIC:"Unamplified instrument",
+  CONCERT:"Live music show",
+  VIOLIN:"Bowed string instrument",
+  BALLAD:"Slow narrative song",
+  ENCORE:"Extra song at end",
+  SYMPHONY:"Large orchestral piece",
+  CLARINET:"Single-reed woodwind",
+  SOPRANO:"High singing voice",
+  TREBLE:"High musical clef",
+  CROSSWORD:"Grid word puzzle",
+  SUNRISE:"Morning horizon glow",
+  SEAGLASS:"Frosted shore glass",
+  TOURNAMENT:"Elimination competition",
+  BANKROLL:"Available playing chips",
+  REBUYS:"Additional chip buy-ins",
+  STREAK:"Consecutive win run",
+  CELEBRATE:"Mark a big achievement"
 };
 
 const CW_7X7_GRIDS = [
@@ -3352,17 +3773,36 @@ const CW_7X7_GRIDS = [
   ["GAP....", "ARID...", "STEEP..", "..CAR..", "..ELITE", "...TOWN", "....ROD"]
 ];
 
-function generateFull15x15Grid(seed = null) {
+function getWeeklyCwProfile(dateStr = todayStr()) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dow = new Date(y, m - 1, d).getDay();
+  if (dow === 1 || dow === 2) {
+    return { label: 'Easy', minLen: 3, maxLen: 5, targetWords: 32 };
+  }
+  if (dow === 3 || dow === 4) {
+    return { label: 'Medium', minLen: 4, maxLen: 7, targetWords: 40 };
+  }
+  if (dow === 5 || dow === 6) {
+    return { label: 'Hard', minLen: 5, maxLen: 8, targetWords: 48 };
+  }
+  return { label: 'Big Mix', minLen: 3, maxLen: 8, targetWords: 50 };
+}
+
+function generateFull15x15Grid(seed = null, profile = null) {
   const N = 15;
   const grid = Array.from({ length: N }, () => Array(N).fill('.'));
-  const allWords = Object.keys(CW_CLUES).filter(w => w.length >= 3 && w.length <= 5);
+  const prof = profile || { label: 'Mix', minLen: 3, maxLen: 8, targetWords: 46 };
+  let candidates = Object.keys(CW_CLUES).filter(w => w.length >= prof.minLen && w.length <= prof.maxLen);
+  if (candidates.length < 40) {
+    candidates = Object.keys(CW_CLUES).filter(w => w.length >= 3 && w.length <= 8);
+  }
   let pool;
   if (seed !== null) {
     let s = seed;
     const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-    pool = [...allWords].sort(() => rnd() - 0.5);
+    pool = [...candidates].sort(() => rnd() - 0.5);
   } else {
-    pool = pickNoRepeat('cw15_words', allWords, Math.min(360, allWords.length));
+    pool = pickNoRepeat('cw15_words', candidates, Math.min(420, candidates.length));
   }
 
   const used = new Set();
@@ -3438,30 +3878,32 @@ function generateFull15x15Grid(seed = null) {
       }
       if (best) {
         place(w, best.r, best.c, best.d);
-        if (used.size >= 40) break;
+        if (used.size >= prof.targetWords) break;
       }
     }
-    if (used.size >= 40) break;
+    if (used.size >= prof.targetWords) break;
   }
   return grid.map(row => row.join(''));
 }
 
 let cwState = null, cwTimerInterval = null, importedPuzList = [];
 
-function getCwStorageKey(selectVal) {
-  if (selectVal === 'mini7-daily') return `mini7-daily-${todayStr()}`;
-  if (selectVal === 'full-daily') return `full-daily-${todayStr()}`;
-  return selectVal;
+let cwQueuedTodayDaily = false;
+
+function cwHasUserInput(saved) {
+  return Array.isArray(saved?.cells) && saved.cells.flat().some(c => !c.isBlock && c.val);
 }
 
 function persistCwProgress() {
   if (!cwState) return;
   if (!appState.inProgress.cwMap) appState.inProgress.cwMap = {};
-  const selectVal = cwState.selectVal || document.getElementById('cw-puzzle-select').value;
-  const storeKey = getCwStorageKey(selectVal);
-  appState.inProgress.cwActive = selectVal;
+  const sz = cwState.sizeChoice || 'mini7';
+  const storeKey = `cw-${sz}`;
+  appState.inProgress.cwActive = sz;
   appState.inProgress.cwMap[storeKey] = {
-    selectVal,
+    sizeChoice: sz,
+    date: cwState.date || todayStr(),
+    isDailySlot: !!cwState.isDailySlot,
     puz: cwState.puz,
     cells: cwState.cells,
     r: cwState.r,
@@ -3475,20 +3917,102 @@ function persistCwProgress() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
 }
 
-function resetCurrentCrossword() {
-  const selectVal = document.getElementById('cw-puzzle-select').value;
-  const storeKey = getCwStorageKey(selectVal);
-  if (appState.inProgress?.cwMap) delete appState.inProgress.cwMap[storeKey];
-  cwState = null;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-  loadSelectedCrossword(false);
+function populateCwSelector() {
+  const sel = document.getElementById('cw-puzzle-select');
+  const prof = getWeeklyCwProfile(todayStr());
+  let opts = `<option value="mini7">7×7 Mini</option>` +
+             `<option value="full">15×15 Full (${prof.label})</option>`;
+  importedPuzList.forEach((p, i) => opts += `<option value="puz-${i}">📁 ${p.title} (${p.size}×${p.size})</option>`);
+  sel.innerHTML = opts;
+}
+
+function onCwSizeChange() {
+  if (cwState && !cwState.solved) persistCwProgress();
+  hideRolloverBanner('cw-rollover-banner');
+  loadSelectedCrossword(true);
+}
+
+function buildCwPuzzleObj(sizeChoice, asDaily) {
+  if (sizeChoice === 'full') {
+    const prof = getWeeklyCwProfile(todayStr());
+    const g = asDaily ? generateFull15x15Grid(daySeed() + 777, prof) : generateFull15x15Grid(null, prof);
+    return { title: `15×15 ${prof.label}`, size: 15, grid: g, isMini: false, isDaily: !!asDaily };
+  }
+  const g = asDaily
+    ? CW_7X7_GRIDS[daySeed() % CW_7X7_GRIDS.length]
+    : pickNoRepeat('cw7', CW_7X7_GRIDS, 1, x => x.join('|'))[0];
+  return { title: '7×7 Mini', size: 7, grid: g, isMini: true, isDaily: !!asDaily };
+}
+
+function loadSelectedCrossword(allowRestore = true) {
+  const val = document.getElementById('cw-puzzle-select').value || 'mini7';
+  if (val.startsWith('puz-')) {
+    startCrossword(importedPuzList[Number(val.split('-')[1])], null, val, false);
+    return;
+  }
+  const storeKey = `cw-${val}`;
+  const saved = allowRestore ? appState.inProgress?.cwMap?.[storeKey] : null;
+  const today = todayStr();
+
+  if (saved && saved.puz && saved.cells && !saved.solved) {
+    if (saved.date === today) {
+      startCrossword(saved.puz, saved, val, !!saved.isDailySlot);
+      return;
+    }
+    if (cwHasUserInput(saved)) {
+      startCrossword(saved.puz, saved, val, false);
+      showRolloverBanner(
+        document.getElementById('cw-rollover-banner'),
+        saved.puz.title || 'yesterday\'s crossword',
+        () => {
+          cwState.isDailySlot = false;
+          cwState.puz.isDaily = false;
+          cwState.date = today;
+          cwQueuedTodayDaily = true;
+          persistCwProgress();
+          renderCrossword();
+        },
+        () => {
+          cwQueuedTodayDaily = false;
+          startCrossword(buildCwPuzzleObj(val, true), null, val, true);
+        }
+      );
+      return;
+    }
+  }
+
+  const dailyAlreadyDone = !!(appState.dailyDone?.[today]?.cw);
+  const asDaily = !dailyAlreadyDone;
+  startCrossword(buildCwPuzzleObj(val, asDaily), null, val, asDaily);
+}
+
+function requestNewCwPuzzle() {
+  const val = document.getElementById('cw-puzzle-select').value || 'mini7';
+  const dealNext = () => {
+    hideRolloverBanner('cw-rollover-banner');
+    if (cwQueuedTodayDaily) {
+      cwQueuedTodayDaily = false;
+      const doneToday = !!(appState.dailyDone?.[todayStr()]?.cw);
+      startCrossword(buildCwPuzzleObj(val, !doneToday), null, val, !doneToday);
+      return;
+    }
+    startCrossword(buildCwPuzzleObj(val, false), null, val, false);
+  };
+  if (cwState && cwState.isDailySlot && !cwState.solved && cwHasUserInput(cwState)) {
+    openForfeitConfirm(
+      'Starting a new puzzle now will forfeit today’s Daily Crossword for the Daily Slam. Continue?',
+      dealNext
+    );
+    return;
+  }
+  dealNext();
 }
 
 function initCrossword() {
   populateCwSelector();
   const sel = document.getElementById('cw-puzzle-select');
-  const activeVal = appState.inProgress?.cwActive || 'mini7-daily';
-  if ([...sel.options].some(o => o.value === activeVal)) sel.value = activeVal;
+  const activeVal = appState.inProgress?.cwActive;
+  if (activeVal && [...sel.options].some(o => o.value === activeVal)) sel.value = activeVal;
   loadSelectedCrossword(true);
 
   document.addEventListener('visibilitychange', () => {
@@ -3499,46 +4023,7 @@ function initCrossword() {
   });
 }
 
-function populateCwSelector() {
-  const sel = document.getElementById('cw-puzzle-select');
-  let opts = `<option value="mini7-daily">7×7 Mini: Daily Puzzle</option>` +
-             `<option value="mini7-rand">7×7 Mini: Random New</option>` +
-             `<option value="full-daily">15×15 Full: Daily Puzzle</option>` +
-             `<option value="full-rand">15×15 Full: Unlimited New</option>`;
-  importedPuzList.forEach((p, i) => opts += `<option value="puz-${i}">📁 ${p.title} (${p.size}×${p.size})</option>`);
-  sel.innerHTML = opts;
-}
-
-function loadSelectedCrossword(allowRestore = true) {
-  if (cwState && !cwState.solved) persistCwProgress();
-  const val = document.getElementById('cw-puzzle-select').value || 'mini7-daily';
-  const storeKey = getCwStorageKey(val);
-  const saved = allowRestore ? appState.inProgress?.cwMap?.[storeKey] : null;
-  const expectedSize = val.startsWith('full-') ? 15 : (val.startsWith('mini7') ? 7 : null);
-
-  if (saved && saved.puz && saved.cells && (!expectedSize || saved.puz.size === expectedSize)) {
-    startCrossword(saved.puz, saved, val);
-    return;
-  }
-
-  if (val === 'mini7-daily') {
-    const g = CW_7X7_GRIDS[daySeed() % CW_7X7_GRIDS.length];
-    startCrossword({ title: '7×7 Daily Mini', size: 7, grid: g, isMini: true, isDaily: true }, null, val);
-  } else if (val === 'mini7-rand') {
-    const g = pickNoRepeat('cw7', CW_7X7_GRIDS, 1, x => x.join('|'))[0];
-    startCrossword({ title: '7×7 Mini', size: 7, grid: g, isMini: true, isDaily: false }, null, val);
-  } else if (val === 'full-daily') {
-    const g = generateFull15x15Grid(daySeed() + 777);
-    startCrossword({ title: '15×15 Daily Full', size: 15, grid: g, isMini: false, isDaily: true }, null, val);
-  } else if (val === 'full-rand') {
-    const g = generateFull15x15Grid(null);
-    startCrossword({ title: '15×15 Unlimited Full', size: 15, grid: g, isMini: false, isDaily: false }, null, val);
-  } else {
-    startCrossword(importedPuzList[Number(val.split('-')[1])], null, val);
-  }
-}
-
-function startCrossword(puz, restored = null, selectVal = null) {
+function startCrossword(puz, restored = null, selectVal = null, isDailySlot = false) {
   const N = puz.size;
   const activeSelect = selectVal || document.getElementById('cw-puzzle-select').value;
   const cells = [];
@@ -3577,8 +4062,11 @@ function startCrossword(puz, restored = null, selectVal = null) {
   outer: for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!cells[r][c].isBlock) { startR = r; startC = c; break outer; }
 
   cwState = {
-    selectVal: activeSelect,
-    puz, N,
+    sizeChoice: activeSelect,
+    date: restored?.date || todayStr(),
+    isDailySlot: !!isDailySlot,
+    puz: { ...puz, isDaily: !!isDailySlot },
+    N,
     cells: restored ? restored.cells : cells,
     numberMap,
     r: restored ? restored.r : startR,
@@ -3672,6 +4160,7 @@ function handleCwInput(key) {
   if (!cwState || cwState.paused || cwState.solved) return;
   const cell = cwState.cells[cwState.r][cwState.c];
   if (key === 'BACKSPACE' || key === '⌫') {
+    playFeedback('tap');
     if (cell.val) { cell.val = ''; cell.wrong = false; cell.checkedOk = false; }
     else { moveCwCursor(-1); const p = cwState.cells[cwState.r][cwState.c]; p.val = ''; p.wrong = false; }
     persistCwProgress(); renderCrossword(); return;
@@ -3685,6 +4174,7 @@ function handleCwInput(key) {
     return;
   }
   if (/^[A-Z]$/.test(key)) {
+    playFeedback('tap');
     const wasEmpty = !cell.val;
     cell.val = key; cell.pencil = cwState.pencil; cell.wrong = false; cell.checkedOk = false;
     advanceCwAfterType(wasEmpty);
@@ -3694,35 +4184,16 @@ function handleCwInput(key) {
   }
 }
 
-
 function advanceCwAfterType(wasEmpty) {
   const wordCells = getActiveWordCells();
   const idx = wordCells.findIndex(wc => wc.r === cwState.r && wc.c === cwState.c);
-
-  // 1. Skip ahead to the next open (empty) square in the current word
   const nextEmptyInWord = wordCells.slice(idx + 1).find(wc => !wc.val);
-  if (nextEmptyInWord) {
-    cwState.r = nextEmptyInWord.r;
-    cwState.c = nextEmptyInWord.c;
-    return;
-  }
-
-  // 2. If user is intentionally overwriting an already-filled word, step to next letter in the word
+  if (nextEmptyInWord) { cwState.r = nextEmptyInWord.r; cwState.c = nextEmptyInWord.c; return; }
   if (!wasEmpty && idx !== -1 && idx < wordCells.length - 1) {
-    cwState.r = wordCells[idx + 1].r;
-    cwState.c = wordCells[idx + 1].c;
-    return;
+    cwState.r = wordCells[idx + 1].r; cwState.c = wordCells[idx + 1].c; return;
   }
-
-  // 3. If an earlier square in this same word is still empty, jump to it
   const earlierEmpty = wordCells.find(wc => !wc.val);
-  if (earlierEmpty) {
-    cwState.r = earlierEmpty.r;
-    cwState.c = earlierEmpty.c;
-    return;
-  }
-
-  // 4. Current word is complete — jump to the next clue with an open square
+  if (earlierEmpty) { cwState.r = earlierEmpty.r; cwState.c = earlierEmpty.c; return; }
   const entries = [
     ...Object.keys(cwState.numberMap.across).map(n => ({ dir: 'across', num: Number(n) })),
     ...Object.keys(cwState.numberMap.down).map(n => ({ dir: 'down', num: Number(n) }))
@@ -3741,16 +4212,10 @@ function advanceCwAfterType(wasEmpty) {
     if (sr === -1) continue;
     const prevDir = cwState.dir, prevR = cwState.r, prevC = cwState.c;
     cwState.dir = e.dir; cwState.r = sr; cwState.c = sc;
-    const targetCells = getActiveWordCells();
-    const firstEmpty = targetCells.find(tc => !tc.val);
-    if (firstEmpty) {
-      cwState.r = firstEmpty.r;
-      cwState.c = firstEmpty.c;
-      return;
-    }
+    const firstEmpty = getActiveWordCells().find(tc => !tc.val);
+    if (firstEmpty) { cwState.r = firstEmpty.r; cwState.c = firstEmpty.c; return; }
     cwState.dir = prevDir; cwState.r = prevR; cwState.c = prevC;
   }
-
   moveCwCursor(1);
 }
 
@@ -3766,7 +4231,18 @@ function moveCwCursor(step) {
 
 function handleCwCheck(sel) {
   const action = sel.value; sel.value = '';
-  if (!action || !cwState || cwState.solved) return;
+  if (!action || !cwState) return;
+  if (action === 'clear-board') {
+    cwState.cells.flat().forEach(c => {
+      if (!c.isBlock) { c.val = ''; c.pencil = false; c.wrong = false; c.checkedOk = false; }
+    });
+    cwState.solved = false;
+    persistCwProgress();
+    renderCrossword();
+    showToast('Board cleared');
+    return;
+  }
+  if (cwState.solved) return;
   cwState.usedAssist = true;
   const targets = action.endsWith('cell') ? [cwState.cells[cwState.r][cwState.c]] :
                   action.endsWith('word') ? getActiveWordCells() : cwState.cells.flat().filter(c => !c.isBlock);
@@ -3802,7 +4278,16 @@ function checkCwVictory() {
     }
     if (!cwState.usedAssist) s.clean++;
     persistCwProgress();
-    if (cwState.puz.isDaily) markDailyComplete('cw', fmtTime(cwState.seconds)); else saveState(true);
+    const countedDaily = cwState.isDailySlot && cwState.date === todayStr();
+    cwState.isDailySlot = false;
+    if (countedDaily) markDailyComplete('cw', fmtTime(cwState.seconds)); else saveState(true);
+    if (cwQueuedTodayDaily) {
+      cwQueuedTodayDaily = false;
+      const val = cwState.sizeChoice || 'mini7';
+      const doneToday = !!(appState.dailyDone?.[todayStr()]?.cw);
+      setTimeout(() => startCrossword(buildCwPuzzleObj(val, !doneToday), null, val, !doneToday), 1300);
+    }
+    playFeedback('win');
     launchConfetti('win');
     showToast(`🎉 Crossword Solved in ${fmtTime(cwState.seconds)}!`);
   }
@@ -3841,6 +4326,8 @@ function handlePuzUpload(ev) {
 }
 
 function renderCrossword() {
+  const badge = document.getElementById('cw-daily-badge');
+  if (badge) badge.style.display = (cwState?.isDailySlot && !cwState?.solved) ? 'inline-flex' : 'none';
   const { N, cells, r, c, dir, numberMap } = cwState;
   const wordCells = getActiveWordCells();
   const activeStartNum = wordCells[0]?.num;
@@ -3908,39 +4395,153 @@ function pickNoRepeat(bucket, items, count, keyFn = x => x) {
   return picked;
 }
 
-let wState = { mode: 'daily', hardMode: false, target: '', guesses: [], current: '', over: false, shakeRow: -1, winRow: -1 };
+let wState = {
+  isDailySlot: true,
+  date: todayStr(),
+  queuedTodayDaily: false,
+  hardMode: false,
+  target: '',
+  guesses: [],
+  current: '',
+  over: false,
+  shakeRow: -1,
+  winRow: -1
+};
+
+function persistWordleBoard() {
+  if (!appState.stats.wordleUnlim) appState.stats.wordleUnlim = { played: 0, won: 0, board: null };
+  if (wState.isDailySlot && wState.date === todayStr()) {
+    const wd = appState.stats.wordleDaily;
+    wd.lastDate = todayStr();
+    wd.board = { target: wState.target, guesses: wState.guesses, over: wState.over, isDailySlot: true };
+  } else {
+    appState.stats.wordleUnlim.board = wState.over ? null : {
+      target: wState.target,
+      guesses: wState.guesses,
+      over: false,
+      date: wState.date || todayStr(),
+      isDailySlot: false,
+      queuedTodayDaily: !!wState.queuedTodayDaily
+    };
+  }
+  saveState(false);
+}
+
+function dealWordlePuzzle(asDaily) {
+  wState.winRow = -1;
+  wState.current = '';
+  wState.over = false;
+  wState.guesses = [];
+  wState.date = todayStr();
+  wState.isDailySlot = !!asDaily;
+  wState.target = asDaily
+    ? WORDLE_ANSWER_POOL[daySeed() % WORDLE_ANSWER_POOL.length]
+    : pickNoRepeat('wordle', WORDLE_ANSWER_POOL, 1)[0];
+  persistWordleBoard();
+  renderWordle();
+}
 
 function initWordle() {
+  hideRolloverBanner('w-rollover-banner');
+  const today = todayStr();
   const wd = appState.stats.wordleDaily;
-  if (wd.lastDate === todayStr() && wd.board) {
-    wState = { ...wState, mode: 'daily', target: wd.board.target, guesses: wd.board.guesses, current: '', over: wd.board.over };
-  } else {
-    setWordleMode('daily'); return;
-  }
-  renderWordle();
-}
+  const unlimSaved = appState.stats.wordleUnlim?.board;
 
-function setWordleMode(mode) {
-  wState.mode = mode; wState.winRow = -1;
-  document.getElementById('w-mode-daily').classList.toggle('btn-primary', mode === 'daily');
-  document.getElementById('w-mode-unlimited').classList.toggle('btn-primary', mode === 'unlimited');
-  document.getElementById('w-new-btn').style.display = mode === 'unlimited' ? 'inline-flex' : 'none';
-  if (mode === 'daily') {
-    const wd = appState.stats.wordleDaily;
-    if (wd.lastDate === todayStr() && wd.board) {
-      wState.target = wd.board.target; wState.guesses = wd.board.guesses; wState.current = ''; wState.over = wd.board.over;
-    } else {
-      wState.target = WORDLE_ANSWER_POOL[daySeed() % WORDLE_ANSWER_POOL.length];
-      wState.guesses = []; wState.current = ''; wState.over = false;
+  if (unlimSaved && !unlimSaved.over && unlimSaved.guesses?.length > 0) {
+    wState = {
+      ...wState,
+      isDailySlot: false,
+      date: unlimSaved.date || today,
+      queuedTodayDaily: !!unlimSaved.queuedTodayDaily,
+      target: unlimSaved.target,
+      guesses: unlimSaved.guesses,
+      current: '',
+      over: false
+    };
+    if (unlimSaved.date && unlimSaved.date !== today && !(appState.dailyDone?.[today]?.wor)) {
+      showRolloverBanner(
+        document.getElementById('w-rollover-banner'),
+        'yesterday\'s bonus Wordle',
+        () => {
+          wState.queuedTodayDaily = true;
+          wState.date = today;
+          persistWordleBoard();
+        },
+        () => {
+          wState.queuedTodayDaily = false;
+          dealWordlePuzzle(true);
+        }
+      );
     }
-  } else { newUnlimitedWordle(); return; }
-  renderWordle();
+    renderWordle();
+    return;
+  }
+
+  if (wd.lastDate === today && wd.board && !wd.board.over) {
+    wState = {
+      ...wState,
+      isDailySlot: wd.board.isDailySlot !== false,
+      date: today,
+      queuedTodayDaily: false,
+      target: wd.board.target,
+      guesses: wd.board.guesses || [],
+      current: '',
+      over: false
+    };
+    renderWordle();
+    return;
+  }
+
+  if (wd.lastDate && wd.lastDate !== today && wd.board && !wd.board.over && (wd.board.guesses || []).length > 0) {
+    wState = {
+      ...wState,
+      isDailySlot: false,
+      date: today,
+      queuedTodayDaily: true,
+      target: wd.board.target,
+      guesses: wd.board.guesses,
+      current: '',
+      over: false
+    };
+    showRolloverBanner(
+      document.getElementById('w-rollover-banner'),
+      'yesterday\'s Wordle',
+      () => {
+        wState.queuedTodayDaily = true;
+        persistWordleBoard();
+      },
+      () => {
+        wState.queuedTodayDaily = false;
+        dealWordlePuzzle(true);
+      }
+    );
+    renderWordle();
+    return;
+  }
+
+  const dailyDone = !!(appState.dailyDone?.[today]?.wor);
+  dealWordlePuzzle(!dailyDone);
 }
 
-function newUnlimitedWordle() {
-  wState.target = pickNoRepeat('wordle', WORDLE_ANSWER_POOL, 1)[0];
-  wState.guesses = []; wState.current = ''; wState.over = false; wState.winRow = -1;
-  renderWordle();
+function requestNewWordle() {
+  const goNext = () => {
+    hideRolloverBanner('w-rollover-banner');
+    if (wState.queuedTodayDaily) {
+      wState.queuedTodayDaily = false;
+      const doneToday = !!(appState.dailyDone?.[todayStr()]?.wor);
+      dealWordlePuzzle(!doneToday);
+      return;
+    }
+    dealWordlePuzzle(false);
+  };
+  if (wState.isDailySlot && !wState.over && wState.guesses.length > 0) {
+    openForfeitConfirm(
+      'Starting a new word now will forfeit today’s Daily Wordle for the Daily Slam. Continue?',
+      goNext
+    );
+    return;
+  }
+  goNext();
 }
 
 function toggleHardMode() {
@@ -3957,6 +4558,7 @@ function scoreGuess(guess, target) {
 }
 
 function triggerWordleShake(msg) {
+  playFeedback('error');
   showToast(msg);
   wState.shakeRow = wState.guesses.length;
   renderWordle();
@@ -3968,19 +4570,19 @@ async function isReal5LetterWord(word) {
   if (!navigator.onLine) return /[AEIOUY]/.test(word);
   try {
     const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`);
-    if (res.ok) {
-      VALID_5_SET.add(word);
-      return true;
-    }
+    if (res.ok) { VALID_5_SET.add(word); return true; }
     return false;
-  } catch {
-    return /[AEIOUY]/.test(word);
-  }
+  } catch { return /[AEIOUY]/.test(word); }
 }
 
 async function handleWordleKey(key) {
   if (wState.over || wState.checking) return;
-  if (key === 'BACKSPACE' || key === '⌫') { wState.current = wState.current.slice(0, -1); renderWordle(); return; }
+  if (key === 'BACKSPACE' || key === '⌫') {
+    playFeedback('tap');
+    wState.current = wState.current.slice(0, -1);
+    renderWordle();
+    return;
+  }
   if (key === 'ENTER') {
     if (wState.current.length < 5) { triggerWordleShake('Not enough letters'); return; }
     wState.checking = true;
@@ -3999,47 +4601,61 @@ async function handleWordleKey(key) {
     wState.current = '';
     if (won || wState.guesses.length >= 6) {
       wState.over = true;
-      if (won) { wState.winRow = wState.guesses.length - 1; launchConfetti('win'); }
+      if (won) { wState.winRow = wState.guesses.length - 1; playFeedback('win'); launchConfetti('win'); }
       recordWordleFinish(won, wState.guesses.length);
-    } else if (wState.mode === 'daily') {
-      persistDailyWordleBoard();
+    } else {
+      persistWordleBoard();
     }
-    renderWordle(); return;
+    renderWordle();
+    return;
   }
-  if (/^[A-Z]$/.test(key) && wState.current.length < 5) { wState.current += key; renderWordle(); }
-}
-
-function persistDailyWordleBoard() {
-  const wd = appState.stats.wordleDaily;
-  wd.lastDate = todayStr();
-  wd.board = { target: wState.target, guesses: wState.guesses, over: wState.over };
-  saveState(false);
+  if (/^[A-Z]$/.test(key) && wState.current.length < 5) {
+    playFeedback('tap');
+    wState.current += key;
+    renderWordle();
+  }
 }
 
 function recordWordleFinish(won, numGuesses) {
-  if (wState.mode === 'daily') {
-    const wd = appState.stats.wordleDaily; wd.played++;
-    if (won) { wd.won++; wd.streak++; const prevMax = wd.maxStreak || 0; if (wd.streak > prevMax) { wd.maxStreak = wd.streak; if (prevMax > 0) setTimeout(() => celebrateCareerHigh('Wordle', 'Longest Streak', `${wd.streak} Days`, `${prevMax} Days`), 500); } wd.dist[numGuesses-1]++; showToast(['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][numGuesses-1]); }
-    else { wd.streak = 0; showToast(`Word was ${wState.target}`); }
-    persistDailyWordleBoard();
+  const countedDaily = wState.isDailySlot && wState.date === todayStr();
+  wState.isDailySlot = false;
+  if (countedDaily) {
+    const wd = appState.stats.wordleDaily;
+    wd.played++;
+    if (won) {
+      wd.won++; wd.streak++;
+      const prevMax = wd.maxStreak || 0;
+      if (wd.streak > prevMax) {
+        wd.maxStreak = wd.streak;
+        if (prevMax > 0) setTimeout(() => celebrateCareerHigh('Wordle', 'Longest Streak', `${wd.streak} Days`, `${prevMax} Days`), 500);
+      }
+      wd.dist[numGuesses - 1]++;
+      showToast(['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][numGuesses - 1]);
+    } else {
+      wd.streak = 0;
+      showToast(`Word was ${wState.target}`);
+    }
+    wd.lastDate = todayStr();
+    wd.board = { target: wState.target, guesses: wState.guesses, over: true, isDailySlot: false };
     if (won) markDailyComplete('wor', `${numGuesses}/6`); else saveState(true);
   } else {
-    appState.stats.wordleUnlim.played++; if (won) appState.stats.wordleUnlim.won++;
+    if (!appState.stats.wordleUnlim) appState.stats.wordleUnlim = { played: 0, won: 0, board: null };
+    appState.stats.wordleUnlim.played++;
+    if (won) appState.stats.wordleUnlim.won++;
+    appState.stats.wordleUnlim.board = null;
     saveState(false);
     showToast(won ? `Solved ${wState.target} in ${numGuesses}/6!` : `Word was ${wState.target}`);
   }
-}
-
-function shareWordle() {
-  if (!wState.guesses.length) { showToast('Play a row first!'); return; }
-  const map = { correct: '🟩', present: '🟨', absent: '⬛' };
-  const grid = wState.guesses.map(g => scoreGuess(g, wState.target).map(s => map[s]).join('')).join('\n');
-  const title = wState.mode === 'daily' ? `Puzzles Wordle (${todayStr()})` : 'Wordle Unlimited';
-  const score = wState.over && wState.guesses[wState.guesses.length-1] === wState.target ? `${wState.guesses.length}/6` : 'X/6';
-  navigator.clipboard.writeText(`${title} ${score}\n\n${grid}`).then(() => showToast('📋 Copied!'));
+  if (wState.queuedTodayDaily) {
+    wState.queuedTodayDaily = false;
+    const doneToday = !!(appState.dailyDone?.[todayStr()]?.wor);
+    setTimeout(() => dealWordlePuzzle(!doneToday), 1200);
+  }
 }
 
 function renderWordle() {
+  const badge = document.getElementById('w-daily-badge');
+  if (badge) badge.style.display = (wState.isDailySlot && !wState.over) ? 'inline-flex' : 'none';
   const board = document.getElementById('wordle-board'), keyColors = {};
   let html = '';
   for (let r = 0; r < 6; r++) {
@@ -4086,53 +4702,89 @@ const WS_PACKS = [
 
 let wsState = null;
 
+let wsQueuedTodayDaily = false;
+
+function wsHasProgress(st) {
+  return Array.isArray(st?.placed) && st.placed.some(p => p.found);
+}
+
 function initWordSearch() {
+  hideRolloverBanner('ws-rollover-banner');
+  const today = todayStr();
   const saved = appState.inProgress?.ws;
+
   if (saved && saved.state && !saved.state.over) {
-    const mode = saved.mode || (saved.state.isDaily ? 'daily' : 'unlimited');
-    if (mode === 'daily' && saved.date !== todayStr()) {
-      setWsMode('daily');
-      return;
-    }
-    wsState = { ...saved.state, mode, themeLabel: saved.themeLabel || (mode === 'daily' ? 'Daily Mix' : 'Random Mix'), dragStart: null, dragPath: [], tapStart: null };
-    updateWsModeButtons();
-    renderWordSearch();
-  } else {
-    setWsMode('daily');
-  }
-}
-
-function updateWsModeButtons() {
-  const mode = wsState?.mode || 'daily';
-  document.getElementById('ws-mode-daily').classList.toggle('btn-primary', mode === 'daily');
-  document.getElementById('ws-mode-unlimited').classList.toggle('btn-primary', mode === 'unlimited');
-  document.getElementById('ws-new-btn').style.display = mode === 'unlimited' ? 'inline-flex' : 'none';
-}
-
-function setWsMode(mode) {
-  if (mode === 'daily') {
-    const saved = appState.inProgress?.ws;
-    if (saved && saved.mode === 'daily' && saved.date === todayStr() && saved.state && !saved.state.over) {
-      wsState = { ...saved.state, mode: 'daily', themeLabel: 'Daily Mix', dragStart: null, dragPath: [], tapStart: null };
-      updateWsModeButtons();
+    if (saved.date === today) {
+      wsState = {
+        ...saved.state,
+        isDailySlot: !!saved.isDailySlot,
+        date: today,
+        themeLabel: saved.themeLabel || 'Words to Find',
+        dragStart: null, dragPath: [], tapStart: null
+      };
       renderWordSearch();
       return;
     }
-    startWordSearch('daily');
-  } else {
-    newUnlimitedWordSearch();
+    if (wsHasProgress(saved.state)) {
+      wsState = {
+        ...saved.state,
+        isDailySlot: false,
+        date: today,
+        themeLabel: saved.themeLabel || 'Words to Find',
+        dragStart: null, dragPath: [], tapStart: null
+      };
+      renderWordSearch();
+      showRolloverBanner(
+        document.getElementById('ws-rollover-banner'),
+        'yesterday\'s Word Search',
+        () => {
+          wsQueuedTodayDaily = true;
+          saveBoardProgress('ws', {
+            date: today,
+            isDailySlot: false,
+            themeLabel: wsState.themeLabel,
+            state: { N: wsState.N, grid: wsState.grid, placed: wsState.placed, isDaily: false, over: false }
+          });
+        },
+        () => {
+          wsQueuedTodayDaily = false;
+          startWordSearch(true);
+        }
+      );
+      return;
+    }
   }
+
+  const dailyDone = !!(appState.dailyDone?.[today]?.ws);
+  startWordSearch(!dailyDone);
 }
 
-function newUnlimitedWordSearch() {
-  startWordSearch('unlimited');
+function requestNewWordSearch() {
+  const goNext = () => {
+    hideRolloverBanner('ws-rollover-banner');
+    if (wsQueuedTodayDaily) {
+      wsQueuedTodayDaily = false;
+      const doneToday = !!(appState.dailyDone?.[todayStr()]?.ws);
+      startWordSearch(!doneToday);
+      return;
+    }
+    startWordSearch(false);
+  };
+  if (wsState && wsState.isDailySlot && !wsState.over && wsHasProgress(wsState)) {
+    openForfeitConfirm(
+      'Starting a new grid now will forfeit today’s Daily Word Search for the Daily Slam. Continue?',
+      goNext
+    );
+    return;
+  }
+  goNext();
 }
 
-function startWordSearch(mode) {
+function startWordSearch(asDaily) {
   const N = 12;
   let words, themeLabel;
   let rng = Math.random;
-  if (mode === 'daily') {
+  if (asDaily) {
     const all = [...new Set(WS_PACKS.flatMap(p => p.words))];
     let s = daySeed(); rng = () => { s = (s*9301+49297)%233280; return s/233280; };
     words = [...all].sort(() => rng() - 0.5).slice(0, 22);
@@ -4188,10 +4840,15 @@ function startWordSearch(mode) {
   const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!grid[r][c]) grid[r][c] = alpha[Math.floor(rng()*26)];
 
-  wsState = { N, grid, placed, mode, themeLabel, isDaily: mode === 'daily', dragStart: null, dragPath: [], tapStart: null, over: false };
+  wsState = {
+    N, grid, placed,
+    isDailySlot: !!asDaily,
+    date: todayStr(),
+    themeLabel,
+    dragStart: null, dragPath: [], tapStart: null, over: false
+  };
   appState.stats.ws.played++;
   saveState(false);
-  updateWsModeButtons();
   renderWordSearch();
 }
 
@@ -4216,7 +4873,15 @@ function checkWsSelection(path) {
     if (wsState.placed.every(p => p.found)) {
       wsState.over = true;
       appState.stats.ws.won++;
-      if (wsState.isDaily) markDailyComplete('ws', '✓'); else saveState(true);
+      const countedDaily = wsState.isDailySlot && wsState.date === todayStr();
+      wsState.isDailySlot = false;
+      if (countedDaily) markDailyComplete('ws', '✓'); else saveState(true);
+      if (wsQueuedTodayDaily) {
+        wsQueuedTodayDaily = false;
+        const doneToday = !!(appState.dailyDone?.[todayStr()]?.ws);
+        setTimeout(() => startWordSearch(!doneToday), 1200);
+      }
+      playFeedback('win');
       launchConfetti('win');
       showToast('🎉 All Words Found!');
     } else {
@@ -4281,11 +4946,13 @@ function renderWordSearch() {
     renderWordSearch();
   };
 
+  const badge = document.getElementById('ws-daily-badge');
+  if (badge) badge.style.display = (wsState.isDailySlot && !wsState.over) ? 'inline-flex' : 'none';
   saveBoardProgress('ws', wsState.over ? null : {
-    mode: wsState.mode,
-    date: todayStr(),
+    date: wsState.date || todayStr(),
+    isDailySlot: !!wsState.isDailySlot,
     themeLabel: wsState.themeLabel,
-    state: { N: wsState.N, grid: wsState.grid, placed: wsState.placed, isDaily: wsState.isDaily, over: wsState.over }
+    state: { N: wsState.N, grid: wsState.grid, placed: wsState.placed, isDaily: !!wsState.isDailySlot, over: wsState.over }
   });
   const foundCount = wsState.placed.filter(p => p.found).length;
   document.getElementById('ws-theme-label').textContent = wsState.themeLabel || 'Words to Find';
@@ -4381,11 +5048,10 @@ function persistSolProgress() {
 function initSolitaireSelect() {
   const sel = document.getElementById('sol-level-select');
   sel.innerHTML = [
-    `<option value="daily">📅 Daily Mix (5 Cats • 4 Slots)</option>`,
+    `<option value="random">🎲 Random (Easy / Med / Hard)</option>`,
     `<option value="easy">🟢 Easy (4 Cats • 3 Slots)</option>`,
     `<option value="medium">🟡 Medium (6 Cats • 4 Slots)</option>`,
-    `<option value="hard">🔴 Hard (8 Cats • 5 Slots)</option>`,
-    `<option value="random">🎲 Random (Easy / Med / Hard)</option>`
+    `<option value="hard">🔴 Hard (8 Cats • 5 Slots)</option>`
   ].join('');
   const saved = appState.inProgress?.sol;
   if (saved && saved.state && !saved.state.over) {
@@ -5208,59 +5874,82 @@ function buildConnectionsFromPool(seed = null) {
   };
 }
 
+let connQueuedTodayDaily = false;
+
+function connHasProgress(st) {
+  return (st?.solved?.length || 0) > 0 || (st?.mistakes || 0) > 0;
+}
+
 function initConnections() {
+  hideRolloverBanner('conn-rollover-banner');
+  const today = todayStr();
   const saved = appState.inProgress?.conn;
+
   if (saved && saved.state && !saved.state.over) {
-    const mode = saved.mode || (saved.state.isDaily ? 'daily' : 'unlimited');
-    if (mode === 'daily' && saved.date !== todayStr()) {
-      setConnMode('daily');
-      return;
-    }
-    connState = { ...saved.state, mode, selected: [] };
-    updateConnModeButtons();
-    renderConnections();
-  } else {
-    setConnMode('daily');
-  }
-}
-
-function updateConnModeButtons() {
-  const mode = connState?.mode || 'daily';
-  document.getElementById('conn-mode-daily').classList.toggle('btn-primary', mode === 'daily');
-  document.getElementById('conn-mode-unlimited').classList.toggle('btn-primary', mode === 'unlimited');
-  document.getElementById('conn-new-btn').style.display = mode === 'unlimited' ? 'inline-flex' : 'none';
-}
-
-function setConnMode(mode) {
-  if (mode === 'daily') {
-    const saved = appState.inProgress?.conn;
-    if (saved && saved.mode === 'daily' && saved.date === todayStr() && saved.state && !saved.state.over) {
-      connState = { ...saved.state, mode: 'daily', selected: [] };
-      updateConnModeButtons();
+    if (saved.date === today) {
+      connState = { ...saved.state, isDailySlot: !!saved.isDailySlot, date: today, selected: [] };
       renderConnections();
       return;
     }
-    // Rotate through hand-crafted puzzles + endless daily mixes using daySeed()
+    if (connHasProgress(saved.state)) {
+      connState = { ...saved.state, isDailySlot: false, date: today, selected: [] };
+      renderConnections();
+      showRolloverBanner(
+        document.getElementById('conn-rollover-banner'),
+        'yesterday\'s Connections',
+        () => {
+          connQueuedTodayDaily = true;
+          saveBoardProgress('conn', { date: today, isDailySlot: false, state: connState });
+        },
+        () => {
+          connQueuedTodayDaily = false;
+          dealConnections(true);
+        }
+      );
+      return;
+    }
+  }
+
+  const dailyDone = !!(appState.dailyDone?.[today]?.con);
+  dealConnections(!dailyDone);
+}
+
+function requestNewConnections() {
+  const goNext = () => {
+    hideRolloverBanner('conn-rollover-banner');
+    if (connQueuedTodayDaily) {
+      connQueuedTodayDaily = false;
+      const doneToday = !!(appState.dailyDone?.[todayStr()]?.con);
+      dealConnections(!doneToday);
+      return;
+    }
+    dealConnections(false);
+  };
+  if (connState && connState.isDailySlot && !connState.over && connHasProgress(connState)) {
+    openForfeitConfirm(
+      'Starting a new puzzle now will forfeit today’s Daily Connections for the Daily Slam. Continue?',
+      goNext
+    );
+    return;
+  }
+  goNext();
+}
+
+function dealConnections(asDaily) {
+  if (asDaily) {
     const seed = daySeed();
     const slot = seed % (CONN_PUZZLES.length + 24);
     const puz = slot < CONN_PUZZLES.length ? CONN_PUZZLES[slot] : buildConnectionsFromPool(seed + 313);
-    startConnectionsBoard(puz, 'daily', seed);
+    startConnectionsBoard(puz, true, seed);
   } else {
-    newUnlimitedConnections();
+    const puz = Math.random() < 0.45
+      ? pickNoRepeat('conn_presets', CONN_PUZZLES, 1, p => p.title)[0]
+      : buildConnectionsFromPool(null);
+    startConnectionsBoard(puz, false, null);
   }
 }
 
-function newUnlimitedConnections() {
-  let puz;
-  if (Math.random() < 0.45) {
-    puz = pickNoRepeat('conn_presets', CONN_PUZZLES, 1, p => p.title)[0];
-  } else {
-    puz = buildConnectionsFromPool(null);
-  }
-  startConnectionsBoard(puz, 'unlimited', null);
-}
-
-function startConnectionsBoard(puz, mode, seed = null) {
+function startConnectionsBoard(puz, asDaily, seed = null) {
   const tiles = [];
   puz.groups.forEach((g, tier) => g.words.forEach(w => tiles.push({ word: w, tier, category: g.category })));
   if (seed !== null) {
@@ -5270,10 +5959,18 @@ function startConnectionsBoard(puz, mode, seed = null) {
   } else {
     tiles.sort(() => Math.random() - 0.5);
   }
-  connState = { mode, isDaily: mode === 'daily', groups: puz.groups, remaining: tiles, solved: [], selected: [], mistakes: 0, over: false };
+  connState = {
+    isDailySlot: !!asDaily,
+    date: todayStr(),
+    groups: puz.groups,
+    remaining: tiles,
+    solved: [],
+    selected: [],
+    mistakes: 0,
+    over: false
+  };
   appState.stats.conn.played++;
   saveState(false);
-  updateConnModeButtons();
   renderConnections();
 }
 
@@ -5302,7 +5999,15 @@ function submitConnections() {
       connState.over = true;
       const st = appState.stats.conn; st.won++; st.streak++; const prevMax = st.maxStreak || 0; if (st.streak > prevMax) { st.maxStreak = st.streak; if (prevMax > 0) setTimeout(() => celebrateCareerHigh('Connections', 'Longest Streak', `${st.streak} Wins`, `${prevMax} Wins`), 500); }
       if (connState.mistakes === 0) st.perfect++;
-      if (connState.isDaily) markDailyComplete('con', `${connState.mistakes} mistakes`); else saveState(true);
+      const countedDaily = connState.isDailySlot && connState.date === todayStr();
+      connState.isDailySlot = false;
+      if (countedDaily) markDailyComplete('con', `${connState.mistakes} mistakes`); else saveState(true);
+      if (connQueuedTodayDaily) {
+        connQueuedTodayDaily = false;
+        const doneToday = !!(appState.dailyDone?.[todayStr()]?.con);
+        setTimeout(() => dealConnections(!doneToday), 1200);
+      }
+      playFeedback('win');
       launchConfetti('win');
       showToast('🎉 Connections Solved!');
     } else {
@@ -5329,7 +6034,9 @@ function submitConnections() {
 }
 
 function renderConnections() {
-  saveBoardProgress('conn', connState.over ? null : { mode: connState.mode, date: todayStr(), state: connState });
+  const badge = document.getElementById('conn-daily-badge');
+  if (badge) badge.style.display = (connState.isDailySlot && !connState.over) ? 'inline-flex' : 'none';
+  saveBoardProgress('conn', connState.over ? null : { date: connState.date || todayStr(), isDailySlot: !!connState.isDailySlot, state: connState });
   document.getElementById('conn-submit-btn').disabled = connState.selected.length !== 4 || connState.over;
   const tierLabels = ['EASY', 'MEDIUM', 'TRICKY', 'HARD'];
   document.getElementById('conn-solved').innerHTML = connState.solved.map(s => {
@@ -5386,6 +6093,19 @@ function updateKlModeButtons() {}
 function setKlMode() { newUnlimitedKlondike(); }
 
 function newUnlimitedKlondike() { startKlondike('unlimited'); }
+
+function requestNewKlondike() {
+  if (klState && !klState.over && klState.moves > 0 && klHasAnyPlayableMove() && !klCanAutoComplete()) {
+    openForfeitConfirm(
+      'Start a new Klondike deal and abandon your current game?',
+      () => newUnlimitedKlondike(),
+      '↻ Start New Deal?',
+      'New Deal'
+    );
+    return;
+  }
+  newUnlimitedKlondike();
+}
 
 function startKlondike(mode) {
   const deck = [];
@@ -5950,7 +6670,8 @@ function spDealHand() {
   spState.handNum++;
   spState.dealer = (spState.dealer + 1) % 4;
   spState.hands = hands;
-  spState.bids = [null, spEstimateAIBid(hands[1]), spEstimateAIBid(hands[2]), spEstimateAIBid(hands[3])];
+  spState.bids = [null, null, null, null];
+  spState.bidTurn = (spState.dealer + 1) % 4;
   spState.tricks = [0, 0, 0, 0];
   spState.currentTrick = [];
   spState.lastTrick = null;
@@ -5961,6 +6682,27 @@ function spDealHand() {
   spState.summaryHtml = '';
   spState.phase = 'bidding';
   spState.turn = (spState.dealer + 1) % 4;
+  spAdvanceBidding();
+}
+
+function spAdvanceBidding() {
+  while (spState.phase === 'bidding' && spState.bids.some(b => b === null)) {
+    const s = spState.bidTurn;
+    if (s === 0 && spState.bids[0] === null) {
+      break;
+    }
+    if (spState.bids[s] === null) {
+      spState.bids[s] = spEstimateAIBid(spState.hands[s]);
+    }
+    spState.bidTurn = (s + 1) % 4;
+  }
+  if (spState.bids.every(b => b !== null)) {
+    spState.phase = 'playing';
+    spState.turn = (spState.dealer + 1) % 4;
+    renderSpades();
+    spMaybeRunAI();
+    return;
+  }
   renderSpades();
 }
 
@@ -5979,18 +6721,18 @@ function spEstimateAIBid(hand) {
 }
 
 function spSelectPendingBid(val) {
+  playFeedback('tap');
   spState.pendingBid = val;
   renderSpades();
 }
 
 function spConfirmBid() {
   if (spState.pendingBid === null) return;
+  playFeedback('tap');
   spState.bids[0] = spState.pendingBid;
   spState.pendingBid = null;
-  spState.phase = 'playing';
-  spState.turn = (spState.dealer + 1) % 4;
-  renderSpades();
-  spMaybeRunAI();
+  spState.bidTurn = 1;
+  spAdvanceBidding();
 }
 
 function spGetLegalCards(seat) {
@@ -6225,12 +6967,15 @@ function renderSpades() {
     const el = document.getElementById(`sp-seat-${i}`);
     const b = spState.bids[i];
     const t = spState.tricks[i];
-    const progTxt = b === null ? '—' : (b === 0 ? `${t} / Nil` : `${t} / ${b}`);
+    const dChip = spState.dealer === i ? ' <span class="he-d-chip" title="Dealer">D</span>' : '';
+    const progTxt = b === null ? 'Bidding...' : (b === 0 ? `${t} / Nil` : `${t} / ${b}`);
     const pct = b && b > 0 ? Math.min(100, Math.round((t / b) * 100)) : 0;
-    el.innerHTML = `<div class="sp-seat-name">${SP_NAMES[i]}</div>
+    el.innerHTML = `<div class="sp-seat-name">${SP_NAMES[i]}${dChip}</div>
       <div class="sp-seat-prog">${progTxt}</div>
       ${b > 0 ? `<div class="sp-prog-track"><div class="sp-prog-fill" style="width:${pct}%"></div></div>` : ''}`;
-    el.classList.toggle('turn', spState.phase === 'playing' && spState.turn === i && spState.trickWinner === null);
+    const isTurn = (spState.phase === 'playing' && spState.turn === i && spState.trickWinner === null) ||
+                   (spState.phase === 'bidding' && i === 0);
+    el.classList.toggle('turn', isTurn);
   }
 
   const promptEl = document.getElementById('sp-prompt-area');
@@ -6239,9 +6984,19 @@ function renderSpades() {
       `<button class="sp-bid-btn ${spState.pendingBid === v ? 'picked' : ''}" onclick="spSelectPendingBid(${v})">${v === 0 ? 'Nil' : v}</button>`
     ).join('');
     const pickLbl = spState.pendingBid === null ? 'Select a bid above' : (spState.pendingBid === 0 ? 'Confirm Nil (±100)' : `Confirm Bid: ${spState.pendingBid}`);
-    const owenBid = spState.bids[2] === 0 ? 'Nil' : spState.bids[2];
+    const priorBids = [];
+    let s = (spState.dealer + 1) % 4;
+    while (s !== 0) {
+      if (spState.bids[s] !== null) {
+        priorBids.push(`${SP_NAMES[s]}: <strong>${spState.bids[s] === 0 ? 'Nil' : spState.bids[s]}</strong>`);
+      }
+      s = (s + 1) % 4;
+    }
+    const bidInfo = priorBids.length
+      ? `${priorBids.join(' • ')} • Your turn to bid:`
+      : `Dealer: <strong>${SP_NAMES[spState.dealer]}</strong> • You bid first:`;
     promptEl.innerHTML = `<div class="sp-prompt-box">
-      <div style="font-weight:800;font-size:0.82rem">Owen bid <strong>${owenBid}</strong> • Pick your bid below:</div>
+      <div style="font-weight:800;font-size:0.82rem">${bidInfo}</div>
       <div class="sp-bid-grid">${btns}</div>
       <button class="cas-btn gold" onclick="spConfirmBid()" ${spState.pendingBid === null ? 'disabled' : ''}>✅ ${pickLbl}</button>
     </div>`;
@@ -6769,6 +7524,7 @@ function heSetupTable(mode) {
   if (mode === 'cash') appState.stats.he.chips = startChips;
   heState = {
     mode,
+    sngCounted: false,
     handNum: 0,
     sb: 10, bb: 20,
     dealer: 5, sbSeat: -1, bbSeat: -1,
@@ -6836,7 +7592,15 @@ function heStartHand() {
     const alive = heState.players.filter(p => !p.out);
     if (alive.length === 1 && alive[0].seat === 0) {
       heState.phase = 'table_over';
-      appState.stats.he.sngWins = (appState.stats.he.sngWins || 0) + 1;
+      const prevSngWins = appState.stats.he.sngWins || 0;
+      appState.stats.he.sngWins = prevSngWins + 1;
+      if (!heState.sngCounted) {
+        heState.sngCounted = true;
+        appState.stats.he.sngPlayed = (appState.stats.he.sngPlayed || 0) + 1;
+      }
+      if (appState.stats.he.sngWins > prevSngWins && prevSngWins > 0) {
+        setTimeout(() => celebrateCareerHigh("Texas Hold'em", 'Tournament Wins', `${appState.stats.he.sngWins} Wins`, `${prevSngWins} Wins`), 500);
+      }
       saveState(true);
       launchConfetti('win');
       heState.banner = '🏆 YOU WON THE TOURNAMENT!';
@@ -6846,6 +7610,11 @@ function heStartHand() {
   }
 
   heState.handNum++;
+  if (heState.mode === 'sng' && !heState.sngCounted) {
+    heState.sngCounted = true;
+    appState.stats.he.sngPlayed = (appState.stats.he.sngPlayed || 0) + 1;
+    saveState(false);
+  }
   if (heState.mode === 'sng') {
     const lvl = Math.floor((heState.handNum - 1) / 5);
     heState.sb = 10 * Math.pow(2, Math.min(lvl, 4));
