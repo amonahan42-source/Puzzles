@@ -2023,6 +2023,168 @@
   }
   .slam-celeb-banner.show { display: flex; }
 
+
+  /* v26: Bigger single-row Connections toolbar buttons */
+  #tab-connections .toolbar {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  #tab-connections .toolbar-group {
+    flex-wrap: nowrap;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  #tab-connections .toolbar-group:first-child {
+    flex: 0 0 auto;
+  }
+  #tab-connections .toolbar-group:last-child {
+    justify-content: flex-end;
+  }
+  #tab-connections .btn {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* v26: Hold'em controls stability */
+  #he-controls {
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* v26: Wordscapes Word Wheel */
+  .ws-wheel-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .ws-cross-board {
+    display: grid;
+    gap: 3px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+    user-select: none;
+  }
+  .ws-w-cell {
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+  }
+  .ws-w-cell.empty { background: transparent; }
+  .ws-w-cell.slot {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    color: transparent;
+  }
+  .ws-w-cell.slot.found {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .ws-w-cell.slot.hinted {
+    background: var(--gold-bg);
+    border-color: var(--gold);
+    color: #9c6205;
+  }
+  .ws-current-word {
+    min-height: 30px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.92rem;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    user-select: none;
+  }
+  .ws-wheel-stage {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    touch-action: none;
+    user-select: none;
+  }
+  .ws-trace-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .ws-wheel-node {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    margin-top: -24px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    font-weight: 900;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.14);
+    transition: transform 0.1s, background 0.12s, color 0.12s;
+  }
+  .ws-wheel-node.picked {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: scale(1.08);
+  }
+  .ws-wheel-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
 </style>
 </head>
 <body>
@@ -2054,14 +2216,15 @@
     </div>
   </div>
   <div class="cat-switch">
-    <button class="cat-btn active" id="cat-btn-word" onclick="switchCategory('word')">✏️ Word Games (4)</button>
+    <button class="cat-btn active" id="cat-btn-word" onclick="switchCategory('word')">✏️ Word Games (5)</button>
     <button class="cat-btn" id="cat-btn-card" onclick="switchCategory('card')">🃏 Card Games (6)</button>
   </div>
-  <nav class="tabs tabs-word active-group" id="tabs-word">
+  <nav class="tabs tabs-word active-group" id="tabs-word" style="grid-template-columns:repeat(5,1fr)">
     <button class="tab-btn active" data-tab="crossword" onclick="switchTab('crossword')">✏️ Crossword</button>
     <button class="tab-btn" data-tab="wordle" onclick="switchTab('wordle')">🟩 Wordle</button>
     <button class="tab-btn" data-tab="wordsearch" onclick="switchTab('wordsearch')">🔍 Search</button>
     <button class="tab-btn" data-tab="connections" onclick="switchTab('connections')">🔗 Connect</button>
+    <button class="tab-btn" data-tab="wordscapes" onclick="switchTab('wordscapes')">🎡 Wheel</button>
   </nav>
   <nav class="tabs tabs-card" id="tabs-card">
     <button class="tab-btn" data-tab="solitaire" onclick="switchTab('solitaire')">🃏 Assoc.</button>
@@ -2074,7 +2237,6 @@
 </header>
 
 <main>
-  <div class="slam-celeb-banner" id="slam-celeb-banner"></div>
   <!-- TODAY'S MATCHUP (COLLAPSIBLE) -->
   <div class="matchup-card" id="matchup-card" style="display:none">
     <div class="matchup-head" onclick="toggleMatchupCard()">
@@ -2134,9 +2296,9 @@
           <button class="btn btn-primary" onclick="toggleCwPause()">▶ Resume Puzzle</button>
         </div>
         <div class="cw-grid" id="cw-grid"></div>
-        <div class="active-clue-banner" onclick="toggleCwDirection()">
-          <span id="cw-active-clue">Select a square to start</span>
-          <span style="font-size:0.72rem;opacity:0.75">[Tab = Next Word]</span>
+        <div class="active-clue-banner">
+          <span id="cw-active-clue" onclick="toggleCwDirection()" style="flex:1;cursor:pointer">Select a square to start</span>
+          <button type="button" class="btn" style="padding:4px 8px;font-size:0.74rem;flex-shrink:0" onclick="event.stopPropagation();jumpNextOpenWord()">Next Open ➔</button>
         </div>
         <div class="kb" id="cw-kb"></div>
       </div>
@@ -2152,6 +2314,34 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- 11. WORDSCAPES WHEEL -->
+  <section id="tab-wordscapes" class="game-panel">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <span class="pill">Level <strong id="ws-lvl-num">1</strong></span>
+        <span class="pill" id="ws-lvl-tier">Warmup</span>
+        <span class="pill" onclick="openWsBonusModal()" style="cursor:pointer" title="View bonus words found this level">✨ Bonus: <strong id="ws-bonus-count">0</strong></span>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn" onclick="wsHintLetter()">💡 Hint</button>
+        <button class="btn btn-primary" onclick="wsSkipOrNextLevel()">↻ New</button>
+        <button class="btn" onclick="openGameRules('wordscapes')">? Rules</button>
+      </div>
+    </div>
+    <div class="ws-wheel-wrap">
+      <div class="ws-cross-board" id="ws-cross-board"></div>
+      <div class="ws-current-word" id="ws-current-word">Drag or tap letters</div>
+      <div class="ws-wheel-stage" id="ws-wheel-stage">
+        <svg class="ws-trace-svg" id="ws-trace-svg" viewBox="0 0 240 240"></svg>
+        <div id="ws-wheel-nodes"></div>
+        <button type="button" class="ws-wheel-center" onclick="wsShuffleWheel()" title="Shuffle letters">🔀</button>
+      </div>
+    </div>
+    <p class="helper-text" style="margin-top:8px;text-align:center">
+      Drag across letters in the wheel—or tap letters in order and tap the word pill to submit.
+    </p>
   </section>
 
   <!-- 2. WORDLE -->
@@ -2403,6 +2593,7 @@
       <div class="toolbar-group">
         <span class="pill" id="he-net-pill">Net: <strong id="he-net-val">$0</strong></span>
         <span class="pill">Blinds: <strong id="he-blinds">$10/$20</strong></span>
+        <button class="btn" id="he-bb-buyin-btn" onclick="toggleHeBlindBuyIns()" title="Toggle seat stacks scaled by Big Blind vs. $1,000">BB Stacks: OFF</button>
         <button class="btn" onclick="openModal('he-ranks-modal')">? Ranks</button>
         <button class="btn" id="he-new-btn" onclick="heResetTable()">↻ New Table</button>
         <button class="btn" onclick="openGameRules('holdem')">? Rules</button>
@@ -2661,6 +2852,22 @@
       <button class="icon-btn" onclick="closeModal('bj-shoe-modal')">✕</button>
     </div>
     <div id="bj-shoe-body"></div>
+  </div>
+</div>
+
+<!-- DAILY SLAM CELEBRATION POP-UP MODAL -->
+<div class="modal-backdrop" id="slam-celeb-modal" onclick="if(event.target===this)closeModal('slam-celeb-modal')">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div class="modal-head">
+      <h3>🏆 Daily Slam Complete!</h3>
+      <button class="icon-btn" onclick="closeModal('slam-celeb-modal')">✕</button>
+    </div>
+    <div class="ch-box" style="margin-bottom:10px">
+      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.8">All 4 Daily Word Games Cleared</div>
+      <div id="slam-celeb-streak" class="ch-val">🔥 1 Day Streak</div>
+      <div id="slam-celeb-sub" style="font-size:0.82rem;font-weight:700"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="closeModal('slam-celeb-modal')">🎉 Nice!</button>
   </div>
 </div>
 
@@ -3121,25 +3328,15 @@ function markDailyComplete(gameKey, scoreLabel = '✓') {
 }
 
 function renderSlamCelebrationBanner(justCompleted = false) {
-  const el = document.getElementById('slam-celeb-banner');
-  if (!el) return;
-  const d = todayStr();
-  const done = appState.dailyDone?.[d] || {};
-  const allDone = SLAM_KEYS.every(k => done[k]);
-  if (!allDone) {
-    el.className = 'slam-celeb-banner';
-    el.innerHTML = '';
-    return;
-  }
+  if (!justCompleted) return;
   const streak = getActiveSlamStreak();
   const total = appState.grandSlams || 1;
-  el.className = 'slam-celeb-banner show';
-  el.innerHTML = `
-    <div>🏆 <strong>Daily Slam Complete!</strong> All 4 word games cleared • 🔥 ${streak}d streak • ${total} total slam${total === 1 ? '' : 's'}</div>
-    <button class="btn" onclick="this.parentElement.className='slam-celeb-banner'">Dismiss</button>`;
-  if (justCompleted) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const stEl = document.getElementById('slam-celeb-streak');
+  const subEl = document.getElementById('slam-celeb-sub');
+  if (stEl) stEl.textContent = `🔥 ${streak} Day${streak === 1 ? '' : 's'} Streak`;
+  if (subEl) subEl.textContent = `Total Daily Slams: ${total}`;
+  openModal('slam-celeb-modal');
 }
-
 function shareDailySlam() {
   const d = todayStr();
   const done = appState.dailyDone[d] || {};
@@ -4235,6 +4432,41 @@ function jumpNextWord(reverse = false) {
   idx = (idx + (reverse ? -1 : 1) + entries.length) % entries.length;
   const next = entries[idx];
   jumpToClue(next.dir, next.num, true);
+}
+
+function jumpNextOpenWord() {
+  if (!cwState) return;
+  const entries = [
+    ...Object.keys(cwState.numberMap.across).map(n => ({ dir: 'across', num: Number(n) })),
+    ...Object.keys(cwState.numberMap.down).map(n => ({ dir: 'down', num: Number(n) }))
+  ];
+  if (!entries.length) return;
+  const curStart = getActiveWordCells()[0]?.num;
+  const startIdx = entries.findIndex(e => e.dir === cwState.dir && e.num === curStart);
+  for (let step = 1; step <= entries.length; step++) {
+    const e = entries[(startIdx + step + entries.length) % entries.length];
+    let sr = -1, sc = -1;
+    for (let r = 0; r < cwState.N; r++) {
+      for (let c = 0; c < cwState.N; c++) {
+        if (cwState.cells[r][c].num === e.num) { sr = r; sc = c; break; }
+      }
+      if (sr !== -1) break;
+    }
+    if (sr === -1) continue;
+    const wCells = [];
+    if (e.dir === 'across') {
+      let cc = sc;
+      while (cc < cwState.N && !cwState.cells[sr][cc].isBlock) { wCells.push(cwState.cells[sr][cc]); cc++; }
+    } else {
+      let rr = sr;
+      while (rr < cwState.N && !cwState.cells[rr][sc].isBlock) { wCells.push(cwState.cells[rr][sc]); rr++; }
+    }
+    if (wCells.some(wc => !wc.val)) {
+      jumpToClue(e.dir, e.num, true);
+      return;
+    }
+  }
+  showToast('All words have letters filled!');
 }
 
 function jumpToClue(dir, num, focusFirstEmpty = false) {
@@ -7862,6 +8094,24 @@ function heTapAllIn() {
   heAction(0, 'raise', p.bet + p.chips);
 }
 
+function toggleHeBlindBuyIns() {
+  appState.heBlindBuyIns = !appState.heBlindBuyIns;
+  saveState(false);
+  updateHeBlindBuyInBtn();
+  if (heState && heState.mode === 'cash') {
+    heSetupTable('cash');
+    showToast(appState.heBlindBuyIns ? 'Cash stacks set to 20×–100× Big Blind' : 'Cash stacks set to $1,000');
+  }
+}
+
+function updateHeBlindBuyInBtn() {
+  const btn = document.getElementById('he-bb-buyin-btn');
+  if (!btn) return;
+  const on = !!(appState.heBlindBuyIns);
+  btn.textContent = `BB Stacks: ${on ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('btn-primary', on);
+}
+
 function heSkipRestOfHand() {
   if (!heState || heState.phase !== 'betting' || !heState.players[0].folded) return;
   clearTimeout(heTimer);
@@ -8223,6 +8473,214 @@ function renderHoldem() {
   renderHoldemControls();
 }
 
+/* ==================== 11. WORDSCAPES WORD WHEEL ==================== */
+const WS_WHEEL_LEVELS = [
+  { letters: ['S','T','A','R','E','D'], words: ['STARED','TRADE','RATES','STARE','TREAD','DARES','RATED','STEAD','DATES','RATS','TARS','EARS','TEAR','RATE','DARE','SEAT','EAST','STAR','READ'] },
+  { letters: ['P','L','A','N','T','S'], words: ['PLANTS','PLANT','SLANT','PANS','PATS','PLAN','SNAP','SPAN','TAPS','LAPS','ANTS','PALS'] },
+  { letters: ['S','H','O','R','E','S'], words: ['SHORES','SHORE','HORSE','HEROES','SHOE','HOSE','SORE','ROSE','HER','SHE','ROE','ORE'] },
+  { letters: ['C','O','A','S','T','S'], words: ['COASTS','COAST','TACO','COAT','ACTS','CAST','CATS','SOAK','OATS','COST','SOTS','TABS'] },
+  { letters: ['B','R','I','D','G','E'], words: ['BRIDGE','RIDGE','DIRGE','GIRD','GRID','DICE','RICE','BRIG','DIG','RID','GIB','BIG'] },
+  { letters: ['F','L','A','M','E','S'], words: ['FLAMES','FLAME','MEALS','MALES','SAME','SEAM','MALE','MEAL','LAMB','SAFE','FAME','SEAL'] },
+  { letters: ['G','R','A','I','N','S'], words: ['GRAINS','GRAIN','RINGS','RAINS','SIGN','RING','RAIN','GAIN','GRIN','AIRS','RAGS','GARS'] },
+  { letters: ['T','R','A','I','N','S'], words: ['TRAINS','TRAIN','SAINT','STAIN','RANTS','RAIN','STAR','ARTS','RATS','TARS','ANTS','SITS'] }
+];
+
+let wsWheelState = null;
+
+function initWordscapes() {
+  const saved = appState.inProgress?.wsWheel;
+  if (saved && saved.letters && saved.targets) {
+    wsWheelState = { ...saved, pickedIdx: [], tracePts: [] };
+  } else {
+    wsStartLevel(1);
+  }
+  renderWordscapes();
+}
+
+function wsStartLevel(lvlNum) {
+  const tpl = WS_WHEEL_LEVELS[(lvlNum - 1) % WS_WHEEL_LEVELS.length];
+  const letters = [...tpl.letters].sort(() => Math.random() - 0.5);
+  const targets = [...new Set(tpl.words.slice(0, 6))].map(w => ({ word: w, found: false, hinted: false }));
+  wsWheelState = {
+    level: lvlNum,
+    tier: lvlNum <= 3 ? 'Warmup' : (lvlNum <= 7 ? 'Coastal' : 'Challenger'),
+    letters,
+    targets,
+    bonusWords: [],
+    pickedIdx: [],
+    tracePts: []
+  };
+  saveBoardProgress('wsWheel', {
+    level: wsWheelState.level,
+    tier: wsWheelState.tier,
+    letters: wsWheelState.letters,
+    targets: wsWheelState.targets,
+    bonusWords: wsWheelState.bonusWords
+  });
+}
+
+function wsShuffleWheel() {
+  if (!wsWheelState) return;
+  wsWheelState.letters = [...wsWheelState.letters].sort(() => Math.random() - 0.5);
+  wsWheelState.pickedIdx = [];
+  wsWheelState.tracePts = [];
+  renderWordscapes();
+}
+
+function wsHintLetter() {
+  if (!wsWheelState) return;
+  for (const t of wsWheelState.targets) {
+    if (!t.found && !t.hinted) {
+      t.hinted = true;
+      showToast(`💡 Letter "${t.word[0]}" revealed in ${t.word.length}-letter word`);
+      saveBoardProgress('wsWheel', {
+        level: wsWheelState.level,
+        tier: wsWheelState.tier,
+        letters: wsWheelState.letters,
+        targets: wsWheelState.targets,
+        bonusWords: wsWheelState.bonusWords
+      });
+      renderWordscapes();
+      return;
+    }
+  }
+}
+
+function wsSkipOrNextLevel() {
+  if (!wsWheelState) return;
+  wsStartLevel(wsWheelState.level + 1);
+  renderWordscapes();
+  showToast(`🎡 Level ${wsWheelState.level}`);
+}
+
+function wsSubmitWord() {
+  if (!wsWheelState || !wsWheelState.pickedIdx.length) return;
+  const word = wsWheelState.pickedIdx.map(i => wsWheelState.letters[i]).join('');
+  wsWheelState.pickedIdx = [];
+  wsWheelState.tracePts = [];
+  if (word.length < 3) { showToast('Words need at least 3 letters'); renderWordscapes(); return; }
+  const match = wsWheelState.targets.find(t => t.word === word);
+  if (match) {
+    if (!match.found) {
+      match.found = true;
+      playFeedback('tap');
+      showToast(`✓ Found ${word}!`);
+      if (wsWheelState.targets.every(t => t.found)) {
+        playFeedback('win');
+        launchConfetti('win');
+        showToast(`🎉 Level ${wsWheelState.level} Cleared!`);
+        setTimeout(() => { wsStartLevel(wsWheelState.level + 1); renderWordscapes(); }, 1100);
+        return;
+      }
+    } else {
+      showToast(`${word} already found`);
+    }
+  } else if (VALID_5_SET.has(word) || Object.keys(CW_CLUES).includes(word)) {
+    if (!wsWheelState.bonusWords.includes(word)) {
+      wsWheelState.bonusWords.push(word);
+      showToast(`✨ Bonus word: ${word}!`);
+    } else {
+      showToast(`${word} already in Bonus`);
+    }
+  } else {
+    showToast(`Not in word list: ${word}`);
+  }
+  saveBoardProgress('wsWheel', {
+    level: wsWheelState.level,
+    tier: wsWheelState.tier,
+    letters: wsWheelState.letters,
+    targets: wsWheelState.targets,
+    bonusWords: wsWheelState.bonusWords
+  });
+  renderWordscapes();
+}
+
+function openWsBonusModal() {
+  const list = wsWheelState?.bonusWords || [];
+  showToast(list.length ? `✨ Bonus words: ${list.join(', ')}` : 'No bonus words found yet');
+}
+
+function renderWordscapes() {
+  if (!wsWheelState) return;
+  document.getElementById('ws-lvl-num').textContent = wsWheelState.level;
+  document.getElementById('ws-lvl-tier').textContent = wsWheelState.tier;
+  document.getElementById('ws-bonus-count').textContent = (wsWheelState.bonusWords || []).length;
+
+  const curWord = wsWheelState.pickedIdx.map(i => wsWheelState.letters[i]).join('');
+  const wordPill = document.getElementById('ws-current-word');
+  wordPill.textContent = curWord ? `${curWord}  ✓` : 'Drag or tap letters';
+  wordPill.onclick = wsSubmitWord;
+
+  const boardEl = document.getElementById('ws-cross-board');
+  const maxLen = Math.max(4, ...wsWheelState.targets.map(t => t.word.length));
+  const cols = Math.max(6, maxLen);
+  const rows = wsWheelState.targets.length;
+  boardEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  boardEl.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+  boardEl.style.aspectRatio = 'auto';
+  let gridHtml = '';
+  wsWheelState.targets.forEach(t => {
+    for (let c = 0; c < cols; c++) {
+      if (c < t.word.length) {
+        const showCh = t.found || (t.hinted && c === 0);
+        const cls = t.found ? 'slot found' : (t.hinted && c === 0 ? 'slot hinted' : 'slot');
+        gridHtml += `<div class="ws-w-cell ${cls}">${showCh ? t.word[c] : ''}</div>`;
+      } else {
+        gridHtml += `<div class="ws-w-cell empty"></div>`;
+      }
+    }
+  });
+  boardEl.innerHTML = gridHtml;
+
+  const stage = document.getElementById('ws-wheel-stage');
+  const nodesWrap = document.getElementById('ws-wheel-nodes');
+  const svg = document.getElementById('ws-trace-svg');
+  const n = wsWheelState.letters.length;
+  const cx = 120, cy = 120, rad = 82;
+  const coords = wsWheelState.letters.map((_, idx) => {
+    const ang = (idx / n) * Math.PI * 2 - Math.PI / 2;
+    return { x: cx + Math.cos(ang) * rad, y: cy + Math.sin(ang) * rad };
+  });
+
+  nodesWrap.innerHTML = wsWheelState.letters.map((ch, idx) => {
+    const pt = coords[idx];
+    const picked = wsWheelState.pickedIdx.includes(idx);
+    return `<button type="button" class="ws-wheel-node ${picked ? 'picked' : ''}" data-wsidx="${idx}" style="left:${pt.x}px;top:${pt.y}px">${ch}</button>`;
+  }).join('');
+
+  const linePts = wsWheelState.pickedIdx.map(i => `${coords[i].x},${coords[i].y}`).join(' ');
+  svg.innerHTML = linePts ? `<polyline points="${linePts}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />` : '';
+
+  nodesWrap.querySelectorAll('.ws-wheel-node').forEach(btn => {
+    const idx = Number(btn.dataset.wsidx);
+    btn.onpointerdown = (e) => {
+      e.preventDefault();
+      wsWheelState.dragging = true;
+      if (!wsWheelState.pickedIdx.includes(idx)) wsWheelState.pickedIdx.push(idx);
+      renderWordscapes();
+    };
+  });
+
+  stage.onpointermove = (e) => {
+    if (!wsWheelState.dragging) return;
+    const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.ws-wheel-node');
+    if (target) {
+      const idx = Number(target.dataset.wsidx);
+      if (!wsWheelState.pickedIdx.includes(idx)) {
+        wsWheelState.pickedIdx.push(idx);
+        renderWordscapes();
+      }
+    }
+  };
+
+  window.addEventListener('pointerup', () => {
+    if (wsWheelState && wsWheelState.dragging) {
+      wsWheelState.dragging = false;
+      wsSubmitWord();
+    }
+  });
+}
+
 /* ==================== BOOT ==================== */
 updateHeaderIndicators();
 initCrossword();
@@ -8235,6 +8693,7 @@ initKlondike();
 initSpades();
 initBlackjack();
 initHoldem();
+initWordscapes();
 autoTwoWaySync();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
