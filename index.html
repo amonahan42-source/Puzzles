@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- Games v27 -->
 <html lang="en" data-theme="seaglass">
 <head>
 <meta charset="UTF-8" />
@@ -2283,6 +2282,62 @@
   }
   .sdk-num-btn:hover { background: var(--surface-2); }
 
+
+  /* v28: Desktop-friendly sizing on wider viewports while preserving mobile layout */
+  @media (min-width: 769px) {
+    main {
+      max-width: 1180px;
+      padding: 18px 22px 28px;
+    }
+    .cw-layout {
+      grid-template-columns: minmax(420px, 540px) 1fr;
+      gap: 20px;
+    }
+    .ws-layout {
+      grid-template-columns: minmax(420px, 540px) 1fr;
+      gap: 20px;
+    }
+    .sdk-wrap {
+      max-width: 540px;
+      gap: 14px;
+    }
+    .sdk-board.size-6 .sdk-cell { font-size: 1.6rem; }
+    .sdk-board.size-9 .sdk-cell { font-size: 1.2rem; }
+    .sdk-num-btn {
+      min-width: 52px;
+      height: 52px;
+      font-size: 1.15rem;
+    }
+    .ws-wheel-wrap {
+      max-width: 560px;
+      gap: 14px;
+    }
+    .ws-cross-board {
+      width: min(100%, 390px);
+    }
+    .ws-wheel-stage {
+      width: 280px;
+      height: 280px;
+    }
+    .wordle-board {
+      max-width: 370px;
+      gap: 8px;
+    }
+    .w-tile {
+      font-size: 1.8rem;
+    }
+    .conn-wrap {
+      max-width: 680px;
+    }
+    .conn-tile {
+      font-size: 0.92rem;
+    }
+    .sol-table, .tp-table, .kl-table, .sp-table, .cas-table {
+      max-width: 900px;
+      padding: 18px 20px 22px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -2304,8 +2359,8 @@
         <span class="slam-dots">
           <span class="slam-dot" id="slam-cw" title="Daily Crossword"></span>
           <span class="slam-dot" id="slam-wor" title="Daily Wordle"></span>
-          <span class="slam-dot" id="slam-ws" title="Daily Word Search"></span>
           <span class="slam-dot" id="slam-con" title="Daily Connect"></span>
+          <span class="slam-dot" id="slam-sdk" title="Daily Sudoku"></span>
         </span>
       </div>
       <div class="pill" title="Daily Slam Streak (all 4 Word Games)">🔥 <span id="hdr-streak">0</span></div>
@@ -7893,14 +7948,61 @@ function renderBlackjack() {
 }
 
 /* ==================== 10. TEXAS HOLD'EM (6-PLAYER, SMOOTH FLIPS, CHIP BETTING, ZERO OVERFLOW) ==================== */
+const HE_REGULAR_ROSTER = [
+  { name: 'Claire', style: 'Tight' },
+  { name: 'Owen', style: 'Loose-Agg' },
+  { name: 'Maya', style: 'Caller' },
+  { name: 'Liam', style: 'Tight' },
+  { name: 'Noah', style: 'Loose-Agg' },
+  { name: 'Elena', style: 'Balanced' },
+  { name: 'Sam', style: 'Caller' },
+  { name: 'Tessa', style: 'Tight' },
+  { name: 'Gabe', style: 'Loose-Agg' },
+  { name: 'Chloe', style: 'Balanced' },
+  { name: 'Devon', style: 'Loose-Agg' },
+  { name: 'Nadia', style: 'Tight' },
+  { name: 'Caleb', style: 'Caller' },
+  { name: 'Zoe', style: 'Balanced' },
+  { name: 'Mason', style: 'Trappy' }
+];
 const HE_AI_SEATS = [
   { name: 'You', style: 'Human' },
-  { name: 'Sam', style: 'Tight' },
-  { name: 'Maya', style: 'Loose-Agg' },
-  { name: 'Leo', style: 'Balanced' },
-  { name: 'Nora', style: 'Caller' },
-  { name: 'Vic', style: 'Trappy' }
+  ...HE_REGULAR_ROSTER.slice(0, 5)
 ];
+
+function heBuyInAmount(mode, bb = 20) {
+  if (mode === 'sng') return 1000;
+  if (appState.inProgress?.heBlindBuyIns) {
+    const mult = 20 + Math.floor(Math.random() * 81); // 20x to 100x Big Blind
+    return Math.max(bb * 20, Math.round((bb * mult) / 10) * 10);
+  }
+  return 1000;
+}
+
+function hePickReplacementRegular(seatedNames) {
+  const used = new Set(['You', ...seatedNames]);
+  const pool = HE_REGULAR_ROSTER.filter(r => !used.has(r.name));
+  const src = pool.length ? pool : HE_REGULAR_ROSTER.filter(r => r.name !== 'You');
+  return { ...src[Math.floor(Math.random() * src.length)] };
+}
+
+function heBuildOpeningSeats(mode, startChips, bb = 20) {
+  const chosen = [...HE_REGULAR_ROSTER].sort(() => Math.random() - 0.5).slice(0, 5);
+  return [
+    {
+      seat: 0, name: 'You', style: 'Human',
+      chips: startChips,
+      cards: [], bet: 0, totalIn: 0,
+      folded: false, allIn: false, acted: false, out: false, lastAction: ''
+    },
+    ...chosen.map((reg, idx) => ({
+      seat: idx + 1, name: reg.name, style: reg.style,
+      chips: heBuyInAmount(mode, bb),
+      cards: [], bet: 0, totalIn: 0,
+      folded: false, allIn: false, acted: false, out: false, lastAction: ''
+    }))
+  ];
+}
 const HE_RANK_NAMES = ['High Card','One Pair','Two Pair','Three of a Kind','Straight','Flush','Full House','Four of a Kind','Straight Flush','Royal Flush'];
 let heState = null;
 let heTimer = null;
@@ -8000,12 +8102,7 @@ function heSetupTable(mode) {
     banner: mode === 'sng' ? 'Tournament — Blinds double every 5 hands!' : 'Texas Hold\'em — Good luck!',
     allInConfirm: false,
     pendingRaise: 0,
-    players: HE_AI_SEATS.map((p, i) => ({
-      seat: i, name: p.name, style: p.style,
-      chips: i === 0 ? startChips : 1000,
-      cards: [], bet: 0, totalIn: 0,
-      folded: false, allIn: false, acted: false, out: false, lastAction: ''
-    }))
+    players: heBuildOpeningSeats(mode, startChips, 20)
   };
   updateHeModeButtons();
   heStartHand();
@@ -8050,7 +8147,22 @@ function heStartHand() {
     return;
   }
   if (heState.mode === 'cash') {
-    heState.players.forEach((p, i) => { if (i > 0 && p.chips < 100) p.chips = 1000; p.out = false; });
+    const seatedNames = heState.players.map(p => p.name);
+    const arrivals = [];
+    heState.players.forEach((p, i) => {
+      if (i > 0 && p.chips <= 0) {
+        const nextReg = hePickReplacementRegular(seatedNames);
+        seatedNames[i] = nextReg.name;
+        p.name = nextReg.name;
+        p.style = nextReg.style;
+        p.chips = heBuyInAmount('cash', heState.bb || 20);
+        arrivals.push(`${p.name} joined Seat ${i + 1}`);
+      }
+      p.out = false;
+    });
+    if (arrivals.length) {
+      showToast(`🪑 ${arrivals.join(' • ')}`);
+    }
   } else {
     heState.players.forEach(p => { p.out = p.chips <= 0; });
     const alive = heState.players.filter(p => !p.out);
@@ -8061,9 +8173,6 @@ function heStartHand() {
       if (!heState.sngCounted) {
         heState.sngCounted = true;
         appState.stats.he.sngPlayed = (appState.stats.he.sngPlayed || 0) + 1;
-      }
-      if (appState.stats.he.sngWins > prevSngWins && prevSngWins > 0) {
-        setTimeout(() => celebrateCareerHigh("Texas Hold'em", 'Tournament Wins', `${appState.stats.he.sngWins} Wins`, `${prevSngWins} Wins`), 500);
       }
       saveState(true);
       launchConfetti('win');
