@@ -2689,7 +2689,7 @@
   <section id="tab-spades" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <span class="pill">🂡 Spades • Match • Nil ±100 • 10 Bags -100</span>
+        <span class="pill">🂡 Spades • 500-Pt Match</span>
       </div>
       <div class="toolbar-group">
         <button class="btn" id="sp-last-btn" onclick="spShowLastTrick()" disabled>👁 Last Trick</button>
@@ -2729,7 +2729,7 @@
   <section id="tab-blackjack" class="game-panel">
     <div class="toolbar">
       <div class="toolbar-group">
-        <span class="pill">🎲 Blackjack • Pays 3:2 • Dealer Stands on 17</span>
+        <span class="pill">🎲 Blackjack</span>
       </div>
       <div class="toolbar-group">
         <button class="btn" id="bj-rebuy-btn" style="display:none" onclick="bjRebuy()">💵 Free $1,000 Rebuy</button>
@@ -2770,8 +2770,6 @@
       <div class="toolbar-group">
         <span class="pill" id="he-net-pill">Net: <strong id="he-net-val">$0</strong></span>
         <span class="pill">Blinds: <strong id="he-blinds">$10/$20</strong></span>
-        <button class="btn" id="he-bb-buyin-btn" onclick="toggleHeBlindBuyIns()" title="Toggle seat stacks scaled by Big Blind vs. $1,000">BB Stacks: OFF</button>
-        <button class="btn" onclick="openModal('he-ranks-modal')">? Ranks</button>
         <button class="btn" id="he-new-btn" onclick="heResetTable()">↻ New Table</button>
         <button class="btn" onclick="openGameRules('holdem')" aria-label="Rules" title="Rules">?</button>
       </div>
@@ -2972,28 +2970,6 @@
   </div>
 </div>
 
-<!-- HOLD'EM HAND RANKINGS MODAL -->
-<div class="modal-backdrop" id="he-ranks-modal" onclick="if(event.target===this)closeModal('he-ranks-modal')">
-  <div class="modal" style="max-width:420px">
-    <div class="modal-head">
-      <h3>♦️ Poker Hand Rankings</h3>
-      <button class="icon-btn" onclick="closeModal('he-ranks-modal')">✕</button>
-    </div>
-    <div style="font-size:0.82rem;line-height:1.55">
-      <div><strong>1. Royal Flush</strong> — A K Q J 10 of same suit</div>
-      <div><strong>2. Straight Flush</strong> — 5 consecutive cards, same suit</div>
-      <div><strong>3. Four of a Kind</strong> — 4 cards of same rank</div>
-      <div><strong>4. Full House</strong> — 3 of a kind + a pair</div>
-      <div><strong>5. Flush</strong> — Any 5 cards of the same suit</div>
-      <div><strong>6. Straight</strong> — 5 consecutive cards, mixed suits</div>
-      <div><strong>7. Three of a Kind</strong> — 3 cards of same rank</div>
-      <div><strong>8. Two Pair</strong> — Two different pairs</div>
-      <div><strong>9. One Pair</strong> — Two cards of same rank</div>
-      <div><strong>10. High Card</strong> — Highest card plays</div>
-    </div>
-  </div>
-</div>
-
 <!-- HOLD'EM BUST-OUT MODAL -->
 <div class="modal-backdrop" id="he-bust-modal">
   <div class="modal" style="max-width:380px;text-align:center">
@@ -3072,6 +3048,7 @@
       <button class="icon-btn" onclick="closeModal('rules-modal')">✕</button>
     </div>
     <div class="rules-body" id="rules-body"></div>
+    <div id="rules-extra"></div>
     <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="closeModal('rules-modal')">Got It</button>
   </div>
 </div>
@@ -3174,15 +3151,15 @@ const GAME_RULES = {
   },
   spades: {
     title: '🂡 Spades Rules',
-    html: '<ul><li>You &amp; Owen team up against Claire &amp; Maya. The <strong>D</strong> dealer chip rotates clockwise each hand, and bidding starts to the left of the dealer.</li><li>Bid how many tricks you expect to take (or <strong>Nil</strong> for 0 tricks worth ±100 pts). Follow suit when possible; <strong>Spades</strong> are trump once broken. First team to <strong>500</strong> wins.</li></ul>'
+    html: '<ul><li>You &amp; Owen team up against Claire &amp; Maya. The <strong>D</strong> dealer chip rotates clockwise each hand, bidding starts left of dealer, and first team to <strong>500</strong> wins.</li><li><strong>Scoring &amp; Play:</strong> Bid tricks (<strong>Nil</strong> = 0 tricks for <strong>±100 pts</strong>); every <strong>10 bags</strong> (overtricks) costs <strong>-100 pts</strong>. Follow suit when possible; <strong>Spades</strong> are trump once broken.</li></ul>'
   },
   blackjack: {
     title: '🎲 Blackjack Rules',
-    html: '<ul><li>Get as close to <strong>21</strong> as possible without going over, beating the dealer’s hand. Blackjack pays <strong>3:2</strong>; dealer stands on all 17s.</li><li>Tap chips to bet, or tap <strong>↺ Rebet</strong> to repeat your last bet in one tap. Tap <strong>SHOE</strong> to inspect the live count.</li></ul>'
+    html: '<ul><li>Get closer to <strong>21</strong> than the dealer without busting; <strong>Blackjack pays 3:2</strong>, standard wins pay <strong>1:1</strong>, and the dealer stands on all 17s.</li><li>Tap chips to bet, or tap <strong>↺ Rebet</strong> to repeat your last bet in one tap; tap <strong>SHOE</strong> to inspect the live shoe and count.</li></ul>'
   },
   holdem: {
     title: '♦️ Texas Hold\'em Rules',
-    html: '<ul><li>Make the best 5-card poker hand using your 2 hole cards and 5 community cards across Pre-Flop, Flop, Turn, and River.</li><li>Tap chips to set a bet/raise (<strong>Check / Call</strong> updates right on the action row), or play <strong>Tournament</strong> mode where blinds climb every 5 hands.</li></ul>'
+    html: '<ul><li>Build the best 5-card hand from 2 hole + 5 board cards across Pre-Flop, Flop, Turn, and River; tap chips to bet/raise or play <strong>Tournament</strong> mode (blinds climb every 5 hands).</li><li><strong>Hand Ranks (High → Low):</strong> Royal Flush · Straight Flush · Four of a Kind · Full House · Flush · Straight · Three of a Kind · Two Pair · One Pair · High Card.</li></ul>'
   },
   sudoku: {
     title: '🔢 Sudoku Rules',
@@ -3195,6 +3172,21 @@ function openGameRules(gameKey) {
   if (!info) return;
   document.getElementById('rules-title').textContent = info.title;
   document.getElementById('rules-body').innerHTML = info.html;
+  const extraEl = document.getElementById('rules-extra');
+  if (extraEl) {
+    if (gameKey === 'holdem') {
+      const on = !!appState.heBlindBuyIns;
+      extraEl.innerHTML = `<div class="section-card" style="margin-bottom:4px">
+        <h4>Cash Stack Sizing</h4>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="helper-text" style="margin:0">Scale cash buy-ins to 20×–100× Big Blind vs. $1,000.</span>
+          <button type="button" class="btn ${on ? 'btn-primary' : ''}" id="he-bb-buyin-btn" onclick="toggleHeBlindBuyIns()">BB Stacks: ${on ? 'ON' : 'OFF'}</button>
+        </div>
+      </div>`;
+    } else {
+      extraEl.innerHTML = '';
+    }
+  }
   openModal('rules-modal');
 }
 
@@ -7972,7 +7964,7 @@ const HE_AI_SEATS = [
 
 function heBuyInAmount(mode, bb = 20) {
   if (mode === 'sng') return 1000;
-  if (appState.inProgress?.heBlindBuyIns) {
+  if (appState.heBlindBuyIns) {
     const mult = 20 + Math.floor(Math.random() * 81); // 20x to 100x Big Blind
     return Math.max(bb * 20, Math.round((bb * mult) / 10) * 10);
   }
